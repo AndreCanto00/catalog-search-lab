@@ -89,6 +89,37 @@ allocations may not be included. The index file is 33.4 MB and builds in under 2
 
 The baseline answers in under 1 ms, because it runs no neural model. Its time excludes HTTP.
 
+## Cloud service performance
+
+`results/load_cloud_run.json`: private Cloud Run service in europe-west1, 4 vCPU and 4 GiB, one
+instance, encoder on CPU, the same index, 100 requests per cell after 10 for warm-up. The client was
+a laptop on a home network in Italy, so times include the internet round trip and TLS.
+
+| Request | Clients | p50 | p95 | Requests/s | Errors |
+| --- | --- | --- | --- | --- | --- |
+| Text | 1 | 260 ms | 307 ms | 3.9 | 0 |
+| Text | 4 | 894 ms | 1018 ms | 4.5 | 0 |
+| Text | 8 | 1729 ms | 1957 ms | 4.4 | 0 |
+| Photo | 1 | 521 ms | 561 ms | 2.0 | 0 |
+| Photo | 4 | 1782 ms | 1953 ms | 2.2 | 0 |
+| Photo | 8 | 3510 ms | 3672 ms | 2.3 | 0 |
+| Both | 1 | 710 ms | 1022 ms | 1.3 | 0 |
+| Both | 4 | 2939 ms | 3636 ms | 1.3 | 0 |
+| Both | 8 | 5119 ms | 5505 ms | 1.6 | 0 |
+
+A combined request is 31 times slower than on the laptop at p50. Model inference takes 667 ms of it
+on 4 cloud vCPUs, against 18.6 ms on the laptop GPU. Vector search is under 1 ms in both.
+
+**Cold start** (`results/cold_start_cloud_run.json`, one sample): after scaling to zero, the first text
+query took 30.6 seconds. The container took 6 seconds to start Python, the index 2 seconds, and the
+encoder process 21 seconds, mostly before it began to read the weights. The next 11 queries took 0.19 to
+0.37 seconds.
+
+**Index change under traffic** (`results/rollback_cloud_run.json`): two clients sent 365 requests while the
+operator job activated a 5,000-product index and then rolled back. All returned 200, and every
+response came from one version. One request was held up on the client side for more than 26 seconds;
+the server received it after the rollback.
+
 ## Query rewriting with Gemini
 
 On 200 difficult text queries, the workflow raised MRR from 0.374 to 0.454, failures included. 59% of
@@ -103,7 +134,8 @@ and the cost are in [ADR 0003](adr/0003-quality-workflow.md).
 - The query photo is another photo from the same listing, not one taken by a customer.
 - The test catalog has 4,990 products. A larger one is harder, and no larger one was tested.
 - Only one learned model was evaluated.
-- Latency is from one laptop, with client and server on the same machine.
+- Local latency has client and server on one laptop. Cloud latency has one client location and one
+  short run.
 - The service applies its weights to its full catalog of 10,000 products; they were tuned on 3,001.
 
 ## Reproduce

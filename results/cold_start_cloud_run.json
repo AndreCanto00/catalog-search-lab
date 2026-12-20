@@ -1,0 +1,26 @@
+{
+ "environment": "Cloud Run europe-west1, 4 vCPU, 4 GiB, startup CPU boost, scaled to zero by 15 minutes without traffic",
+ "samples": 1,
+ "date": "2026-12-20",
+ "client_first_response_s": 30.58,
+ "client_next_11_responses_s": [
+  0.37,
+  0.25,
+  0.27,
+  0.21,
+  0.22,
+  0.25,
+  0.2,
+  0.2,
+  0.19,
+  0.2,
+  0.29
+ ],
+ "server_log_utc": {
+  "instance_requested": "14:21:14.529",
+  "python_process_started": "14:21:20.137",
+  "index_active": "14:21:22.621",
+  "model_ready": "14:21:43.424",
+  "first_search": "14:21:44.964"
+ }
+}

@@ -1,0 +1,252 @@
+{
+ "workload": "Cloud Run europe-west1, 4 vCPU, 4 GiB, one instance, encoder on CPU, 10,000 products, client on a home network in Italy",
+ "service": {
+  "ready": true,
+  "model": "ready",
+  "index_version": "2b29d2c4539a1061",
+  "database": "ok",
+  "refresh_error": null
+ },
+ "measured_at": "2026-12-20T14:03:35Z",
+ "load": [
+  {
+   "modality": "text",
+   "requests": 100,
+   "concurrency": 1,
+   "p50_ms": 259.872,
+   "p95_ms": 306.841,
+   "throughput_rps": 3.9,
+   "errors": 0,
+   "statuses": {
+    "200": 110
+   }
+  },
+  {
+   "modality": "text",
+   "requests": 100,
+   "concurrency": 4,
+   "p50_ms": 894.08,
+   "p95_ms": 1017.859,
+   "throughput_rps": 4.5,
+   "errors": 0,
+   "statuses": {
+    "200": 110
+   }
+  },
+  {
+   "modality": "text",
+   "requests": 100,
+   "concurrency": 8,
+   "p50_ms": 1728.991,
+   "p95_ms": 1957.476,
+   "throughput_rps": 4.4,
+   "errors": 0,
+   "statuses": {
+    "200": 110
+   }
+  },
+  {
+   "modality": "image",
+   "requests": 100,
+   "concurrency": 1,
+   "p50_ms": 520.908,
+   "p95_ms": 561.003,
+   "throughput_rps": 2.0,
+   "errors": 0,
+   "statuses": {
+    "200": 110
+   }
+  },
+  {
+   "modality": "image",
+   "requests": 100,
+   "concurrency": 4,
+   "p50_ms": 1782.209,
+   "p95_ms": 1953.443,
+   "throughput_rps": 2.2,
+   "errors": 0,
+   "statuses": {
+    "200": 110
+   }
+  },
+  {
+   "modality": "image",
+   "requests": 100,
+   "concurrency": 8,
+   "p50_ms": 3510.315,
+   "p95_ms": 3672.109,
+   "throughput_rps": 2.3,
+   "errors": 0,
+   "statuses": {
+    "200": 110
+   }
+  },
+  {
+   "modality": "fusion",
+   "requests": 100,
+   "concurrency": 1,
+   "p50_ms": 709.55,
+   "p95_ms": 1021.835,
+   "throughput_rps": 1.3,
+   "errors": 0,
+   "statuses": {
+    "200": 110
+   }
+  },
+  {
+   "modality": "fusion",
+   "requests": 100,
+   "concurrency": 4,
+   "p50_ms": 2938.522,
+   "p95_ms": 3636.342,
+   "throughput_rps": 1.3,
+   "errors": 0,
+   "statuses": {
+    "200": 110
+   }
+  },
+  {
+   "modality": "fusion",
+   "requests": 100,
+   "concurrency": 8,
+   "p50_ms": 5118.979,
+   "p95_ms": 5504.831,
+   "throughput_rps": 1.6,
+   "errors": 0,
+   "statuses": {
+    "200": 110
+   }
+  }
+ ],
+ "stages_at_concurrency_1": {
+  "text": {
+   "text_preprocess": {
+    "p50_ms": 0.875,
+    "p95_ms": 1.451,
+    "mean_ms": 0.954
+   },
+   "text_inference": {
+    "p50_ms": 196.755,
+    "p95_ms": 259.609,
+    "mean_ms": 203.321
+   },
+   "encoder_wait": {
+    "p50_ms": 1.295,
+    "p95_ms": 2.091,
+    "mean_ms": 1.402
+   },
+   "vector_search": {
+    "p50_ms": 0.735,
+    "p95_ms": 1.461,
+    "mean_ms": 0.825
+   },
+   "rank": {
+    "p50_ms": 0.64,
+    "p95_ms": 1.03,
+    "mean_ms": 1.05
+   },
+   "metadata": {
+    "p50_ms": 6.695,
+    "p95_ms": 45.166,
+    "mean_ms": 10.175
+   }
+  },
+  "image": {
+   "image_decode": {
+    "p50_ms": 0.68,
+    "p95_ms": 1.162,
+    "mean_ms": 1.193
+   },
+   "image_preprocess": {
+    "p50_ms": 3.48,
+    "p95_ms": 5.201,
+    "mean_ms": 3.877
+   },
+   "image_inference": {
+    "p50_ms": 425.72,
+    "p95_ms": 472.925,
+    "mean_ms": 433.963
+   },
+   "encoder_wait": {
+    "p50_ms": 1.25,
+    "p95_ms": 1.896,
+    "mean_ms": 1.411
+   },
+   "vector_search": {
+    "p50_ms": 0.735,
+    "p95_ms": 1.296,
+    "mean_ms": 1.108
+   },
+   "rank": {
+    "p50_ms": 0.19,
+    "p95_ms": 0.305,
+    "mean_ms": 0.217
+   },
+   "metadata": {
+    "p50_ms": 6.125,
+    "p95_ms": 42.175,
+    "mean_ms": 8.748
+   }
+  },
+  "fusion": {
+   "image_decode": {
+    "p50_ms": 0.66,
+    "p95_ms": 1.202,
+    "mean_ms": 0.751
+   },
+   "image_preprocess": {
+    "p50_ms": 3.42,
+    "p95_ms": 5.816,
+    "mean_ms": 3.919
+   },
+   "image_inference": {
+    "p50_ms": 430.455,
+    "p95_ms": 635.4,
+    "mean_ms": 451.116
+   },
+   "text_preprocess": {
+    "p50_ms": 0.73,
+    "p95_ms": 2.354,
+    "mean_ms": 2.257
+   },
+   "text_inference": {
+    "p50_ms": 200.715,
+    "p95_ms": 298.944,
+    "mean_ms": 216.333
+   },
+   "encoder_wait": {
+    "p50_ms": 1.25,
+    "p95_ms": 3.452,
+    "mean_ms": 1.578
+   },
+   "vector_search": {
+    "p50_ms": 0.785,
+    "p95_ms": 1.39,
+    "mean_ms": 0.86
+   },
+   "rank": {
+    "p50_ms": 0.55,
+    "p95_ms": 0.996,
+    "mean_ms": 0.586
+   },
+   "metadata": {
+    "p50_ms": 6.405,
+    "p95_ms": 16.979,
+    "mean_ms": 7.96
+   }
+  }
+ },
+ "resident_memory_mb": null,
+ "client_environment": {
+  "processor": "Apple M4 Pro",
+  "logical_cpus": 12,
+  "memory_gb": 24.0,
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "python": "3.12.12",
+  "packages": {
+   "httpx": "0.29.0"
+  },
+  "git_commit": "2ff39a891a1131bf7d5e7c451be6c5bd83720f4b",
+  "git_dirty": false
+ }
+}
