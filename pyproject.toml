@@ -7,13 +7,32 @@ name = "catalog-search-lab"
 version = "0.1.0"
 description = "Versioned multimodal retrieval system design lab"
 requires-python = ">=3.12,<3.13"
-dependencies = ["Pillow>=12,<13", "pydantic>=2.11,<3", "pydantic-settings>=2.9,<3"]
+dependencies = [
+    "faiss-cpu>=1.12",
+    "httpx>=0.28",
+    "numpy>=2.2",
+    "Pillow>=12,<13",
+    "pydantic>=2.11,<3",
+    "pydantic-settings>=2.9,<3",
+    "sentencepiece>=0.2",
+    "torch>=2.8",
+    "transformers>=4.56",
+]
 
 [project.scripts]
 catalog-search = "catalog_search.cli:main"
 
 [dependency-groups]
 dev = ["mypy>=1.16", "pytest>=8.4", "ruff>=0.12"]
+
+# Linux wheels on PyPI bundle CUDA libraries that neither CI nor Cloud Run uses.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/catalog_search"]
