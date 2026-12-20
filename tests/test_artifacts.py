@@ -1,0 +1,79 @@
+import json
+
+import numpy as np
+import pytest
+from conftest import make_artifact, unit
+
+from catalog_search.artifacts import InvalidArtifactError, artifact_path, load_artifact
+from catalog_search.engine import Engine, check_probes
+
+
+def test_build_is_reproducible_and_leaves_no_partial_files(tmp_path):
+    first = make_artifact(tmp_path / "a")
+    assert make_artifact(tmp_path / "b") == first
+    assert make_artifact(tmp_path / "a") == first
+    assert [path.name for path in (tmp_path / "a").iterdir()] == [f"index-{first}"]
+    assert check_probes(load_artifact(tmp_path / "a", first)) == 1
+
+
+def test_failed_build_publishes_nothing(tmp_path, monkeypatch):
+    monkeypatch.setattr(np, "savez", lambda *a, **k: (_ for _ in ()).throw(OSError("disk full")))
+    with pytest.raises(OSError, match="disk full"):
+        make_artifact(tmp_path)
+    assert list(tmp_path.iterdir()) == []
+
+
+@pytest.mark.parametrize("name", ["index.faiss", "products.jsonl", "probes.npz", "metadata.json"])
+@pytest.mark.parametrize("damage", ["modify", "delete"])
+def test_damaged_files_are_rejected(tmp_path, name, damage):
+    version = make_artifact(tmp_path)
+    path = artifact_path(tmp_path, version) / name
+    if damage == "delete":
+        path.unlink()
+    else:
+        data = bytearray(path.read_bytes())
+        data[len(data) // 2] ^= 1
+        path.write_bytes(data)
+    with pytest.raises(InvalidArtifactError):
+        load_artifact(tmp_path, version)
+
+
+def test_other_model_version_is_rejected(tmp_path, monkeypatch):
+    version = make_artifact(tmp_path)
+    monkeypatch.setattr("catalog_search.artifacts.MODEL_VERSION", "other@1")
+    with pytest.raises(InvalidArtifactError, match="was built for model"):
+        load_artifact(tmp_path, version)
+
+
+@pytest.mark.parametrize("version", ["../../etc", "", "0" * 16])
+def test_unknown_or_unsafe_versions_are_rejected(tmp_path, version):
+    with pytest.raises(InvalidArtifactError):
+        load_artifact(tmp_path, version)
+
+
+def test_probe_gate_rejects_an_index_that_misses_known_products(tmp_path):
+    artifact = load_artifact(tmp_path, make_artifact(tmp_path))
+    wrong = type(artifact)(**{**vars(artifact), "probe_ids": ["missing"] * 20})
+    with pytest.raises(InvalidArtifactError, match="known queries"):
+        check_probes(wrong)
+
+
+def test_engine_scores_match_the_formula_and_handle_missing_inputs(tmp_path):
+    version = make_artifact(tmp_path)
+    engine = Engine(load_artifact(tmp_path, version))
+    vectors = unit(50)
+    hits = engine.search("word7", vectors[7], None, 5)
+    assert hits[0].product_id == "P0007"
+    assert hits[0].vector_score == pytest.approx(1, abs=1e-5)
+    assert hits[0].score == pytest.approx(hits[0].vector_score + 0.2 * hits[0].lexical_score)
+    assert engine.search(None, None, vectors[3], 1)[0].product_id == "P0003"
+    assert engine.search("word9 word9", vectors[7], vectors[7], 50)[0].product_id == "P0007"
+    assert len(engine.search(None, None, vectors[3], 100)) == 50
+    with pytest.raises(ValueError, match="Provide"):
+        engine.search(None, None, None, 5)
+
+
+def test_metadata_names_every_identity_field(tmp_path):
+    version = make_artifact(tmp_path)
+    metadata = json.loads((artifact_path(tmp_path, version) / "metadata.json").read_text())
+    assert {"schema_version", "model_version", "dataset_sha256", "index", "files"} <= set(metadata)
