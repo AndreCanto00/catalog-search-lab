@@ -48,6 +48,11 @@ Claude: append one entry per completed task with task ID, commit, command/check,
 | Release review | see log | `src/catalog_search/cli.py`, `artifacts.py`, `infra/gcp/terraform/service.tf` read | Three weak points found and not yet fixed: the release gate checks index integrity but not quality; the model version is fixed in the code, so a model change is not one atomic release; the startup probe passes before the service is ready. |
 | Protocol v2 | 26ff7cb | `catalog_search.data.holdout`, `tests/test_benchmark.py` | 5,000 new test and 6,237 new training products, no product, photo or title shared with v1. Frozen before the comparison below and not yet embedded. |
 | Encoder comparison | see log | `experiments/encoder_comparison/` | SigLIP 2 stays. PE Core ties it in English and drops from 0.416 to 0.181 recall@1 in other languages. DINOv2 alone is far behind on photos. SigLIP 2 and PE Core together add 0.028 MRR on photos, at about twice the model time. Validation only. |
+| M7.1 Fine-tuning plan and code | 3730482, 5c6d1c2 | `tests/test_training.py`; gradients in half and full precision compared | Plan and success rule committed before the runs. First attempt with 12 layers filled the memory and was stopped; 6 layers train at 33 products per second. |
+| M7.2 Three training runs | abed05f | `results/training/`, v1 validation | Mean MRR 0.7533 to 0.8054 for the simplest run. Batches of similar products and a two-encoder teacher did not help. |
+| M7.3 One test on v2 | see log | `results/training/test.json` | Photo and title recall@1 0.835 to 0.876. Both conditions of the rule hold. The small `title_in_description` slice lost 0.023 MRR. |
+| M7.4 Speed | see log | `experiments/encoder_comparison/tuned_speed.json` | Same number of parameters, same CPU time. |
+| M7.5 Documents | see log | Every number compared with its result file | `docs/TRAINING.md`, `docs/EXPERIMENTS.md`, ADR 0004, model card, README, application texts. |
 
 ## Commit identifiers
 

@@ -53,3 +53,6 @@ uv run python experiments/encoder_comparison/compare.py
 ```
 
 The vectors take 2.7 GB in `artifacts/experiments/`, which Git ignores.
+
+`tuned_speed.py` compares the CPU time of the original and the fine-tuned model, and `teacher.py` makes the teacher
+vectors for one training run. Both belong to [the training report](../../docs/TRAINING.md).

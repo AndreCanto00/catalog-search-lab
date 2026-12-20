@@ -1,0 +1,13 @@
+{
+ "lowest_cosine_separate_vs_merged": 1.0,
+ "parameters": {
+  "original": 375187970,
+  "tuned": 375187970
+ },
+ "cpu_p50_ms": {
+  "original photo": 27.4,
+  "original title": 13.9,
+  "tuned photo": 27.5,
+  "tuned title": 13.9
+ }
+}

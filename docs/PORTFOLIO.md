@@ -11,6 +11,10 @@ Every number comes from the file in brackets. Remove the brackets before use.
   concurrent reads; served 10,000 products at 24 ms p95 for one client on a laptop, and used stage
   timings to rule out a C++ rewrite of vector search. [`results/load_local_mps.json`,
   `tests/test_service.py`]
+- Fine-tuned a 375M-parameter vision-language model with LoRA in 12 minutes on a laptop, raising recall@1 from 61.8%
+  to 68.3% for photo queries and from 83.5% to 87.6% for photo and text on 5,000 unseen products, at unchanged
+  latency; fixed the success rule before training and opened the test split once. [`results/training/test.json`,
+  `docs/TRAINING.md`]
 
 ## Short description
 
@@ -25,4 +29,5 @@ errors and limitations.
   59% of the calls failed. The workflow is not part of the service.
 - Laptop latency as cloud latency: on Cloud Run a combined query took 710 ms at p50, not 23 ms. The
   service ran privately for about an hour and was then removed.
+- The fine-tuned model as deployed. It was evaluated offline; the service uses the original model.
 - Production traffic or scale beyond 10,000 products.

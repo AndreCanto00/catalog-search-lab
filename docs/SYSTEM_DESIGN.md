@@ -125,6 +125,17 @@ Design choices:
 Cloud Trace stores the spans in a bucket in the `us` location. `Server-Timing` returns the stage times to
 the client.
 
+## Known weak points
+
+Found in a review of the code on 2026-12-20 and not fixed yet.
+
+| Weak point | Effect | Planned change |
+| --- | --- | --- |
+| The model version is a constant in the code | A new model needs a new image and a new index in two steps. An instance that restarts between them has nothing valid to serve | Release model, index and weights as one unit |
+| The release gate uses queries that the candidate already answers | It finds a damaged index, not a worse model | Compare with the active version on fixed queries, by query type |
+| The startup probe calls `/healthz`, which does not check the model or the index | The first requests can get 503 | Start only when ready, with a rule for the first deployment |
+| The encoder handles one request at a time | More clients add waiting, not throughput | Measure small batches |
+
 ## API
 
 The service publishes its schema at `/openapi.json`, with examples for text, image and combined
