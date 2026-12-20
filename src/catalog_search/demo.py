@@ -2,6 +2,7 @@
 
 import argparse
 import signal
+import subprocess
 import sys
 from pathlib import Path
 
@@ -23,8 +24,9 @@ def main() -> None:
     settings = Settings()
     # uvicorn re-raises SIGTERM after its shutdown; exit normally so that PostgreSQL stops too.
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
+    database = settings.artifact_dir.resolve() / "demo-postgres"
     server = pgserver.get_server(  # type: ignore[attr-defined]
-        settings.artifact_dir.resolve() / "demo-postgres"
+        database
     )
     try:
         url = server.get_uri()
@@ -45,6 +47,10 @@ def main() -> None:
         uvicorn.run(create_app(settings), host="127.0.0.1", port=options.port, access_log=False)
     finally:
         server.cleanup()
+        # cleanup() keeps the server if an earlier demo was killed and left its process ID behind.
+        if (database / "postmaster.pid").exists():
+            pg_ctl = Path(pgserver.__file__).parent / "pginstall/bin/pg_ctl"
+            subprocess.run([pg_ctl, "-D", database, "-m", "fast", "stop"], check=True)  # noqa: S603
 
 
 if __name__ == "__main__":
