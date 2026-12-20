@@ -6,8 +6,8 @@ __pycache__/
 .env
 .env.*
 !.env.example
-data/
-artifacts/
+/data/
+/artifacts/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
