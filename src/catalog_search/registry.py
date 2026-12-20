@@ -5,6 +5,7 @@ from importlib.resources import files
 from typing import Any, Literal
 
 from psycopg import Connection
+from psycopg.errors import UndefinedTable
 from psycopg.rows import dict_row
 from psycopg_pool import ConnectionPool
 
@@ -54,8 +55,12 @@ class Registry:
         self.pool.close()
 
     def active_version(self) -> str | None:
-        with self.pool.connection() as connection:
-            row = connection.execute(ACTIVE).fetchone()
+        """Return the active version, or None before the first activation or the first migration."""
+        try:
+            with self.pool.connection() as connection:
+                row = connection.execute(ACTIVE).fetchone()
+        except UndefinedTable:
+            return None
         return row[0] if row else None
 
     def register(self, artifact: Artifact) -> None:
