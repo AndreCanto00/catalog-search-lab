@@ -1,0 +1,863 @@
+{
+ "local_pytorch_gpu": {
+  "runs": [
+   "2026-12-20T19:28:55Z"
+  ],
+  "workload": "local mps, mps-1",
+  "index_version": [
+   "c255989271ecefdf"
+  ],
+  "load": {
+   "text x1": {
+    "p50_ms": 7.9,
+    "p95_ms": 8.6,
+    "throughput_rps": 125.7,
+    "errors": 0
+   },
+   "text x4": {
+    "p50_ms": 21.2,
+    "p95_ms": 22.1,
+    "throughput_rps": 187.3,
+    "errors": 0
+   },
+   "text x8": {
+    "p50_ms": 42.5,
+    "p95_ms": 43.7,
+    "throughput_rps": 187.1,
+    "errors": 0
+   },
+   "image x1": {
+    "p50_ms": 16.7,
+    "p95_ms": 17.4,
+    "throughput_rps": 59.6,
+    "errors": 0
+   },
+   "image x4": {
+    "p50_ms": 58.2,
+    "p95_ms": 60.1,
+    "throughput_rps": 68.4,
+    "errors": 0
+   },
+   "image x8": {
+    "p50_ms": 116.0,
+    "p95_ms": 117.2,
+    "throughput_rps": 68.9,
+    "errors": 0
+   },
+   "fusion x1": {
+    "p50_ms": 22.2,
+    "p95_ms": 22.8,
+    "throughput_rps": 45.0,
+    "errors": 0
+   },
+   "fusion x4": {
+    "p50_ms": 79.8,
+    "p95_ms": 81.6,
+    "throughput_rps": 50.0,
+    "errors": 0
+   },
+   "fusion x8": {
+    "p50_ms": 159.7,
+    "p95_ms": 161.6,
+    "throughput_rps": 50.0,
+    "errors": 0
+   }
+  },
+  "model_p50_ms_at_concurrency_1": {
+   "text": {
+    "text_inference": 5.4
+   },
+   "image": {
+    "image_inference": 13.1
+   },
+   "fusion": {
+    "image_inference": 13.1,
+    "text_inference": 4.8
+   }
+  },
+  "mrr@10": {
+   "text": 0.7518,
+   "image": 0.6744,
+   "fusion": 0.9033
+  },
+  "resident_memory_mb": {
+   "server": 291.4,
+   "children": 881.1
+  }
+ },
+ "local_pytorch_gpu_batch8": {
+  "runs": [
+   "2026-12-20T19:29:17Z"
+  ],
+  "workload": "local mps, mps-8",
+  "index_version": [
+   "c255989271ecefdf"
+  ],
+  "load": {
+   "text x1": {
+    "p50_ms": 7.8,
+    "p95_ms": 8.5,
+    "throughput_rps": 126.6,
+    "errors": 0
+   },
+   "text x4": {
+    "p50_ms": 16.6,
+    "p95_ms": 17.6,
+    "throughput_rps": 238.7,
+    "errors": 0
+   },
+   "text x8": {
+    "p50_ms": 35.3,
+    "p95_ms": 38.5,
+    "throughput_rps": 244.2,
+    "errors": 0
+   },
+   "image x1": {
+    "p50_ms": 16.6,
+    "p95_ms": 17.3,
+    "throughput_rps": 59.8,
+    "errors": 0
+   },
+   "image x4": {
+    "p50_ms": 48.4,
+    "p95_ms": 49.4,
+    "throughput_rps": 82.3,
+    "errors": 0
+   },
+   "image x8": {
+    "p50_ms": 85.3,
+    "p95_ms": 104.9,
+    "throughput_rps": 91.3,
+    "errors": 0
+   },
+   "fusion x1": {
+    "p50_ms": 22.3,
+    "p95_ms": 23.1,
+    "throughput_rps": 44.7,
+    "errors": 0
+   },
+   "fusion x4": {
+    "p50_ms": 63.9,
+    "p95_ms": 65.1,
+    "throughput_rps": 62.1,
+    "errors": 0
+   },
+   "fusion x8": {
+    "p50_ms": 111.3,
+    "p95_ms": 119.5,
+    "throughput_rps": 70.6,
+    "errors": 0
+   }
+  },
+  "model_p50_ms_at_concurrency_1": {
+   "text": {
+    "text_inference": 5.3
+   },
+   "image": {
+    "image_inference": 13.1
+   },
+   "fusion": {
+    "image_inference": 13.1,
+    "text_inference": 4.8
+   }
+  },
+  "mrr@10": {
+   "text": 0.7518,
+   "image": 0.6744,
+   "fusion": 0.9033
+  },
+  "resident_memory_mb": {
+   "server": 287.3,
+   "children": 914.4
+  }
+ },
+ "local_int8_cpu": {
+  "runs": [
+   "2026-12-20T19:30:13Z"
+  ],
+  "workload": "local cpu, int8-1",
+  "index_version": [
+   "f3ba169ffaa2b046"
+  ],
+  "load": {
+   "text x1": {
+    "p50_ms": 13.8,
+    "p95_ms": 15.4,
+    "throughput_rps": 71.1,
+    "errors": 0
+   },
+   "text x4": {
+    "p50_ms": 47.6,
+    "p95_ms": 51.7,
+    "throughput_rps": 82.8,
+    "errors": 0
+   },
+   "text x8": {
+    "p50_ms": 95.4,
+    "p95_ms": 97.8,
+    "throughput_rps": 83.5,
+    "errors": 0
+   },
+   "image x1": {
+    "p50_ms": 36.2,
+    "p95_ms": 39.3,
+    "throughput_rps": 27.3,
+    "errors": 0
+   },
+   "image x4": {
+    "p50_ms": 137.5,
+    "p95_ms": 144.2,
+    "throughput_rps": 28.9,
+    "errors": 0
+   },
+   "image x8": {
+    "p50_ms": 276.1,
+    "p95_ms": 281.1,
+    "throughput_rps": 28.9,
+    "errors": 0
+   },
+   "fusion x1": {
+    "p50_ms": 57.3,
+    "p95_ms": 60.8,
+    "throughput_rps": 17.4,
+    "errors": 0
+   },
+   "fusion x4": {
+    "p50_ms": 226.1,
+    "p95_ms": 235.0,
+    "throughput_rps": 17.7,
+    "errors": 0
+   },
+   "fusion x8": {
+    "p50_ms": 447.2,
+    "p95_ms": 458.9,
+    "throughput_rps": 17.9,
+    "errors": 0
+   }
+  },
+  "model_p50_ms_at_concurrency_1": {
+   "text": {
+    "text_inference": 10.9
+   },
+   "image": {
+    "image_inference": 32.6
+   },
+   "fusion": {
+    "image_inference": 36.0,
+    "text_inference": 17.2
+   }
+  },
+  "mrr@10": {
+   "text": 0.751,
+   "image": 0.6748,
+   "fusion": 0.9
+  },
+  "resident_memory_mb": {
+   "server": 292.4,
+   "children": 1070.8
+  }
+ },
+ "local_int8_cpu_batch8": {
+  "runs": [
+   "2026-12-20T19:31:01Z"
+  ],
+  "workload": "local cpu, int8-8",
+  "index_version": [
+   "f3ba169ffaa2b046"
+  ],
+  "load": {
+   "text x1": {
+    "p50_ms": 14.1,
+    "p95_ms": 15.1,
+    "throughput_rps": 70.1,
+    "errors": 0
+   },
+   "text x4": {
+    "p50_ms": 43.7,
+    "p95_ms": 46.1,
+    "throughput_rps": 91.5,
+    "errors": 0
+   },
+   "text x8": {
+    "p50_ms": 84.1,
+    "p95_ms": 92.6,
+    "throughput_rps": 94.2,
+    "errors": 0
+   },
+   "image x1": {
+    "p50_ms": 35.7,
+    "p95_ms": 38.0,
+    "throughput_rps": 27.8,
+    "errors": 0
+   },
+   "image x4": {
+    "p50_ms": 129.6,
+    "p95_ms": 136.4,
+    "throughput_rps": 30.7,
+    "errors": 0
+   },
+   "image x8": {
+    "p50_ms": 261.7,
+    "p95_ms": 269.1,
+    "throughput_rps": 30.5,
+    "errors": 0
+   },
+   "fusion x1": {
+    "p50_ms": 53.4,
+    "p95_ms": 57.6,
+    "throughput_rps": 18.6,
+    "errors": 0
+   },
+   "fusion x4": {
+    "p50_ms": 184.1,
+    "p95_ms": 193.7,
+    "throughput_rps": 21.6,
+    "errors": 0
+   },
+   "fusion x8": {
+    "p50_ms": 353.8,
+    "p95_ms": 364.9,
+    "throughput_rps": 22.6,
+    "errors": 0
+   }
+  },
+  "model_p50_ms_at_concurrency_1": {
+   "text": {
+    "text_inference": 11.1
+   },
+   "image": {
+    "image_inference": 32.1
+   },
+   "fusion": {
+    "image_inference": 34.9,
+    "text_inference": 14.4
+   }
+  },
+  "mrr@10": {
+   "text": 0.751,
+   "image": 0.6748,
+   "fusion": 0.9
+  },
+  "resident_memory_mb": {
+   "server": 282.8,
+   "children": 1292.7
+  }
+ },
+ "cloud_pytorch": {
+  "runs": [
+   "2026-12-20T20:45:13Z",
+   "2026-12-20T21:13:48Z"
+  ],
+  "workload": "Cloud Run 4 vCPU 4 GiB, torch-t4-1",
+  "index_version": [
+   "c255989271ecefdf"
+  ],
+  "load": {
+   "text x1": {
+    "p50_ms": 292.3,
+    "p95_ms": 379.7,
+    "throughput_rps": 3.5,
+    "errors": 0
+   },
+   "text x4": {
+    "p50_ms": 713.8,
+    "p95_ms": 848.7,
+    "throughput_rps": 5.4,
+    "errors": 0
+   },
+   "text x8": {
+    "p50_ms": 1324.7,
+    "p95_ms": 1511.0,
+    "throughput_rps": 5.9,
+    "errors": 0
+   },
+   "image x1": {
+    "p50_ms": 382.8,
+    "p95_ms": 481.0,
+    "throughput_rps": 2.5,
+    "errors": 0
+   },
+   "image x4": {
+    "p50_ms": 1336.6,
+    "p95_ms": 1561.7,
+    "throughput_rps": 3.0,
+    "errors": 0
+   },
+   "image x8": {
+    "p50_ms": 2513.1,
+    "p95_ms": 2864.6,
+    "throughput_rps": 3.2,
+    "errors": 0
+   },
+   "fusion x1": {
+    "p50_ms": 581.8,
+    "p95_ms": 716.0,
+    "throughput_rps": 1.7,
+    "errors": 0
+   },
+   "fusion x4": {
+    "p50_ms": 1900.8,
+    "p95_ms": 2322.2,
+    "throughput_rps": 2.0,
+    "errors": 0
+   },
+   "fusion x8": {
+    "p50_ms": 3616.1,
+    "p95_ms": 4472.0,
+    "throughput_rps": 2.0,
+    "errors": 0
+   }
+  },
+  "model_p50_ms_at_concurrency_1": {
+   "text": {
+    "text_inference": 214.9
+   },
+   "image": {
+    "image_inference": 294.8
+   },
+   "fusion": {
+    "image_inference": 327.3,
+    "text_inference": 152.1
+   }
+  },
+  "mrr@10": {
+   "text": 0.8163,
+   "image": 0.8162,
+   "fusion": 0.974
+  },
+  "resident_memory_mb": null
+ },
+ "cloud_int8": {
+  "runs": [
+   "2026-12-20T20:53:14Z",
+   "2026-12-20T21:09:19Z"
+  ],
+  "workload": "Cloud Run 4 vCPU 4 GiB, int8-t4-2",
+  "index_version": [
+   "f3ba169ffaa2b046"
+  ],
+  "load": {
+   "text x1": {
+    "p50_ms": 148.6,
+    "p95_ms": 197.5,
+    "throughput_rps": 6.4,
+    "errors": 0
+   },
+   "text x4": {
+    "p50_ms": 436.7,
+    "p95_ms": 509.4,
+    "throughput_rps": 9.1,
+    "errors": 0
+   },
+   "text x8": {
+    "p50_ms": 830.7,
+    "p95_ms": 910.7,
+    "throughput_rps": 9.4,
+    "errors": 0
+   },
+   "image x1": {
+    "p50_ms": 345.4,
+    "p95_ms": 437.0,
+    "throughput_rps": 2.8,
+    "errors": 0
+   },
+   "image x4": {
+    "p50_ms": 1263.0,
+    "p95_ms": 1715.1,
+    "throughput_rps": 3.0,
+    "errors": 0
+   },
+   "image x8": {
+    "p50_ms": 2132.1,
+    "p95_ms": 2416.9,
+    "throughput_rps": 3.6,
+    "errors": 21
+   },
+   "fusion x1": {
+    "p50_ms": 478.5,
+    "p95_ms": 593.9,
+    "throughput_rps": 2.1,
+    "errors": 0
+   },
+   "fusion x4": {
+    "p50_ms": 1231.4,
+    "p95_ms": 25351.3,
+    "throughput_rps": 1.8,
+    "errors": 2
+   },
+   "fusion x8": {
+    "p50_ms": 2146.5,
+    "p95_ms": 2437.9,
+    "throughput_rps": 3.6,
+    "errors": 27
+   }
+  },
+  "model_p50_ms_at_concurrency_1": {
+   "text": {
+    "text_inference": 91.9
+   },
+   "image": {
+    "image_inference": 272.9
+   },
+   "fusion": {
+    "image_inference": 279.5,
+    "text_inference": 91.6
+   }
+  },
+  "mrr@10": {
+   "text": 0.8159,
+   "image": 0.8162,
+   "fusion": 0.974
+  },
+  "resident_memory_mb": null
+ },
+ "cloud_pytorch_batch8": {
+  "runs": [
+   "2026-12-20T21:24:13Z"
+  ],
+  "workload": "Cloud Run 4 vCPU 4 GiB, torch-b8",
+  "index_version": [
+   "c255989271ecefdf"
+  ],
+  "load": {
+   "text x4": {
+    "p50_ms": 855.5,
+    "p95_ms": 982.3,
+    "throughput_rps": 4.8,
+    "errors": 0
+   },
+   "text x8": {
+    "p50_ms": 1330.2,
+    "p95_ms": 1642.7,
+    "throughput_rps": 5.7,
+    "errors": 0
+   },
+   "image x4": {
+    "p50_ms": 1187.3,
+    "p95_ms": 1411.0,
+    "throughput_rps": 3.3,
+    "errors": 0
+   },
+   "image x8": {
+    "p50_ms": 2626.9,
+    "p95_ms": 4332.9,
+    "throughput_rps": 2.8,
+    "errors": 0
+   },
+   "fusion x4": {
+    "p50_ms": 1537.2,
+    "p95_ms": 1744.9,
+    "throughput_rps": 2.5,
+    "errors": 0
+   },
+   "fusion x8": {
+    "p50_ms": 3535.7,
+    "p95_ms": 4197.8,
+    "throughput_rps": 2.2,
+    "errors": 0
+   }
+  },
+  "model_p50_ms_at_concurrency_1": {},
+  "mrr@10": {
+   "text": 0.8163,
+   "image": 0.8162,
+   "fusion": 0.974
+  },
+  "resident_memory_mb": null
+ },
+ "cloud_int8_batch8": {
+  "runs": [
+   "2026-12-20T21:17:07Z"
+  ],
+  "workload": "Cloud Run 4 vCPU 4 GiB, int8-b8",
+  "index_version": [
+   "f3ba169ffaa2b046"
+  ],
+  "load": {
+   "text x4": {
+    "p50_ms": 318.2,
+    "p95_ms": 447.9,
+    "throughput_rps": 12.1,
+    "errors": 0
+   },
+   "text x8": {
+    "p50_ms": 648.4,
+    "p95_ms": 830.9,
+    "throughput_rps": 11.6,
+    "errors": 0
+   },
+   "image x4": {
+    "p50_ms": 1225.1,
+    "p95_ms": 1540.7,
+    "throughput_rps": 3.1,
+    "errors": 0
+   },
+   "image x8": {
+    "p50_ms": 2288.0,
+    "p95_ms": 2391.8,
+    "throughput_rps": 3.5,
+    "errors": 0
+   },
+   "fusion x4": {
+    "p50_ms": 1330.0,
+    "p95_ms": 2010.6,
+    "throughput_rps": 2.7,
+    "errors": 0
+   },
+   "fusion x8": {
+    "p50_ms": 2809.8,
+    "p95_ms": 3430.9,
+    "throughput_rps": 2.7,
+    "errors": 0
+   }
+  },
+  "model_p50_ms_at_concurrency_1": {},
+  "mrr@10": {
+   "text": 0.8159,
+   "image": 0.8162,
+   "fusion": 0.974
+  },
+  "resident_memory_mb": null
+ },
+ "cloud_pytorch_first_image": {
+  "runs": [
+   "2026-12-20T20:04:44Z",
+   "2026-12-20T20:14:16Z"
+  ],
+  "workload": "Cloud Run 4 vCPU 4 GiB, torch-b1-1",
+  "index_version": [
+   "c255989271ecefdf"
+  ],
+  "load": {
+   "text x1": {
+    "p50_ms": 180.4,
+    "p95_ms": 243.4,
+    "throughput_rps": 5.6,
+    "errors": 0
+   },
+   "text x4": {
+    "p50_ms": 598.8,
+    "p95_ms": 708.5,
+    "throughput_rps": 6.6,
+    "errors": 0
+   },
+   "text x8": {
+    "p50_ms": 1106.2,
+    "p95_ms": 1279.5,
+    "throughput_rps": 7.1,
+    "errors": 0
+   },
+   "image x1": {
+    "p50_ms": 446.0,
+    "p95_ms": 549.1,
+    "throughput_rps": 2.2,
+    "errors": 0
+   },
+   "image x4": {
+    "p50_ms": 1504.0,
+    "p95_ms": 1779.9,
+    "throughput_rps": 2.5,
+    "errors": 0
+   },
+   "image x8": {
+    "p50_ms": 3109.6,
+    "p95_ms": 4338.7,
+    "throughput_rps": 2.5,
+    "errors": 0
+   },
+   "fusion x1": {
+    "p50_ms": 540.7,
+    "p95_ms": 622.0,
+    "throughput_rps": 1.9,
+    "errors": 0
+   },
+   "fusion x4": {
+    "p50_ms": 2007.9,
+    "p95_ms": 2561.7,
+    "throughput_rps": 1.9,
+    "errors": 0
+   },
+   "fusion x8": {
+    "p50_ms": 3967.2,
+    "p95_ms": 4287.1,
+    "throughput_rps": 2.0,
+    "errors": 0
+   }
+  },
+  "model_p50_ms_at_concurrency_1": {
+   "text": {
+    "text_inference": 129.5
+   },
+   "image": {
+    "image_inference": 349.3
+   },
+   "fusion": {
+    "image_inference": 307.7,
+    "text_inference": 124.5
+   }
+  },
+  "mrr@10": {
+   "text": 0.8163,
+   "image": 0.8162,
+   "fusion": 0.974
+  },
+  "resident_memory_mb": null
+ },
+ "cloud_int8_default_threads": {
+  "runs": [
+   "2026-12-20T20:09:59Z",
+   "2026-12-20T20:18:10Z"
+  ],
+  "workload": "Cloud Run 4 vCPU 4 GiB, int8-b1-1",
+  "index_version": [
+   "c255989271ecefdf",
+   "f3ba169ffaa2b046"
+  ],
+  "load": {
+   "text x1": {
+    "p50_ms": 146.6,
+    "p95_ms": 302.6,
+    "throughput_rps": 5.8,
+    "errors": 0
+   },
+   "text x4": {
+    "p50_ms": 446.3,
+    "p95_ms": 526.1,
+    "throughput_rps": 8.9,
+    "errors": 0
+   },
+   "text x8": {
+    "p50_ms": 815.1,
+    "p95_ms": 921.2,
+    "throughput_rps": 9.6,
+    "errors": 0
+   },
+   "image x1": {
+    "p50_ms": 314.6,
+    "p95_ms": 447.6,
+    "throughput_rps": 3.0,
+    "errors": 0
+   },
+   "image x4": {
+    "p50_ms": 1287.1,
+    "p95_ms": 1514.8,
+    "throughput_rps": 3.0,
+    "errors": 0
+   },
+   "image x8": {
+    "p50_ms": 2474.8,
+    "p95_ms": 2729.3,
+    "throughput_rps": 3.2,
+    "errors": 0
+   },
+   "fusion x1": {
+    "p50_ms": 529.4,
+    "p95_ms": 680.0,
+    "throughput_rps": 1.9,
+    "errors": 0
+   },
+   "fusion x4": {
+    "p50_ms": 2344.8,
+    "p95_ms": 2561.8,
+    "throughput_rps": 1.7,
+    "errors": 0
+   },
+   "fusion x8": {
+    "p50_ms": 4418.2,
+    "p95_ms": 4795.5,
+    "throughput_rps": 1.8,
+    "errors": 0
+   }
+  },
+  "model_p50_ms_at_concurrency_1": {
+   "text": {
+    "text_inference": 82.7
+   },
+   "image": {
+    "image_inference": 238.7
+   },
+   "fusion": {
+    "image_inference": 257.8,
+    "text_inference": 187.0
+   }
+  },
+  "mrr@10": {
+   "text": 0.8159,
+   "image": 0.8162,
+   "fusion": 0.974
+  },
+  "resident_memory_mb": null
+ },
+ "quality_pytorch": {
+  "runs": [
+   "2026-12-20T20:39:33Z"
+  ],
+  "workload": "Cloud Run 4 vCPU 4 GiB, torch-quality",
+  "index_version": [
+   "c255989271ecefdf"
+  ],
+  "load": {
+   "text x4": {
+    "p50_ms": 575.7,
+    "p95_ms": 896.4,
+    "throughput_rps": 6.6,
+    "errors": 0
+   },
+   "image x4": {
+    "p50_ms": 1488.0,
+    "p95_ms": 1638.9,
+    "throughput_rps": 2.7,
+    "errors": 0
+   },
+   "fusion x4": {
+    "p50_ms": 2079.2,
+    "p95_ms": 2334.0,
+    "throughput_rps": 1.9,
+    "errors": 0
+   }
+  },
+  "model_p50_ms_at_concurrency_1": {},
+  "mrr@10": {
+   "text": 0.7533,
+   "image": 0.6594,
+   "fusion": 0.8871
+  },
+  "resident_memory_mb": null
+ },
+ "quality_int8": {
+  "runs": [
+   "2026-12-20T20:32:44Z"
+  ],
+  "workload": "Cloud Run 4 vCPU 4 GiB, int8-quality",
+  "index_version": [
+   "f3ba169ffaa2b046"
+  ],
+  "load": {
+   "text x4": {
+    "p50_ms": 451.8,
+    "p95_ms": 708.1,
+    "throughput_rps": 8.2,
+    "errors": 0
+   },
+   "image x4": {
+    "p50_ms": 1189.9,
+    "p95_ms": 1442.1,
+    "throughput_rps": 3.3,
+    "errors": 0
+   },
+   "fusion x4": {
+    "p50_ms": 2026.1,
+    "p95_ms": 2339.2,
+    "throughput_rps": 2.0,
+    "errors": 0
+   }
+  },
+  "model_p50_ms_at_concurrency_1": {},
+  "mrr@10": {
+   "text": 0.7545,
+   "image": 0.6583,
+   "fusion": 0.8871
+  },
+  "resident_memory_mb": null
+ }
+}

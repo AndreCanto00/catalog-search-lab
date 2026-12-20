@@ -1,0 +1,417 @@
+{
+ "workload": "Cloud Run 4 vCPU 4 GiB, int8-t4-2",
+ "service": {
+  "ready": true,
+  "model": "ready",
+  "index_version": "f3ba169ffaa2b046",
+  "database": "ok",
+  "refresh_error": null
+ },
+ "measured_at": "2026-12-20T20:53:14Z",
+ "load": [
+  {
+   "modality": "text",
+   "requests": 50,
+   "concurrency": 1,
+   "p50_ms": 149.284,
+   "p95_ms": 169.323,
+   "throughput_rps": 6.6,
+   "errors": 0,
+   "statuses": {
+    "200": 60
+   }
+  },
+  {
+   "modality": "text",
+   "requests": 50,
+   "concurrency": 4,
+   "p50_ms": 421.831,
+   "p95_ms": 502.288,
+   "throughput_rps": 9.4,
+   "errors": 0,
+   "statuses": {
+    "200": 60
+   }
+  },
+  {
+   "modality": "text",
+   "requests": 50,
+   "concurrency": 8,
+   "p50_ms": 837.438,
+   "p95_ms": 911.3,
+   "throughput_rps": 9.5,
+   "errors": 0,
+   "statuses": {
+    "200": 60
+   }
+  },
+  {
+   "modality": "image",
+   "requests": 50,
+   "concurrency": 1,
+   "p50_ms": 329.754,
+   "p95_ms": 413.696,
+   "throughput_rps": 2.9,
+   "errors": 0,
+   "statuses": {
+    "200": 60
+   }
+  },
+  {
+   "modality": "image",
+   "requests": 50,
+   "concurrency": 4,
+   "p50_ms": 1352.709,
+   "p95_ms": 2041.949,
+   "throughput_rps": 2.8,
+   "errors": 0,
+   "statuses": {
+    "200": 60
+   }
+  },
+  {
+   "modality": "image",
+   "requests": 50,
+   "concurrency": 8,
+   "p50_ms": 2147.557,
+   "p95_ms": 2444.506,
+   "throughput_rps": 3.5,
+   "errors": 17,
+   "statuses": {
+    "200": 43,
+    "503": 17
+   }
+  },
+  {
+   "modality": "fusion",
+   "requests": 50,
+   "concurrency": 1,
+   "p50_ms": 472.56,
+   "p95_ms": 632.123,
+   "throughput_rps": 2.1,
+   "errors": 0,
+   "statuses": {
+    "200": 60
+   }
+  },
+  {
+   "modality": "fusion",
+   "requests": 50,
+   "concurrency": 4,
+   "p50_ms": 1077.348,
+   "p95_ms": 49214.62,
+   "throughput_rps": 0.6,
+   "errors": 2,
+   "statuses": {
+    "200": 58
+   }
+  },
+  {
+   "modality": "fusion",
+   "requests": 50,
+   "concurrency": 8,
+   "p50_ms": 2171.823,
+   "p95_ms": 2442.311,
+   "throughput_rps": 3.6,
+   "errors": 14,
+   "statuses": {
+    "200": 46,
+    "503": 14
+   }
+  }
+ ],
+ "stages_at_concurrency_1": {
+  "text": {
+   "text_preprocess": {
+    "p50_ms": 0.2,
+    "p95_ms": 0.251,
+    "mean_ms": 0.207
+   },
+   "text_inference": {
+    "p50_ms": 94.575,
+    "p95_ms": 114.648,
+    "mean_ms": 96.402
+   },
+   "encoder_wait": {
+    "p50_ms": 1.46,
+    "p95_ms": 1.761,
+    "mean_ms": 1.499
+   },
+   "vector_search": {
+    "p50_ms": 0.85,
+    "p95_ms": 1.13,
+    "mean_ms": 0.862
+   },
+   "rank": {
+    "p50_ms": 0.63,
+    "p95_ms": 0.79,
+    "mean_ms": 0.642
+   },
+   "metadata": {
+    "p50_ms": 6.565,
+    "p95_ms": 8.622,
+    "mean_ms": 6.824
+   }
+  },
+  "image": {
+   "image_decode": {
+    "p50_ms": 0.765,
+    "p95_ms": 0.931,
+    "mean_ms": 0.781
+   },
+   "image_preprocess": {
+    "p50_ms": 1.405,
+    "p95_ms": 1.6,
+    "mean_ms": 1.432
+   },
+   "image_inference": {
+    "p50_ms": 259.105,
+    "p95_ms": 282.62,
+    "mean_ms": 263.056
+   },
+   "encoder_wait": {
+    "p50_ms": 1.495,
+    "p95_ms": 1.681,
+    "mean_ms": 1.5
+   },
+   "vector_search": {
+    "p50_ms": 0.88,
+    "p95_ms": 1.17,
+    "mean_ms": 0.901
+   },
+   "rank": {
+    "p50_ms": 0.24,
+    "p95_ms": 0.28,
+    "mean_ms": 0.241
+   },
+   "metadata": {
+    "p50_ms": 6.66,
+    "p95_ms": 9.753,
+    "mean_ms": 6.967
+   }
+  },
+  "fusion": {
+   "image_decode": {
+    "p50_ms": 0.79,
+    "p95_ms": 1.133,
+    "mean_ms": 0.811
+   },
+   "image_preprocess": {
+    "p50_ms": 1.47,
+    "p95_ms": 1.807,
+    "mean_ms": 1.505
+   },
+   "image_inference": {
+    "p50_ms": 278.135,
+    "p95_ms": 435.801,
+    "mean_ms": 311.201
+   },
+   "text_preprocess": {
+    "p50_ms": 0.18,
+    "p95_ms": 0.24,
+    "mean_ms": 0.188
+   },
+   "text_inference": {
+    "p50_ms": 92.055,
+    "p95_ms": 156.072,
+    "mean_ms": 106.915
+   },
+   "encoder_wait": {
+    "p50_ms": 1.705,
+    "p95_ms": 2.597,
+    "mean_ms": 1.856
+   },
+   "vector_search": {
+    "p50_ms": 0.95,
+    "p95_ms": 1.541,
+    "mean_ms": 1.012
+   },
+   "rank": {
+    "p50_ms": 0.625,
+    "p95_ms": 0.93,
+    "mean_ms": 0.671
+   },
+   "metadata": {
+    "p50_ms": 7.165,
+    "p95_ms": 10.826,
+    "mean_ms": 7.817
+   }
+  }
+ },
+ "mrr@10": {
+  "text": 0.8159,
+  "image": 0.8162,
+  "fusion": 0.974
+ },
+ "ranks": {
+  "text": [
+   3,
+   2,
+   2,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   5,
+   2,
+   1,
+   3,
+   4,
+   1,
+   1,
+   2,
+   5,
+   1,
+   1,
+   1,
+   1,
+   7,
+   1,
+   1,
+   1,
+   1,
+   2,
+   6,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   6,
+   1,
+   1,
+   1,
+   1,
+   2,
+   1,
+   1
+  ],
+  "image": [
+   1,
+   1,
+   1,
+   1,
+   2,
+   0,
+   1,
+   2,
+   1,
+   1,
+   1,
+   2,
+   2,
+   1,
+   2,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   3,
+   1,
+   9,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   6,
+   1,
+   2,
+   1,
+   5
+  ],
+  "fusion": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   2,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   5,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ]
+ },
+ "resident_memory_mb": null,
+ "client_environment": {
+  "processor": "Apple M4 Pro",
+  "logical_cpus": 12,
+  "memory_gb": 24.0,
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "python": "3.12.12",
+  "packages": {
+   "httpx": "0.29.0"
+  },
+  "git_commit": "a78556cda5384c09529344a98621a58b1a62406f",
+  "git_dirty": false
+ }
+}

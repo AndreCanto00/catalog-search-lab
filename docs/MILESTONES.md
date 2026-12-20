@@ -81,7 +81,7 @@ This is the authoritative task list for Claude. Execute in order unless a task i
 - [x] **M7.5** Document for reviewers: training report, experiment log, model card, ADR 0004.
 - [x] **M7.6** Release model, index and weights as one unit, with a gate that compares quality with the active version. **Accept:** switch and rollback between two models under concurrent reads.
 - [x] **M7.7** Compare faster CPU inference for the tuned model locally. **Accept:** latency, start time, memory and ranking quality of each variant in one container.
-- [ ] **M7.8** Serve the 8-bit model and measure it on Cloud Run. **Accept:** latency, cold start and quality against PyTorch in one deployment.
+- [x] **M7.8** Serve the 8-bit model and measure it on Cloud Run. **Accept:** latency, cold start and quality against PyTorch in one deployment.
 
 ## M8 — Operations and publication
 
@@ -90,6 +90,6 @@ Approved by the owner on 2026-12-20. The order of work is in `docs/SESSION_HANDO
 - [x] **M8.1** Admit traffic only when model and index are loaded, with a rule for the first deployment, when nothing is active. **Accept:** tests for a normal start, a start without an active release and a start during a database outage.
 - [x] **M8.2** Monitor the model: score distribution, weak or empty results, query language. **Accept:** metrics without query content; a simulated change of the queries is detected; documented as simulated.
 - [x] **M8.3** Index several photos per product, never the query photo. **Accept:** new protocol version, leakage test, comparison on validation, index size and latency.
-- [ ] **M8.4** Measure small batches in the encoder. **Accept:** latency and throughput at 1, 4 and 8 clients; a bad request does not fail its batch; adopt only if it helps.
+- [x] **M8.4** Measure small batches in the encoder. **Accept:** latency and throughput at 1, 4 and 8 clients; a bad request does not fail its batch; adopt only if it helps.
 - [x] **M8.5** Redesign the demo UI with the Apple and Anthropic design skills. **Accept:** keyboard, contrast, small screen and error states checked.
 - [ ] **M8.6** Prepare publication: planning documents, secret scan, first run of the GitHub workflows. **Accept:** owner approves before any repository or push.

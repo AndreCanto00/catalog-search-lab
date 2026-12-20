@@ -34,7 +34,10 @@ infra/gcp/deploy.sh inventory      # shows what remains
 
 Cloud Build creates two buckets outside Terraform, `PROJECT_cloudbuild` and one ending in
 `cloudbuild-logs`. Remove them with `gcloud storage rm -r`. The plan also removes the budget and its
-alerts. On 2026-12-20 all of this was done, and only the state bucket remained.
+alerts. On 2026-12-20 all of this was done twice, and only the state bucket remained. The second test ran from 19:33
+to 21:27 UTC: base plan with the budget, three image builds, Cloud SQL, the service and a temporary job for
+`experiments/batching/threads.py`, removed with `gcloud run jobs delete`. Estimated from the prices above: under $1.
+The spend that billing reports is read in the console later.
 
 The state bucket `PROJECT-tfstate` is created outside Terraform and costs under $0.01 per month.
 Deleting the project removes it as well.

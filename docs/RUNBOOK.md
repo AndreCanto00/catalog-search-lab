@@ -61,7 +61,9 @@ infra/gcp/deploy.sh operate rollback
 Read each plan before `apply`. The cloud service gets CPU only during requests, so it notices a new
 activation on the first requests after it. Those requests may still get the old version.
 A new revision takes traffic only when its model and index are loaded (`/startupz`). The first deployment is the
-exception: it starts with no index, so searches fail until the first `publish`.
+exception: it starts with no index and possibly no tables, so searches fail until the first `publish`. On CPU, promote
+the release that holds the exported 8-bit model (`catalog-search build --exported`): it is faster on Cloud Run.
+Switching a running service to it takes over a minute, because it reads the model files from the bucket.
 After the very first activation, the service returned 503 `index_unavailable` for over 7 seconds of
 requests. Under steady traffic, the two later changes caused no errors.
 

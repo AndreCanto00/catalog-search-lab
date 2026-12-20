@@ -83,7 +83,7 @@ Cloud Run sends requests to a server only after `GET /startupz` succeeds. The mo
 | --- | --- | --- |
 | A version is active, and it is loaded | Yes | Normal start |
 | A version is active, but it cannot be loaded | No | A new revision fails, and the old one keeps the traffic |
-| Nothing is active | Yes, searches get 503 `index_unavailable` | First deployment: it must succeed before anything can be promoted |
+| Nothing is active, or the tables do not exist yet | Yes, searches get 503 `index_unavailable` | First deployment: it must succeed before anything can be promoted, and the operator job creates the tables after it |
 | No answer | No, it asks again every 5 seconds | It cannot learn which version is active |
 
 Cloud Run stops a server that is not admitted after 120 seconds of checks. With no other server running, callers wait
@@ -108,13 +108,14 @@ Measured on an Apple M4 Pro with the encoder on its GPU, 10,000 products, over l
 | Text and image | 23.0 / 23.7 ms | 167.3 / 176.8 ms | 47 /s |
 
 Model inference takes 18.6 ms of a combined request. Vector search takes 0.3 ms, ranking 0.2 ms and
-metadata 0.4 ms. The encoder handles one request at a time, so more clients add queueing and
-little throughput. The first useful change would be batching requests in the encoder, or more
-replicas. A C++ search path would speed up about 2% of the request. TensorRT needs an NVIDIA GPU,
+metadata 0.4 ms. The encoder embeds waiting requests for the same model together, up to 8. That raised throughput
+with 8 clients from 50 to 71 combined searches per second on the laptop GPU, at the same latency for
+one client. More replicas would be the next step. A C++ search path would speed up about 2% of the request. TensorRT needs an NVIDIA GPU,
 which neither the development machine nor the Cloud Run service has. Neither is built.
 
-On Cloud Run with 4 vCPUs and no GPU, a combined request takes 710 ms at p50, and one instance handles
-1.6 per second. [The benchmark report](BENCHMARK.md#cloud-service-performance) has the details.
+On Cloud Run with 4 vCPUs and no GPU, a combined request took 710 ms at p50 with the original model in the first
+deployment. With the fine-tuned model exported in 8 bits it took 479 ms, against 582 ms with PyTorch on the same
+instance. [Batches and the 8-bit model](../experiments/batching/README.md) [The benchmark report](BENCHMARK.md#cloud-service-performance) has the details.
 
 ## Telemetry
 
@@ -191,7 +192,7 @@ ready, with `/startupz`.
 
 | Weak point | Effect | Planned change |
 | --- | --- | --- |
-| The encoder handles one request at a time | More clients add waiting, not throughput | Measure small batches |
+| One instance with 8 clients refuses some 8-bit requests after 2 s in the queue | 21% to 27% of photo and combined requests refused in that test | Set the queue limit, requests per instance and autoscaling together |
 
 ## API
 
