@@ -10,6 +10,7 @@ import re
 import tempfile
 from collections import Counter
 from pathlib import Path
+
 from PIL import Image, UnidentifiedImageError
 
 TOKEN = re.compile(r"[\w]+", re.UNICODE)
@@ -39,7 +40,7 @@ def image_features(raw: bytes) -> list[float]:
 
 
 def cosine(a: list[float], b: list[float]) -> float:
-    return sum(x * y for x, y in zip(a, b))
+    return sum(x * y for x, y in zip(a, b, strict=True))
 
 
 def build_snapshot(catalog_path: Path, store: Path) -> str:
@@ -64,10 +65,18 @@ def build_snapshot(catalog_path: Path, store: Path) -> str:
             if not path.is_relative_to(catalog_path.parent.resolve()):
                 raise ValueError("Image must be inside catalog directory")
             visual = image_features(path.read_bytes())
-        docs.append({"id": product_id, "title": title, "tokens": dict(Counter(tokenize(title))), "visual": visual})
+        docs.append(
+            {
+                "id": product_id,
+                "title": title,
+                "tokens": dict(Counter(tokenize(title))),
+                "visual": visual,
+            }
+        )
     docs.sort(key=lambda d: d["id"])
     payload = {"schema": 1, "docs": docs}
     import hashlib
+
     data = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()
     version = hashlib.sha256(data).hexdigest()[:16]
     store.mkdir(parents=True, exist_ok=True)
@@ -122,10 +131,22 @@ class SearchIndex:
         qnorm = math.sqrt(sum(x * x for x in query.values()))
         results = []
         for doc in self.docs:
-            weights = {term: (1 + math.log(count)) * self.idf[term] for term, count in doc["tokens"].items()}
+            weights = {
+                term: (1 + math.log(count)) * self.idf[term]
+                for term, count in doc["tokens"].items()
+            }
             dnorm = math.sqrt(sum(x * x for x in weights.values()))
-            text_score = sum(query.get(term, 0) * weight for term, weight in weights.items()) / (qnorm * dnorm) if qnorm and dnorm else 0.0
-            image_score = cosine(visual, doc["visual"]) if visual is not None and doc["visual"] is not None else 0.0
+            text_score = (
+                sum(query.get(term, 0) * weight for term, weight in weights.items())
+                / (qnorm * dnorm)
+                if qnorm and dnorm
+                else 0.0
+            )
+            image_score = (
+                cosine(visual, doc["visual"])
+                if visual is not None and doc["visual"] is not None
+                else 0.0
+            )
             score = (text_score + image_score) / (int(bool(text.strip())) + int(visual is not None))
             if score > 0:
                 results.append({"id": doc["id"], "title": doc["title"], "score": round(score, 6)})

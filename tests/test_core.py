@@ -2,6 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+
 from catalog_search.core import SearchIndex, build_snapshot
 
 
@@ -29,7 +30,9 @@ class SnapshotTests(unittest.TestCase):
             catalog, store = root / "catalog.json", root / "index"
             catalog.write_text(json.dumps([{"id": "a", "title": "Lamp"}]))
             first = build_snapshot(catalog, store)
-            catalog.write_text(json.dumps([{"id": "a", "title": "Lamp"}, {"id": "a", "title": "Chair"}]))
+            catalog.write_text(
+                json.dumps([{"id": "a", "title": "Lamp"}, {"id": "a", "title": "Chair"}])
+            )
             with self.assertRaises(ValueError):
                 build_snapshot(catalog, store)
             self.assertEqual((store / "CURRENT").read_text(), first)
