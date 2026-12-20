@@ -129,7 +129,8 @@ first. The code for search was the same, so treat cloud latency as varying by at
 ## Fine-tuned encoder
 
 Measured on the v2 test split, 5,000 products that the results above did not use. Recall@1 for photo and title rises
-from 0.835 to 0.876. The service still uses the original model. [Training report](TRAINING.md).
+from 0.835 to 0.876. The local demo uses this model; the performance tables below are
+from the original one, which has the same size and speed. [Training report](TRAINING.md).
 
 ## Query rewriting with Gemini
 

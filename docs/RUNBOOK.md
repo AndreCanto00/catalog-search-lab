@@ -20,16 +20,26 @@ catalog-search rollback         # activates the previous different version
 catalog-search serve
 ```
 
-## Release a new index
+## Release a new index or model
+
+To release the fine-tuned model, embed the catalog with it, then build with its adapter and weights:
+
+```bash
+uv run python -m catalog_search.evaluation.embed --adapter models/random/epoch-3 \
+  --output results/training/embedding.json
+catalog-search build --adapter models/random/epoch-3 --weights results/training/selection.json
+```
 
 1. `build` writes an artifact next to the old ones. It cannot affect traffic.
-2. `promote` checks checksums, compatibility and 200 known queries. If one check fails, it exits with an
-   error and the active version does not change.
+2. `promote` checks checksums, compatibility and 200 known queries. Then it prints the MRR of the active version and
+   of the candidate for each query type. If one check fails, it exits with an error and the active version
+   does not change.
 3. Watch `/readyz` until `index_version` is the new version. Servers poll every 5 seconds.
 4. If quality or errors get worse, run `rollback`. It only adds one row.
 
 Two rollbacks in a row return to the newer version, because each one selects the previous different
-version. To choose a version yourself, use `promote VERSION`.
+version. `rollback` skips the quality comparison. `promote VERSION` selects a version yourself, but refuses one that
+ranks worse than the active version.
 
 Keep old artifact directories: a rollback needs the files.
 
@@ -81,6 +91,7 @@ In the cloud, export is on. To send local searches to the project as well, set
 | --- | --- | --- |
 | `/readyz` 503, `model: loading` | The encoder is starting or was replaced after a timeout | Wait. If it repeats, look for `model_unavailable` in the logs. |
 | `/readyz` 503, `index_version: null` | Nothing is active, or the database was down at start | `status`, then `promote` |
+| `refresh_error`: `The model does not reproduce the vectors of this index` | The artifact was embedded with another model or library version | `rollback`, then embed and build again |
 | `refresh_error` with a checksum message | The active artifact is damaged; the old engine still serves | `rollback`, then build again |
 | `degraded: ["product_metadata"]` | The database is unavailable | Restore it; the service recovers without a restart |
 | Export succeeds but Cloud Trace is empty | `observability.googleapis.com` is off, so the project has no bucket for traces. Google drops them without an error. | Apply the Terraform plan, which enables it; the bucket appears within a minute |

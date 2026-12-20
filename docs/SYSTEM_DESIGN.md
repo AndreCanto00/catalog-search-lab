@@ -1,7 +1,7 @@
 # System design
 
 This document describes the implemented system. Model, index and fusion choices are in
-[ADR 0002](adr/0002-encoder-index-and-fusion.md). The dataset is described in
+[ADR 0002](adr/0002-encoder-index-and-fusion.md) and [ADR 0004](adr/0004-fine-tuned-encoder.md). The dataset is described in
 [DATASET.md](DATASET.md).
 
 ```mermaid
@@ -9,9 +9,9 @@ flowchart LR
   subgraph Offline
     A[ABO metadata and photos<br/>pinned by hash] --> B[Manifest, splits, queries]
     B --> C[SigLIP 2 embeddings]
-    C --> D[Artifact<br/>HNSW, products, probes]
+    C --> D[Artifact<br/>HNSW, weights, LoRA adapter,<br/>labeled queries]
   end
-  D --> G{Gate: checksums,<br/>compatibility, probes}
+  D --> G{Gate: integrity,<br/>ranking against<br/>the active version}
   G -->|one INSERT| R[(PostgreSQL<br/>activations, products)]
   subgraph Service process
     W[Refresh thread] -->|swap one reference| E[Immutable engine]
@@ -29,7 +29,7 @@ flowchart LR
 
 1. Middleware caps the body while it streams and assigns a request ID.
 2. The service reads its engine reference once. The whole request uses that engine.
-3. The encoder process decodes the photo, checks its pixel count and embeds photo and text.
+3. The encoder process selects the model that this engine names. It decodes the photo, checks its pixel count and embeds photo and text.
 4. The fused vector retrieves 100 candidates from HNSW. TF-IDF adds its own top 100.
 5. All candidates get an exact hybrid score. Ties go to the lower product ID.
 6. PostgreSQL supplies titles for the engine's version.
@@ -41,6 +41,14 @@ a hash of its metadata, and the metadata has the SHA-256 of every file. Loading 
 schema, model version, dimension and record counts. `promote` also runs 200 known queries from the
 train split and needs 95% of them to find their product in the top 10.
 
+An artifact also holds 1,000 labeled validation products, embedded with its own model. `promote` ranks them with
+the candidate and the active version, and refuses a candidate that loses more than 0.01 MRR for any query type. Both
+catalogs are reduced to their shared products first, so a larger catalog does not count as worse.
+
+The LoRA adapter of a tuned model is part of the artifact. Before a server switches, it loads the adapter beside the
+current model and checks that it reproduces a stored photo and title vector.
+[ADR 0005](adr/0005-model-and-index-release.md) has the reasons and measurements.
+
 `activations` is append-only, and its newest row is the active version. Activation and rollback are
 each one `INSERT`. Servers poll every 5 seconds, load the new artifact beside the old one, then
 swap one reference. Different server processes can therefore serve different versions for a few
@@ -50,7 +58,8 @@ PostgreSQL holds the activation history and display metadata. It is not a second
 
 ## Failure behavior
 
-Each row has a test in `tests/test_service.py`, `tests/test_encoder.py` or `tests/test_artifacts.py`.
+Each row has a test in `tests/test_service.py`, `tests/test_encoder.py`, `tests/test_release.py` or
+`tests/test_artifacts.py`.
 
 | Failure | Behavior |
 | --- | --- |
@@ -60,6 +69,8 @@ Each row has a test in `tests/test_service.py`, `tests/test_encoder.py` or `test
 | Queue too long | 503 `overloaded`; the process is not killed |
 | No active index | 503 `index_unavailable`, not ready |
 | Corrupt candidate | `promote` fails, nothing changes |
+| Candidate ranks worse than the active version | `promote` names the query types and changes nothing |
+| Model does not match its index | The old engine keeps serving; `/readyz` shows the reason |
 | Artifact damaged after activation | The old engine keeps serving; `/readyz` shows the reason |
 | Database outage | Results without titles and `degraded: ["product_metadata"]`; the service retries after 5 seconds |
 | Product missing from metadata | The result has a null title |
@@ -127,12 +138,11 @@ the client.
 
 ## Known weak points
 
-Found in a review of the code on 2026-12-20 and not fixed yet.
+Found in a review of the code on 2026-12-20. Two others, the fixed model version and a gate that could not find a worse
+model, were fixed with [ADR 0005](adr/0005-model-and-index-release.md).
 
 | Weak point | Effect | Planned change |
 | --- | --- | --- |
-| The model version is a constant in the code | A new model needs a new image and a new index in two steps. An instance that restarts between them has nothing valid to serve | Release model, index and weights as one unit |
-| The release gate uses queries that the candidate already answers | It finds a damaged index, not a worse model | Compare with the active version on fixed queries, by query type |
 | The startup probe calls `/healthz`, which does not check the model or the index | The first requests can get 503 | Start only when ready, with a rule for the first deployment |
 | The encoder handles one request at a time | More clients add waiting, not throughput | Measure small batches |
 

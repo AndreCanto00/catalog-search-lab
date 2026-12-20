@@ -1,6 +1,7 @@
 # ADR 0004: Encoder after comparison and fine-tuning
 
-Status: accepted, 2026-12-20. Not in service yet. Extends [ADR 0002](0002-encoder-index-and-fusion.md), which chose
+Status: accepted, 2026-12-20. In service locally through
+[ADR 0005](0005-model-and-index-release.md). Extends [ADR 0002](0002-encoder-index-and-fusion.md), which chose
 SigLIP 2 without comparing other models.
 
 ## Decision
@@ -22,6 +23,8 @@ The last row is from the untouched v2 test split. The others are from v1 validat
 roughly. On validation, tuning changed MRR by +0.068 for photos and, with its new weights, by +0.027 for photo and title.
 
 ## Consequences
+
+The first two were implemented the same day in [ADR 0005](0005-model-and-index-release.md). They describe the state before it.
 
 - The model version must move out of the code and into the release, together with the index and the weights. Today an
   index for another model is refused, so a switch needs a new image and a new index in two steps.
