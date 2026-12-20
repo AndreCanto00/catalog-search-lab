@@ -24,3 +24,15 @@ Claude: append one entry per completed task with task ID, commit, command/check,
 | M2.8 | see log | `results/load_local_mps.json`, stage timings from the service | Model inference is 18.6 of about 23 ms for a fusion request. Vector search is 0.3 ms. C++ and TensorRT are not justified. |
 | M3.1 - M3.7 | see log | `pytest`, 82 tests, with a real PostgreSQL 16 server that the outage test stops and restarts | Pass. Includes activation and rollback while four readers run. |
 | M3.8 | see log | `make demo`, then `python -m catalog_search.evaluation.run_load` | 1,800 measured requests at concurrency 1, 4 and 8 without errors. Fusion p95 is 23.7 ms at concurrency 1 and 168 ms at 8; throughput levels off near 48 requests/s. |
+| Correction | 6a604f2 | `make data` in a fresh clone failed | The ignore rule `data/` also excluded `src/catalog_search/data/`, so commits from the benchmark up to `6a604f2` did not contain that package, and `git_dirty: false` in the first result files was wrong. All result files were then generated again from a clean clone of `6a604f2`. Quality numbers were identical and the index artifact had the same version, `2b29d2c4539a1061`. The commits named above for M1 and M2 need `6a604f2` to run. |
+| M4.1, M4.3 | see log | `docs/QUALITY_WORKFLOW.md`, `benchmark/hard_queries.json` | Contract documented. Holdout has 200 test queries; recall@1 is 0.218 for flagged and 0.715 for other test text queries. |
+| M4.2 | see log | `pytest tests/test_quality_agent.py` | 10 pass with a simulated model: valid, malformed, failing and slow output. |
+| M4.4, M4.5 | - | Not run | Blocked: no Google credentials in the isolated configuration. |
+| M5.1 | - | `gcloud projects describe ml-1-518312`, read only | Owner created the project on 2026-12-20; it is active and billing is enabled. Open: log in to the isolated configuration so that `guard.sh` passes. No resource created. |
+| M5.2 | - | `docs/COSTS.md` | Worksheet and cleanup plan written. Open: budget alerts, and some prices are unconfirmed. |
+| M5.3 | see log | `terraform fmt`, `terraform validate` | Valid. Open: a reviewed plan against the project. |
+| M5.4 preparation | see log | Image run locally with 4 CPUs, 4 GB, read-only artifacts, no internet, PostgreSQL 16 | Ready in 4 seconds as a non-root user, same results as outside the container. This was arm64; Cloud Run uses amd64. |
+| M5.5 | see log | `actionlint`, `shellcheck` | Pass. The workflow has never run, because there is no GitHub repository. |
+| M6.1, M6.5 | see log | Numbers compared with `results/` | README and application texts use only measured values and name what is not measured. |
+| M6.2 | see log | Clone, `make setup check test data`, then the demo command | 94 tests pass; data preparation took 7 min 11 s with the model already cached. |
+| M6.2a | see log | `docs/DEMO_DESIGN.md`, checks in headless Chrome | Pass. Screen reader, Safari and Firefox were not checked. |

@@ -38,9 +38,9 @@ fused validation queries (`results/learned_validation.json`):
 
 | Search | Recall@10 against exact | p50 | p95 |
 | --- | --- | --- | --- |
-| Exact (`IndexFlatIP`) | 1.0000 | 0.433 ms | 0.514 ms |
-| HNSW, efSearch 32 | 0.9902 | 0.042 ms | 0.077 ms |
-| HNSW, efSearch 128 | 0.9996 | 0.127 ms | 0.218 ms |
+| Exact (`IndexFlatIP`) | 1.0000 | 0.422 ms | 0.502 ms |
+| HNSW, efSearch 32 | 0.9902 | 0.039 ms | 0.068 ms |
+| HNSW, efSearch 128 | 0.9996 | 0.131 ms | 0.220 ms |
 
 At 10,000 products the saving is 0.3 ms per query, which is small next to model inference. Exact
 search would also be a sound choice at this size. HNSW is kept because exact cost grows linearly

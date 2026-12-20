@@ -1,0 +1,25 @@
+# Application texts
+
+Every number comes from the file in brackets. Remove the brackets before use.
+
+## CV bullets
+
+- Built a multimodal product search system (SigLIP 2, FAISS, FastAPI, PostgreSQL) that raised recall@1
+  from 40% to 84% over a TF-IDF and color-histogram baseline on 4,990 held-out products, using a
+  leakage-checked benchmark. [`results/baseline_test.json`, `results/learned_test.json`]
+- Designed content-addressed index releases with validation gates, atomic activation and rollback under
+  concurrent reads; served 10,000 products at 24 ms p95 for one client on a laptop, and used stage
+  timings to rule out a C++ rewrite of vector search. [`results/load_local_mps.json`,
+  `tests/test_service.py`]
+
+## Short description
+
+Catalog Search Lab finds the same product from a photo, a description, or both. It covers the full
+path from a hashed public dataset to a service with versioned indexes, tested failure behavior and
+tracing. The benchmark report states confidence intervals, typical errors and limitations.
+
+## Do not claim yet
+
+- Any effect of Gemini or ADK: the workflow has not been measured.
+- Any cloud deployment or cloud latency: nothing has been deployed.
+- Production traffic or scale beyond 10,000 products.

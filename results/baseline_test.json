@@ -805,35 +805,35 @@
    "text": {
     "requests": 500,
     "concurrency": 1,
-    "p50_ms": 0.187,
-    "p95_ms": 0.29,
-    "throughput_rps": 5174.3,
+    "p50_ms": 0.193,
+    "p95_ms": 0.295,
+    "throughput_rps": 5084.1,
     "errors": 0
    },
    "image": {
     "requests": 500,
     "concurrency": 1,
-    "p50_ms": 0.796,
-    "p95_ms": 0.977,
-    "throughput_rps": 1260.8,
+    "p50_ms": 0.789,
+    "p95_ms": 0.944,
+    "throughput_rps": 1267.3,
     "errors": 0
    },
    "fusion": {
     "requests": 500,
     "concurrency": 1,
-    "p50_ms": 0.833,
-    "p95_ms": 1.027,
-    "throughput_rps": 1197.4,
+    "p50_ms": 0.821,
+    "p95_ms": 0.974,
+    "throughput_rps": 1214.0,
     "errors": 0
    }
   },
   "build_seconds": {
-   "lexical": 0.187,
-   "histogram": 3.22
+   "lexical": 0.185,
+   "histogram": 3.066
   },
   "histogram_bytes": 479040,
   "lexical_bytes": 2915400,
-  "peak_memory_mb": 229.6
+  "peak_memory_mb": 232.1
  },
  "environment": {
   "processor": "Apple M4 Pro",
@@ -845,7 +845,7 @@
    "numpy": "2.5.5",
    "pillow": "12.3.0"
   },
-  "git_commit": "8545c4cb280c46421c4d226405c8681445495b50",
+  "git_commit": "6a604f2771b4d16d4ac92f233bc0d6effddc4cd1",
   "git_dirty": false
  }
 }

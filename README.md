@@ -1,42 +1,89 @@
 # Catalog Search Lab
 
-> **For the Claude coding agent:** start with [the handoff](docs/CLAUDE_HANDOFF.md) and follow [the atomic milestone plan](docs/MILESTONES.md). The code below is an initial prototype, not the completed portfolio project.
+Find the same product in a catalog from a photo, a description, or both. This is a complete retrieval
+system: a reproducible benchmark, a learned multimodal ranker, and a service that can change its index
+under load and roll it back.
 
-An executable **system design and ML baseline** for product retrieval. The service accepts a text query, an image, or both; searches a versioned catalog; and returns ranked products with the snapshot version used. It is intentionally small enough to inspect end to end.
+**On 4,990 held-out products, it ranks the right product first for 84% of combined photo and text
+queries. The TF-IDF and color-histogram baseline reaches 40%.**
 
-**Current state:** text uses TF–IDF cosine similarity; image uses a coarse color histogram. These are transparent baselines, **not learned multimodal embeddings**. The included five-record catalog is a smoke fixture, not a quality benchmark. No accuracy or scale claims are made from it.
+| Queries, test split | Baseline recall@1 | This system recall@1 | This system recall@10 |
+| --- | --- | --- | --- |
+| Photo and title | 0.401 | **0.841** | 0.984 |
+| Title | 0.384 | **0.669** | 0.918 |
+| Photo | 0.109 | **0.614** | 0.821 |
+| Title in another language | 0.078 | **0.362** | 0.717 |
 
-## Run locally
+A combined query takes 23 ms at p50 and 24 ms at p95 over local HTTP, with one client, 10,000
+products and an Apple M4 Pro. Model inference is about 80% of that time.
+[Full results, confidence intervals and limitations](docs/BENCHMARK.md).
 
-```bash
-python3 -m venv .venv
-. .venv/bin/activate
-pip install -e .
-catalog-search build examples/catalog.json
-catalog-search search "blue lamp"
-catalog-search serve
+```mermaid
+flowchart LR
+  Q[Photo, text or both] --> E[SigLIP 2<br/>own process]
+  E --> F[Fused query vector]
+  F --> V[FAISS HNSW]
+  Q --> L[TF-IDF]
+  V --> R[Exact hybrid score]
+  L --> R
+  R --> O[Ranked products<br/>+ model and index version]
+  A[Build] --> G{Checksums and<br/>known queries} --> P[(PostgreSQL<br/>activation log)]
+  P -. atomic swap or rollback .-> V
 ```
 
-In another terminal:
+![The demo compares a photo of red boots with the best match](docs/demo.png)
+
+## What to look at
+
+- **Evaluation that can be checked.** Products are split before queries are built. Size and color
+  variants are merged, and query and gallery share no field and no photo. Weights were chosen on
+  validation and committed before the test split was used.
+- **Safe index changes.** Artifacts are immutable and addressed by content. Activation and rollback are
+  one database insert. Tests run both while other threads search, and each response comes from exactly
+  one version.
+- **Defined failure behavior.** Tests stop the real database, kill the model process, and damage index
+  files. [The table](docs/SYSTEM_DESIGN.md#failure-behavior) lists what the client sees.
+- **Decisions with numbers.** Vector search is 0.3 ms of 23 ms, so there is no C++ or TensorRT here.
+  [ADR 0002](docs/adr/0002-encoder-index-and-fusion.md) shows when exact search would also do.
+
+## Run it
+
+You need [uv](https://docs.astral.sh/uv/), about 5 GB of disk, and macOS or Linux. No cloud account
+and no Docker.
 
 ```bash
-curl -s localhost:8000/healthz
+make setup   # Python 3.12 and locked dependencies
+make data    # once: 280 MB of products, 1.5 GB model, then embeddings; about 10 minutes on an M4 Pro
+make demo    # http://127.0.0.1:8000
+```
+
+```bash
 curl -s localhost:8000/v1/search -H 'Content-Type: application/json' \
-  -d '{"text":"blue lamp","limit":3}'
+  -d '{"text": "blue ceramic table lamp", "top_k": 3}'
 ```
 
-An image query uses `image_base64` in the same JSON body. Images must be at most 1 MB after decoding; request bodies at most 2 MB. To index images, add an `image` path relative to the catalog JSON file to each catalog row.
+Checks: `make check test`.
 
-```json
-[{"id":"lamp-01","title":"Blue ceramic lamp","image":"images/lamp.jpg"}]
-```
+## Status
 
-## System design
+| Part | State |
+| --- | --- |
+| Benchmark, retrieval, service, demo | Done, measured locally |
+| Gemini and ADK query rewriting | Built and tested with a simulated model. **Not measured yet**, so there is no quality claim. |
+| Private Google Cloud deployment | Terraform, container and scripts are ready. **Not deployed yet.** |
 
-See the [target system design](docs/SYSTEM_DESIGN.md) and [implementation plan](docs/MILESTONES.md). The prototype uses a complete immutable snapshot identified by a content hash. `CURRENT` changes only after the new snapshot is fully written. A failed build leaves the prior version live. Repointing `CURRENT` to an older version performs rollback.
+## Documents
 
-## Next measurable milestone
+[System design](docs/SYSTEM_DESIGN.md) ·
+[Benchmark](docs/BENCHMARK.md) ·
+[Dataset and license](docs/DATASET.md) ·
+[Runbook](docs/RUNBOOK.md) ·
+[Costs](docs/COSTS.md) ·
+[Demo design](docs/DEMO_DESIGN.md) ·
+[Walkthrough](docs/WALKTHROUGH.md) ·
+Decisions [0001](docs/adr/0001-prototype-audit.md),
+[0002](docs/adr/0002-encoder-index-and-fusion.md)
 
-Use a documented subset of [Amazon Berkeley Objects](https://registry.opendata.aws/amazon-berkeley-objects/) with product-level train/query separation. Measure Recall@1/10, p50/p95 latency, throughput, index size and memory for text-only, image-only and fusion. Replace histogram with a learned image encoder, then compare quality and operating cost. Publish the exact dataset manifest, evaluation code, hardware, seeds and results. The dataset is **not downloaded or bundled** by this repository yet.
-
-Run the current invariant tests with `PYTHONPATH=src python3 -m unittest discover -s tests -v`.
+Product data and photos: [Amazon Berkeley Objects](https://registry.opendata.aws/amazon-berkeley-objects/),
+credit Amazon.com, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Full credits are in
+[DATASET.md](docs/DATASET.md). This project is independent of Amazon, Google, Apple and Anthropic.

@@ -3210,33 +3210,33 @@
    "exact_faiss_flat": {
     "candidate_recall@10": 1.0,
     "p50_ms": 0.125,
-    "p95_ms": 0.148
+    "p95_ms": 0.146
    },
    "hnsw_by_ef_search": {
     "16": {
      "candidate_recall@10": 0.98,
      "p50_ms": 0.018,
-     "p95_ms": 0.026
+     "p95_ms": 0.03
     },
     "32": {
      "candidate_recall@10": 0.9952,
-     "p50_ms": 0.028,
-     "p95_ms": 0.041
+     "p50_ms": 0.029,
+     "p95_ms": 0.046
     },
     "64": {
      "candidate_recall@10": 0.9994,
-     "p50_ms": 0.047,
-     "p95_ms": 0.064
+     "p50_ms": 0.049,
+     "p95_ms": 0.072
     },
     "128": {
      "candidate_recall@10": 1.0,
-     "p50_ms": 0.084,
-     "p95_ms": 0.108
+     "p50_ms": 0.087,
+     "p95_ms": 0.119
     },
     "256": {
      "candidate_recall@10": 1.0,
-     "p50_ms": 0.161,
-     "p95_ms": 0.195
+     "p50_ms": 0.163,
+     "p95_ms": 0.23
     }
    },
    "hnsw_build_seconds": 0.3,
@@ -3249,37 +3249,37 @@
    "threads": 1,
    "exact_faiss_flat": {
     "candidate_recall@10": 1.0,
-    "p50_ms": 0.433,
-    "p95_ms": 0.514
+    "p50_ms": 0.422,
+    "p95_ms": 0.502
    },
    "hnsw_by_ef_search": {
     "16": {
      "candidate_recall@10": 0.9718,
      "p50_ms": 0.026,
-     "p95_ms": 0.047
+     "p95_ms": 0.046
     },
     "32": {
      "candidate_recall@10": 0.9902,
-     "p50_ms": 0.042,
-     "p95_ms": 0.077
+     "p50_ms": 0.039,
+     "p95_ms": 0.068
     },
     "64": {
      "candidate_recall@10": 0.997,
-     "p50_ms": 0.07,
-     "p95_ms": 0.117
+     "p50_ms": 0.066,
+     "p95_ms": 0.115
     },
     "128": {
      "candidate_recall@10": 0.9996,
-     "p50_ms": 0.127,
-     "p95_ms": 0.218
+     "p50_ms": 0.131,
+     "p95_ms": 0.22
     },
     "256": {
      "candidate_recall@10": 0.9996,
-     "p50_ms": 0.258,
-     "p95_ms": 0.397
+     "p50_ms": 0.26,
+     "p95_ms": 0.41
     }
    },
-   "hnsw_build_seconds": 1.75,
+   "hnsw_build_seconds": 1.73,
    "flat_bytes": 30720045,
    "hnsw_bytes": 33437858
   }
@@ -3296,7 +3296,7 @@
    "torch": "2.16.0",
    "transformers": "5.27.1"
   },
-  "git_commit": "a6ce1b96c2cc84c1d07377bcc940d5003bb3f89a",
+  "git_commit": "6a604f2771b4d16d4ac92f233bc0d6effddc4cd1",
   "git_dirty": false
  }
 }

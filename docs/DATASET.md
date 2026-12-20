@@ -56,7 +56,7 @@ is missing. Slices were fixed before any result was computed: `lookalike`,
 ## Reproduce
 
 ```bash
-uv run python -m catalog_search.data.abo
+uv run python -m catalog_search.data.abo   # also part of `make data`
 ```
 
 The command downloads about 280 MB. It resumes after an interruption, checks S3 checksums and fails

@@ -80,9 +80,9 @@ Measured on an Apple M4 Pro with the encoder on its GPU, 10,000 products, over l
 
 | Request | p50 / p95, 1 client | p50 / p95, 8 clients | Throughput, 8 clients |
 | --- | --- | --- | --- |
-| Text | 8.3 / 9.0 ms | 46.5 / 48.5 ms | 171 /s |
-| Image | 17.5 / 18.1 ms | 120.5 / 121.7 ms | 66 /s |
-| Text and image | 23.1 / 23.7 ms | 164.9 / 167.9 ms | 48 /s |
+| Text | 8.3 / 9.0 ms | 46.3 / 47.3 ms | 172 /s |
+| Image | 17.3 / 17.9 ms | 119.7 / 121.1 ms | 67 /s |
+| Text and image | 23.0 / 23.7 ms | 167.3 / 176.8 ms | 47 /s |
 
 Model inference takes 18.6 ms of a combined request. Vector search takes 0.3 ms, ranking 0.2 ms and
 metadata 0.4 ms. The encoder handles one request at a time, so more clients add queueing and
