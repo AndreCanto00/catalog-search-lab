@@ -54,6 +54,7 @@ Claude: append one entry per completed task with task ID, commit, command/check,
 | M7.4 Speed | see log | `experiments/encoder_comparison/tuned_speed.json` | Same number of parameters, same CPU time. |
 | M7.5 Documents | see log | Every number compared with its result file | `docs/TRAINING.md`, `docs/EXPERIMENTS.md`, ADR 0004, model card, README, application texts. |
 | M7.6 Model and index as one release | 404da41 | `tests/test_release.py`, `tests/test_service.py`, `results/release.json`, Linux container check | 1,796 searches during a switch and a rollback with real models: 0 failed, 0 mixed. The gate refused the original model over the tuned one. First threshold for the model check, 0.999, was too loose for some titles; measured and set to 0.99999. |
+| M7.7 CPU runtimes | see log | `experiments/cpu_runtime/results.json` | ONNX Runtime with 8-bit blocks: photo 96.3 to 50.3 ms, title 36.1 to 15.6 ms, passes the release gate. The usual 8-bit conversion fails it, with photo MRR 0.691 to 0.213. Local arm64 container only; the service is unchanged. The Cloud Run part of the original task is now M7.8. |
 
 ## Commit identifiers
 

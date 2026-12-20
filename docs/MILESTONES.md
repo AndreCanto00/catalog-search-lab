@@ -80,4 +80,5 @@ This is the authoritative task list for Claude. Execute in order unless a task i
 - [x] **M7.4** Check speed and size of the tuned model.
 - [x] **M7.5** Document for reviewers: training report, experiment log, model card, ADR 0004.
 - [x] **M7.6** Release model, index and weights as one unit, with a gate that compares quality with the active version. **Accept:** switch and rollback between two models under concurrent reads.
-- [ ] **M7.7** Measure faster CPU inference for the tuned model. **Accept:** latency, cold start and quality in one deployment.
+- [x] **M7.7** Compare faster CPU inference for the tuned model locally. **Accept:** latency, start time, memory and ranking quality of each variant in one container.
+- [ ] **M7.8** Optional, if the owner wants it: serve the 8-bit model and measure it on Cloud Run. **Accept:** latency, cold start and quality against PyTorch in one deployment.

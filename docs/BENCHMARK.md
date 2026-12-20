@@ -132,6 +132,12 @@ Measured on the v2 test split, 5,000 products that the results above did not use
 from 0.835 to 0.876. The local demo uses this model; the performance tables below are
 from the original one, which has the same size and speed. [Training report](TRAINING.md).
 
+## Faster inference on CPU
+
+In a local arm64 container, 8-bit weights in blocks cut the model time for a photo from 96.3 to 50.3 ms and for a title from
+36.1 to 15.6 ms, with MRR within 0.002. Not in service and not measured in the cloud.
+[Comparison of seven variants](../experiments/cpu_runtime/README.md).
+
 ## Query rewriting with Gemini
 
 On 200 difficult text queries, the workflow raised MRR from 0.374 to 0.454, failures included. 59% of
