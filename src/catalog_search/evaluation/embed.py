@@ -9,14 +9,10 @@ from pathlib import Path
 import numpy as np
 
 from catalog_search.data.abo import load_manifest
-from catalog_search.encoder import MODEL_REVISION, MODEL_VERSION, Encoder
+from catalog_search.encoder import Encoder
 from catalog_search.evaluation.harness import environment, peak_memory_mb
 from catalog_search.images import decode_image
-
-
-def embedding_dir(artifacts: Path, benchmark: Path) -> Path:
-    manifest = json.loads((benchmark / "protocol.json").read_text())["manifest_sha256"]
-    return artifacts / f"embeddings-{manifest[:12]}-{MODEL_REVISION[:12]}"
+from catalog_search.model import MODEL_VERSION, embedding_dir
 
 
 def main() -> None:

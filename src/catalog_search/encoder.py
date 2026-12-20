@@ -10,10 +10,8 @@ import torch
 from PIL import Image
 from transformers import AutoModel, AutoProcessor
 
-MODEL_ID = "google/siglip2-base-patch16-224"
-MODEL_REVISION = "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2"
-MODEL_VERSION = f"{MODEL_ID}@{MODEL_REVISION[:12]}"
-DIMENSION = 768
+from catalog_search.model import DIMENSION, MODEL_ID, MODEL_REVISION
+
 TEXT_TOKENS = 64  # SigLIP was trained with fixed-length padding; other lengths lower quality
 
 Vectors = npt.NDArray[np.float32]
@@ -28,7 +26,9 @@ class Encoder:
 
     def __init__(self, device: str | None = None) -> None:
         self.device = device or default_device()
-        self.processor: Any = AutoProcessor.from_pretrained(MODEL_ID, revision=MODEL_REVISION)
+        self.processor: Any = AutoProcessor.from_pretrained(  # type: ignore[no-untyped-call]
+            MODEL_ID, revision=MODEL_REVISION
+        )
         self.model: Any = (
             AutoModel.from_pretrained(MODEL_ID, revision=MODEL_REVISION, dtype=torch.float32)
             .to(self.device)

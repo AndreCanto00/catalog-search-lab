@@ -16,10 +16,9 @@ from catalog_search.baselines import LexicalIndex
 from catalog_search.data.abo import load_manifest
 from catalog_search.data.queries import freeze_queries, load_queries
 from catalog_search.data.schema import Query
-from catalog_search.encoder import MODEL_VERSION
-from catalog_search.evaluation.embed import embedding_dir
 from catalog_search.evaluation.harness import environment, percentiles
 from catalog_search.evaluation.metrics import DEPTH, report, summarize
+from catalog_search.model import MODEL_VERSION, embedding_dir
 from catalog_search.ranking import Weights, fuse
 from catalog_search.vectors import build_hnsw, exact_search, overlap
 
@@ -117,7 +116,9 @@ def main() -> None:
         )
 
     def vector_scores(selected: list[Query], image_weight: float) -> np.ndarray:
-        return np.stack([fuse(*embed(q), image_weight) for q in selected]) @ gallery.T
+        fused = np.stack([fuse(*embed(q), image_weight) for q in selected])
+        scores: np.ndarray = fused @ gallery.T
+        return scores
 
     def lexical_scores(selected: list[Query]) -> np.ndarray:
         return np.stack(
