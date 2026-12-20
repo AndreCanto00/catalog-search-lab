@@ -18,3 +18,4 @@ __pycache__/
 infra/gcp/dev.env
 *.tfplan
 /experiments/**/*.png
+!/experiments/gallery_photos/same_kind_of_shot.png
