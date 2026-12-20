@@ -46,6 +46,8 @@ Claude: append one entry per completed task with task ID, commit, command/check,
 | Findings | see log | Reading the data back from Google Cloud | Without the Observability API, exports return success and the traces are dropped; Terraform now enables it. FastAPI's own telemetry recorded query strings, so it is off and a test checks that. |
 | Photo search errors, exploratory | see log | `experiments/photo_errors/`, run twice with identical results | On validation, reranking the top 20 by patch similarity adds 0.0120 MRR for photos and 0.0048 for photo and title. Cropping white-background photos lowers MRR. The test split was not used, and the service is unchanged. |
 | Release review | see log | `src/catalog_search/cli.py`, `artifacts.py`, `infra/gcp/terraform/service.tf` read | Three weak points found and not yet fixed: the release gate checks index integrity but not quality; the model version is fixed in the code, so a model change is not one atomic release; the startup probe passes before the service is ready. |
+| Protocol v2 | 26ff7cb | `catalog_search.data.holdout`, `tests/test_benchmark.py` | 5,000 new test and 6,237 new training products, no product, photo or title shared with v1. Frozen before the comparison below and not yet embedded. |
+| Encoder comparison | see log | `experiments/encoder_comparison/` | SigLIP 2 stays. PE Core ties it in English and drops from 0.416 to 0.181 recall@1 in other languages. DINOv2 alone is far behind on photos. SigLIP 2 and PE Core together add 0.028 MRR on photos, at about twice the model time. Validation only. |
 
 ## Commit identifiers
 
