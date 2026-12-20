@@ -1,0 +1,52 @@
+{
+ "requests": 365,
+ "statuses": {
+  "200": 365
+ },
+ "events_s": {
+  "activate_job_done": 61.8,
+  "rollback_job_done": 104.5
+ },
+ "sequence": [
+  {
+   "status": 200,
+   "version": "2b29d2c4539a1061",
+   "from_s": 0.0,
+   "responses": 231
+  },
+  {
+   "status": 200,
+   "version": "35826bf77bc96479",
+   "from_s": 60.2,
+   "responses": 64
+  },
+  {
+   "status": 200,
+   "version": "2b29d2c4539a1061",
+   "from_s": 76.7,
+   "responses": 1
+  },
+  {
+   "status": 200,
+   "version": "35826bf77bc96479",
+   "from_s": 76.9,
+   "responses": 49
+  },
+  {
+   "status": 200,
+   "version": "2b29d2c4539a1061",
+   "from_s": 103.3,
+   "responses": 20
+  }
+ ],
+ "results_per_version": {
+  "2b29d2c4539a1061": 1,
+  "35826bf77bc96479": 1
+ },
+ "note": "Sequence is ordered by the time the client sent each request. The single old-version response sent at 76.7 s was delayed on the client side and processed after the rollback: the server logged 113 responses of the new version, as the client did, and none of the old version between the two changes.",
+ "server_log_utc": {
+  "activated": "2026-12-20T14:04:42.709Z",
+  "rolled_back": "2026-12-20T14:05:25.576Z",
+  "instances": 1
+ }
+}

@@ -56,7 +56,7 @@ This is the authoritative task list for Claude. Execute in order unless a task i
 - [x] **M5.1** Verify active identity is `OWNER_EMAIL`, create a new dedicated project, and record project ID. **Accept:** no resource of another account touched.
 - [x] **M5.2** Estimate cost for each planned service and configure budget alerts below the €20/month ceiling. **Accept:** cost worksheet and cleanup plan; stop if projected cost exceeds ceiling.
 - [x] **M5.3** Write Terraform for required APIs, private artifact storage, service accounts/IAM, Cloud Run, monitoring and budget configuration where supported. **Accept:** `terraform fmt`, validation and reviewed plan.
-- [ ] **M5.4** Build and deploy a private service with a small index; use Vertex AI/Gemini only for the measured M4 workflow. **Accept:** authenticated smoke queries and readiness check pass.
+- [x] **M5.4** Build and deploy a private service with a small index; use Vertex AI/Gemini only for the measured M4 workflow. **Accept:** authenticated smoke queries and readiness check pass.
 - [x] **M5.5** Configure GitHub Actions for build/test and a manual cloud deployment path using short-lived credentials. **Accept:** workflow definitions validate; no public GitHub publication required now.
 - [ ] **M5.6** Measure cloud cold start, p50/p95 latency, errors and observed spend; compare to local results. **Accept:** report identifies environment and workload.
 - [ ] **M5.7** Test rollback and teardown on the dedicated project. **Accept:** rollback proof, cleanup command and inventory of any intentionally retained resources; stop billable resources after tests.

@@ -40,3 +40,6 @@ Claude: append one entry per completed task with task ID, commit, command/check,
 | M5.1 | see log | `infra/gcp/guard.sh` | Pass: personal account, project `ml-1-518312`. The project had no buckets before. |
 | M5.2 | see log | `gcloud billing budgets list` | Budget of 15 EUR active, alerts at 25, 50, 90 and 100 percent, and on a forecast of 100 percent. |
 | M5.3 | see log | Two plans read and applied: 15 resources, then 4 | The first apply failed because the IAM API was not in the list. Added, applied again. |
+| M5.4 | see log | Plan of 9 resources applied, `deploy.sh publish`, authenticated queries, `/readyz` | Ready; same top 3 products as locally. A request without a token gets 403. The first queries after the first activation got 503. |
+| M5.6 | see log | `results/load_cloud_run.json`, `results/cold_start_cloud_run.json` | 900 requests, 0 errors; combined p50 710 ms with one client; cold start 30.6 s, one sample. Open: observed spend, which billing reports later. |
+| M5.7 | see log | `results/rollback_cloud_run.json`, `deploy.sh destroy-plan` | Rollback under traffic: 365 responses, all 200. Teardown plan of 25 resources created. Open: apply it. |

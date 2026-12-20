@@ -88,7 +88,10 @@ Model inference takes 18.6 ms of a combined request. Vector search takes 0.3 ms,
 metadata 0.4 ms. The encoder handles one request at a time, so more clients add queueing and
 little throughput. The first useful change would be batching requests in the encoder, or more
 replicas. A C++ search path would speed up about 2% of the request. TensorRT needs an NVIDIA GPU,
-which neither the development machine nor the planned Cloud Run service has. Neither is built.
+which neither the development machine nor the Cloud Run service has. Neither is built.
+
+On Cloud Run with 4 vCPUs and no GPU, a combined request takes 710 ms at p50, and one instance handles
+1.6 per second. [The benchmark report](BENCHMARK.md#cloud-service-performance) has the details.
 
 ## Telemetry
 
