@@ -6,18 +6,21 @@ from the validation result, so test labels cannot influence any choice.
 
 import argparse
 import json
+import tempfile
 import time
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 
+from catalog_search.artifacts import CatalogItem, build_artifact, load_artifact
 from catalog_search.baselines import LexicalIndex
 from catalog_search.data.abo import load_manifest
 from catalog_search.data.queries import freeze_queries, load_queries
 from catalog_search.data.schema import Query
+from catalog_search.engine import Engine
 from catalog_search.evaluation.harness import environment, percentiles
-from catalog_search.evaluation.metrics import DEPTH, report, summarize
+from catalog_search.evaluation.metrics import DEPTH, rank_of, report, summarize
 from catalog_search.model import MODEL_VERSION, embedding_dir
 from catalog_search.ranking import Weights, fuse
 from catalog_search.vectors import build_hnsw, exact_search, overlap
@@ -160,6 +163,30 @@ def main() -> None:
         for system, w in systems.items():
             scores = vector_scores(selected, w.image) + w.lexical * lexical_by_set[name]
             quality[system][name] = report(selected, ranks_from_scores(scores, relevant[name]))
+
+    # The same two-stage code that the service runs, on an artifact for this split.
+    with tempfile.TemporaryDirectory() as folder_name:
+        items = [
+            CatalogItem(
+                product_id=p.product_id,
+                title=p.title,
+                product_type=p.product_type,
+                description=p.description,
+                image_path=p.gallery_image.path,
+            )
+            for p in (everything[row] for row in kept)
+        ]
+        version = build_artifact(
+            Path(folder_name), items, gallery, weights, protocol["manifest_sha256"], gallery[:1], []
+        )
+        engine = Engine(load_artifact(Path(folder_name), version))
+    quality["served"] = {}
+    for name, selected in sorted(by_set.items()):
+        ranks = [
+            rank_of([h.product_id for h in engine.search(q.text, *embed(q), DEPTH)], q.product_id)
+            for q in selected
+        ]
+        quality["served"][name] = report(selected, np.array(ranks))
 
     sample = by_set["fusion"][:500]
     fused = np.stack([fuse(*embed(q), weights.image) for q in sample])
