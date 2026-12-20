@@ -100,6 +100,9 @@ model versions, and stage timings. The telemetry module has no field for query t
 a test checks that neither appears in spans or logs. `Server-Timing` returns the stage timings to
 the client. Set `CATALOG_TRACE_CONSOLE=true` to print spans.
 
+There is no exporter to a tracing or metrics backend yet. In the cloud, only the JSON logs are
+collected, and the OpenTelemetry metrics are recorded but not read by anything.
+
 ## API
 
 The service publishes its schema at `/openapi.json`, with examples for text, image and combined

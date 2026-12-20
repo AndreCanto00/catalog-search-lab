@@ -59,14 +59,14 @@ This is the authoritative task list for Claude. Execute in order unless a task i
 - [x] **M5.4** Build and deploy a private service with a small index; use Vertex AI/Gemini only for the measured M4 workflow. **Accept:** authenticated smoke queries and readiness check pass.
 - [x] **M5.5** Configure GitHub Actions for build/test and a manual cloud deployment path using short-lived credentials. **Accept:** workflow definitions validate; no public GitHub publication required now.
 - [ ] **M5.6** Measure cloud cold start, p50/p95 latency, errors and observed spend; compare to local results. **Accept:** report identifies environment and workload.
-- [ ] **M5.7** Test rollback and teardown on the dedicated project. **Accept:** rollback proof, cleanup command and inventory of any intentionally retained resources; stop billable resources after tests.
+- [x] **M5.7** Test rollback and teardown on the dedicated project. **Accept:** rollback proof, cleanup command and inventory of any intentionally retained resources; stop billable resources after tests.
 
 ## M6 — Portfolio presentation and final review
 
 - [x] **M6.1** Rewrite the English README first screen with problem, contribution, architecture and verified headline results. **Accept:** no unmeasured scale/performance claims.
 - [x] **M6.2** Add a one-command local demo and a 2–3 minute scripted walkthrough or recording plan. **Accept:** fresh-checkout dry run succeeds.
 - [x] **M6.2a** Design and implement the demo UI using the installed Apple and Anthropic design skills. **Accept:** design rationale references applied principles; responsive, keyboard and loading/error/empty-state checks pass.
-- [ ] **M6.3** Finalize architecture diagram, capacity math, ADRs, failure modes, rollout and rollback runbook. **Accept:** documents match code and observed behavior.
-- [ ] **M6.4** Add a benchmark report with all baselines, ablations, environment, uncertainty and limitations. **Accept:** another engineer can reproduce from manifest and commands.
+- [x] **M6.3** Finalize architecture diagram, capacity math, ADRs, failure modes, rollout and rollback runbook. **Accept:** documents match code and observed behavior.
+- [x] **M6.4** Add a benchmark report with all baselines, ablations, environment, uncertainty and limitations. **Accept:** another engineer can reproduce from manifest and commands.
 - [x] **M6.5** Draft two truthful CV bullets and a short project description for applications. **Accept:** every number is traceable to benchmark output.
 - [ ] **M6.6** Run final local checks, secret scan, private-cloud cleanup audit and repository review. **Accept:** final handoff lists passed checks, unresolved risks and exact next steps for later public release.

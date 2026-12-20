@@ -51,6 +51,8 @@ resource "google_sql_database" "catalog" {
   count    = local.deployed
   name     = "catalog"
   instance = google_sql_database_instance.registry[0].name
+  # PostgreSQL refuses to drop a database or role in use; deleting the instance removes both.
+  deletion_policy = "ABANDON"
 }
 
 # Ephemeral and write-only values never reach the Terraform state.
@@ -65,6 +67,7 @@ resource "google_sql_user" "service" {
   instance            = google_sql_database_instance.registry[0].name
   password_wo         = ephemeral.random_password.database.result
   password_wo_version = 1
+  deletion_policy     = "ABANDON"
 }
 
 resource "google_secret_manager_secret" "database_url" {

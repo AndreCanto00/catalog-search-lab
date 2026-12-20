@@ -26,8 +26,12 @@ IAM keeps the service private, but this case shows why it must be removed after 
 ```bash
 infra/gcp/deploy.sh destroy-plan   # read the plan
 infra/gcp/deploy.sh apply
-infra/gcp/deploy.sh inventory      # only the Terraform state bucket should remain
+infra/gcp/deploy.sh inventory      # shows what remains
 ```
+
+Cloud Build creates two buckets outside Terraform, `PROJECT_cloudbuild` and one ending in
+`cloudbuild-logs`. Remove them with `gcloud storage rm -r`. The plan also removes the budget and its
+alerts. On 2026-12-20 all of this was done, and only the state bucket remained.
 
 The state bucket `PROJECT-tfstate` is created outside Terraform and costs under $0.01 per month.
 Deleting the project removes it as well.

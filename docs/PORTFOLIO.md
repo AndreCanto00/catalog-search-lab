@@ -22,5 +22,6 @@ tracing. The benchmark report states confidence intervals, typical errors and li
 
 - A Gemini gain without its failure rate: MRR rose from 0.374 to 0.454 on 200 difficult queries, but
   59% of the calls failed. The workflow is not part of the service.
-- Any cloud deployment or cloud latency: nothing has been deployed.
+- Laptop latency as cloud latency: on Cloud Run a combined query took 710 ms at p50, not 23 ms. The
+  service ran privately for about an hour and was then removed.
 - Production traffic or scale beyond 10,000 products.

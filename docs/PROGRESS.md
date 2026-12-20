@@ -27,9 +27,6 @@ Claude: append one entry per completed task with task ID, commit, command/check,
 | Correction | 6a604f2 | `make data` in a fresh clone failed | The ignore rule `data/` also excluded `src/catalog_search/data/`, so commits from the benchmark up to `6a604f2` did not contain that package, and `git_dirty: false` in the first result files was wrong. All result files were then generated again from a clean clone of `6a604f2`. Quality numbers were identical and the index artifact had the same version, `2b29d2c4539a1061`. The commits named above for M1 and M2 need `6a604f2` to run. |
 | M4.1, M4.3 | see log | `docs/QUALITY_WORKFLOW.md`, `benchmark/hard_queries.json` | Contract documented. Holdout has 200 test queries; recall@1 is 0.218 for flagged and 0.715 for other test text queries. |
 | M4.2 | see log | `pytest tests/test_quality_agent.py` | 10 pass with a simulated model: valid, malformed, failing and slow output. |
-| M5.1 | - | `gcloud projects describe ml-1-518312`, read only | Owner created the project on 2026-12-20; it is active and billing is enabled. Open: log in to the isolated configuration so that `guard.sh` passes. No resource created. |
-| M5.2 | - | `docs/COSTS.md` | Worksheet and cleanup plan written. Open: budget alerts, and some prices are unconfirmed. |
-| M5.3 | see log | `terraform fmt`, `terraform validate` | Valid. Open: a reviewed plan against the project. |
 | M5.4 preparation | see log | Image run locally with 4 CPUs, 4 GB, read-only artifacts, no internet, PostgreSQL 16 | Ready in 4 seconds as a non-root user, same results as outside the container. This was arm64; Cloud Run uses amd64. |
 | M5.5 | see log | `actionlint`, `shellcheck` | Pass. The workflow has never run, because there is no GitHub repository. |
 | M6.1, M6.5 | see log | Numbers compared with `results/` | README and application texts use only measured values and name what is not measured. |
@@ -42,4 +39,5 @@ Claude: append one entry per completed task with task ID, commit, command/check,
 | M5.3 | see log | Two plans read and applied: 15 resources, then 4 | The first apply failed because the IAM API was not in the list. Added, applied again. |
 | M5.4 | see log | Plan of 9 resources applied, `deploy.sh publish`, authenticated queries, `/readyz` | Ready; same top 3 products as locally. A request without a token gets 403. The first queries after the first activation got 503. |
 | M5.6 | see log | `results/load_cloud_run.json`, `results/cold_start_cloud_run.json` | 900 requests, 0 errors; combined p50 710 ms with one client; cold start 30.6 s, one sample. Open: observed spend, which billing reports later. |
-| M5.7 | see log | `results/rollback_cloud_run.json`, `deploy.sh destroy-plan` | Rollback under traffic: 365 responses, all 200. Teardown plan of 25 resources created. Open: apply it. |
+| M5.7 | see log | `results/rollback_cloud_run.json`; `deploy.sh destroy-plan`, `apply`, `inventory` | Rollback under traffic: 365 responses, all 200. The first teardown stopped because PostgreSQL would not drop a user and database in use. Fixed with `deletion_policy = "ABANDON"` and run again: only the Terraform state bucket remains. |
+| M6.3, M6.4 | see log | Documents compared with the code and `results/` | Cloud results, cold start and the missing telemetry exporter are stated. |
