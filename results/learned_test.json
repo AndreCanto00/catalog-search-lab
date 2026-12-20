@@ -2890,37 +2890,37 @@
    "threads": 1,
    "exact_faiss_flat": {
     "candidate_recall@10": 1.0,
-    "p50_ms": 0.207,
-    "p95_ms": 0.247
+    "p50_ms": 0.205,
+    "p95_ms": 0.24
    },
    "hnsw_by_ef_search": {
     "16": {
      "candidate_recall@10": 0.9832,
      "p50_ms": 0.02,
-     "p95_ms": 0.029
+     "p95_ms": 0.032
     },
     "32": {
      "candidate_recall@10": 0.997,
-     "p50_ms": 0.03,
-     "p95_ms": 0.04
+     "p50_ms": 0.032,
+     "p95_ms": 0.048
     },
     "64": {
      "candidate_recall@10": 0.9994,
      "p50_ms": 0.054,
-     "p95_ms": 0.086
+     "p95_ms": 0.083
     },
     "128": {
      "candidate_recall@10": 0.9998,
-     "p50_ms": 0.105,
-     "p95_ms": 0.168
+     "p50_ms": 0.099,
+     "p95_ms": 0.151
     },
     "256": {
      "candidate_recall@10": 1.0,
-     "p50_ms": 0.191,
-     "p95_ms": 0.292
+     "p50_ms": 0.19,
+     "p95_ms": 0.272
     }
    },
-   "hnsw_build_seconds": 0.66,
+   "hnsw_build_seconds": 0.62,
    "flat_bytes": 15329325,
    "hnsw_bytes": 16683722
   },
@@ -2930,37 +2930,37 @@
    "threads": 1,
    "exact_faiss_flat": {
     "candidate_recall@10": 1.0,
-    "p50_ms": 0.427,
-    "p95_ms": 0.52
+    "p50_ms": 0.423,
+    "p95_ms": 0.494
    },
    "hnsw_by_ef_search": {
     "16": {
      "candidate_recall@10": 0.9768,
-     "p50_ms": 0.025,
-     "p95_ms": 0.044
+     "p50_ms": 0.028,
+     "p95_ms": 0.047
     },
     "32": {
      "candidate_recall@10": 0.9948,
-     "p50_ms": 0.041,
-     "p95_ms": 0.072
+     "p50_ms": 0.039,
+     "p95_ms": 0.069
     },
     "64": {
      "candidate_recall@10": 0.9974,
-     "p50_ms": 0.071,
-     "p95_ms": 0.123
+     "p50_ms": 0.068,
+     "p95_ms": 0.113
     },
     "128": {
      "candidate_recall@10": 0.9998,
-     "p50_ms": 0.128,
-     "p95_ms": 0.204
+     "p50_ms": 0.126,
+     "p95_ms": 0.209
     },
     "256": {
      "candidate_recall@10": 1.0,
-     "p50_ms": 0.26,
+     "p50_ms": 0.25,
      "p95_ms": 0.378
     }
    },
-   "hnsw_build_seconds": 1.83,
+   "hnsw_build_seconds": 1.73,
    "flat_bytes": 30720045,
    "hnsw_bytes": 33437858
   }
@@ -2977,7 +2977,7 @@
    "torch": "2.16.0",
    "transformers": "5.27.1"
   },
-  "git_commit": "8545c4cb280c46421c4d226405c8681445495b50",
+  "git_commit": "6a604f2771b4d16d4ac92f233bc0d6effddc4cd1",
   "git_dirty": false
  }
 }

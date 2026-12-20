@@ -5,31 +5,31 @@
  "timing": {
   "gallery_image": {
    "items": 10000,
-   "seconds": 98.3,
-   "items_per_second": 101.7
+   "seconds": 95.9,
+   "items_per_second": 104.2
   },
   "query_image": {
    "items": 10000,
-   "seconds": 101.1,
-   "items_per_second": 98.9
+   "seconds": 94.3,
+   "items_per_second": 106.1
   },
   "title": {
    "items": 10000,
-   "seconds": 29.1,
-   "items_per_second": 343.4
+   "seconds": 25.9,
+   "items_per_second": 385.6
   },
   "title_other": {
    "items": 10000,
-   "seconds": 29.2,
-   "items_per_second": 343.0
+   "seconds": 25.9,
+   "items_per_second": 386.2
   },
   "description": {
    "items": 10000,
-   "seconds": 29.4,
-   "items_per_second": 340.6
+   "seconds": 30.1,
+   "items_per_second": 332.6
   }
  },
- "peak_memory_mb": 2650.1,
+ "peak_memory_mb": 2994.3,
  "environment": {
   "processor": "Apple M4 Pro",
   "logical_cpus": 12,
@@ -41,7 +41,7 @@
    "torch": "2.16.0",
    "transformers": "5.27.1"
   },
-  "git_commit": "f2e088bae3adfc944229f1b6f894d8eb783fa3bc",
-  "git_dirty": true
+  "git_commit": "6a604f2771b4d16d4ac92f233bc0d6effddc4cd1",
+  "git_dirty": false
  }
 }
