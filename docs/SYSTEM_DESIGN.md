@@ -1,46 +1,105 @@
-# System design specification
+# System design
 
-## Logical architecture
+This document describes the implemented system. Model, index and fusion choices are in
+[ADR 0002](adr/0002-encoder-index-and-fusion.md). The dataset is described in
+[DATASET.md](DATASET.md).
 
 ```mermaid
 flowchart LR
-  A[ABO manifest and assets] --> B[Validation and feature extraction]
-  B --> C[Immutable model and FAISS index artifacts]
-  C --> D[Version registry / activation pointer]
-  U[Client] --> E[FastAPI retrieval service]
-  D --> E
-  E --> F[Candidate retrieval]
-  F --> G[Ranking / fusion]
-  G --> U
-  E --> H[OpenTelemetry]
-  I[Gemini + ADK quality workflow] --> E
-  I --> J[Offline evaluation report]
-  P[(PostgreSQL metadata)] --> E
+  subgraph Offline
+    A[ABO metadata and photos<br/>pinned by hash] --> B[Manifest, splits, queries]
+    B --> C[SigLIP 2 embeddings]
+    C --> D[Artifact<br/>HNSW, products, probes]
+  end
+  D --> G{Gate: checksums,<br/>compatibility, probes}
+  G -->|one INSERT| R[(PostgreSQL<br/>activations, products)]
+  subgraph Service process
+    W[Refresh thread] -->|swap one reference| E[Immutable engine]
+    S[FastAPI] --> E
+  end
+  R --> W
+  D --> W
+  S <--> M[Encoder child process]
+  S -->|titles| R
+  U[Client] --> S
+  S --> T[OpenTelemetry, JSON logs]
 ```
 
-## Required design decisions to document before implementation
+## Request path
 
-1. Query/gallery semantics, product ID stability and metadata schema.
-2. Encoder choice and preprocessing, embedding dimensionality/normalization, model license and version.
-3. FAISS index type, exact-search reference, recall/latency tradeoff, rebuild strategy and memory estimate.
-4. Fusion and ranking formula, treatment of missing image/text, score calibration and top-K behavior.
-5. Artifact format, checksums, atomic activation, multi-process consistency and rollback semantics.
-6. PostgreSQL's role: product metadata and artifact/version registry, not a second unexplained search index.
-7. Failure behavior: corrupted image, missing asset, model timeout, stale index, database outage, partial build and Gemini/API failure.
-8. Deployment topology and why each managed GCP service is used; local-to-cloud differences.
+1. Middleware caps the body while it streams and assigns a request ID.
+2. The service reads its engine reference once. The whole request uses that engine.
+3. The encoder process decodes the photo, checks its pixel count and embeds photo and text.
+4. The fused vector retrieves 100 candidates from HNSW. TF-IDF adds its own top 100.
+5. All candidates get an exact hybrid score. Ties go to the lower product ID.
+6. PostgreSQL supplies titles for the engine's version.
 
-## API contract target
+## Artifacts, activation and rollback
 
-`POST /v1/search` accepts a validated text and/or image request with `top_k`; returns ordered product IDs, score components, model version, index version and request ID. `GET /healthz` is liveness; `GET /readyz` checks loaded model/index compatibility and required dependencies. Define a typed error schema and size limits. Keep an OpenAPI example in the repository. Do not expose index activation as an unauthenticated public endpoint.
+An artifact directory is written under a temporary name and published with one rename. Its version is
+a hash of its metadata, and the metadata has the SHA-256 of every file. Loading checks the hashes,
+schema, model version, dimension and record counts. `promote` also runs 200 known queries from the
+train split and needs 95% of them to find their product in the top 10.
 
-## Update and rollback invariant
+`activations` is append-only, and its newest row is the active version. Activation and rollback are
+each one `INSERT`. Servers poll every 5 seconds, load the new artifact beside the old one, then
+swap one reference. Different server processes can therefore serve different versions for a few
+seconds. Each response names its version, so this is visible and each response stays coherent.
 
-Build candidate artifacts in isolation. Validate schema, checksum, record counts, known-query results and benchmark gates. Publish the artifact, then atomically update a single activation reference. A request must use one coherent model/index pair. Preserve the previous working version until the new one is proven. Rollback changes only the activation reference and is tested end to end.
+PostgreSQL holds the activation history and display metadata. It is not a second search index.
 
-## Performance and capacity analysis
+## Failure behavior
 
-Calculate storage as product count × embedding dimension × bytes per element, plus FAISS and metadata overhead. Estimate index build time and query complexity for exact and ANN search. Benchmark at specified concurrency, catalog size and hardware; include decode, preprocessing, model inference, ANN and metadata fetch timings. Record p50/p95 latency, throughput, errors, memory and cold start. SLO targets should be justified from actual baseline measurements before they become release gates.
+Each row has a test in `tests/test_service.py`, `tests/test_encoder.py` or `tests/test_artifacts.py`.
 
-## Cloud design constraints
+| Failure | Behavior |
+| --- | --- |
+| Corrupt, oversized or unsupported image | 422 `invalid_image`; more bytes than allowed gives 413 |
+| Malformed request | 422 `invalid_request`, without repeating the input |
+| Model too slow | 503 `model_unavailable`; the process is killed and replaced |
+| Queue too long | 503 `overloaded`; the process is not killed |
+| No active index | 503 `index_unavailable`, not ready |
+| Corrupt candidate | `promote` fails, nothing changes |
+| Artifact damaged after activation | The old engine keeps serving; `/readyz` shows the reason |
+| Database outage | Results without titles and `degraded: ["product_metadata"]`; the service retries after 5 seconds |
+| Product missing from metadata | The result has a null title |
 
-Use a private Cloud Run service if it supports the selected serving path within budget; keep heavyweight index builds offline or in a bounded job. Evaluate Vertex AI only for a clear purpose (for example Gemini access), and document the alternative. Terraform owns project services, IAM, artifact storage, service deployment, monitoring/budget resources where supported, and teardown. Use GitHub Actions for lint/test/build/plan without requiring public deployment. A deployment workflow must be manual and target the dedicated project only. No long-lived service-account key in GitHub.
+A server that starts during a database outage is not ready, because it cannot learn which version
+is active.
+
+## Capacity
+
+Vector storage is `products x 768 x 4` bytes: 30.7 MB for 10,000 products. The HNSW file is
+33.4 MB, 9% more. The engine also keeps one decoded copy of the vectors for exact scoring. By the
+same arithmetic, 1 million products need about 3.3 GB for the index and 3.1 GB for that copy. This
+is an estimate and was not tested. At that size the copy should go, and sharding or
+quantization would need its own measurement.
+
+Measured on an Apple M4 Pro with the encoder on its GPU, 10,000 products, over local HTTP
+(`results/load_local_mps.json`):
+
+| Request | p50 / p95, 1 client | p50 / p95, 8 clients | Throughput, 8 clients |
+| --- | --- | --- | --- |
+| Text | 8.3 / 9.0 ms | 46.5 / 48.5 ms | 171 /s |
+| Image | 17.5 / 18.1 ms | 120.5 / 121.7 ms | 66 /s |
+| Text and image | 23.1 / 23.7 ms | 164.9 / 167.9 ms | 48 /s |
+
+Model inference takes 18.6 ms of a combined request. Vector search takes 0.3 ms, ranking 0.2 ms and
+metadata 0.4 ms. The encoder handles one request at a time, so more clients add queueing and
+little throughput. The first useful change would be batching requests in the encoder, or more
+replicas. A C++ search path would speed up about 2% of the request. TensorRT needs an NVIDIA GPU,
+which neither the development machine nor the planned Cloud Run service has. Neither is built.
+
+## Telemetry
+
+Each search creates one span and one JSON log line with request ID, outcome, modality, index and
+model versions, and stage timings. The telemetry module has no field for query text or images, and
+a test checks that neither appears in spans or logs. `Server-Timing` returns the stage timings to
+the client. Set `CATALOG_TRACE_CONSOLE=true` to print spans.
+
+## API
+
+The service publishes its schema at `/openapi.json`, with examples for text, image and combined
+requests. `GET /healthz` is liveness. `GET /readyz` needs a loaded index and model. Activation is a
+CLI command and is not exposed over HTTP. The API has no authentication of its own: it listens on
+localhost, and in the cloud it relies on Cloud Run IAM.
