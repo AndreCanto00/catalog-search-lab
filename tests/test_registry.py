@@ -3,6 +3,7 @@ import pytest
 from conftest import make_artifact
 
 from catalog_search.artifacts import load_artifact
+from catalog_search.config import Settings
 from catalog_search.registry import Registry, RegistryError, migrate
 
 
@@ -48,3 +49,12 @@ def test_product_metadata_belongs_to_a_version(tmp_path, registry):
     registry.register(load_artifact(tmp_path, version))
     assert registry.products(version, ["P0001", "missing"])["P0001"]["title"] == "Item 1"
     assert registry.products("f" * 16, ["P0001"]) == {}
+
+
+def test_socket_url_with_placeholder_host_is_accepted_and_used(database):
+    """The cloud secret has this form: the query parameter must win over the host part."""
+    url = database.url.replace("@/", "@localhost/")
+    settings = Settings(database_url=url)
+    registry = Registry(settings.database_url.get_secret_value())
+    assert registry.active_version() is None
+    registry.close()

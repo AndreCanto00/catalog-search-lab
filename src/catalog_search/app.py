@@ -35,6 +35,7 @@ from catalog_search.registry import Registry
 from catalog_search.service import IndexUnavailableError, SearchService
 from catalog_search.telemetry import configure, observe_search
 
+MODEL_START_SECONDS = 110
 WEB = Path(__file__).parent / "web"
 PAGE_POLICY = (
     "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; "
@@ -73,6 +74,8 @@ def create_app(settings: Settings, service: SearchService | None = None) -> Fast
         encoder = EncoderProcess(settings.model_device)
         app.state.service = SearchService(settings, registry, encoder)
         app.state.service.start()
+        # A cold instance takes no requests until the model is loaded.
+        encoder.wait_ready(MODEL_START_SECONDS)
         yield
         app.state.service.stop()
         encoder.close()

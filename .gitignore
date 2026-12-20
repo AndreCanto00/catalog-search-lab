@@ -16,3 +16,4 @@ artifacts/
 *.tfvars
 !*.example.tfvars
 infra/gcp/dev.env
+*.tfplan
