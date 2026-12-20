@@ -19,7 +19,9 @@ def main() -> None:
     parser.add_argument("--port", type=int, default=8000)
     options = parser.parse_args()
     settings = Settings()
-    server = pgserver.get_server(settings.artifact_dir.resolve() / "demo-postgres")
+    server = pgserver.get_server(  # type: ignore[attr-defined]
+        settings.artifact_dir.resolve() / "demo-postgres"
+    )
     try:
         url = server.get_uri()
         with psycopg.connect(url) as connection:
