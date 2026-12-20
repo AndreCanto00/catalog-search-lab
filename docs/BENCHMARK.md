@@ -126,6 +126,11 @@ export on, p50 rose by 0.2 to 0.35 ms on the laptop, measured with 300 requests 
 That second deployment, with 50 requests per type, had a combined p50 of 554 ms against 710 ms in the
 first. The code for search was the same, so treat cloud latency as varying by at least this much.
 
+## Fine-tuned encoder
+
+Measured on the v2 test split, 5,000 products that the results above did not use. Recall@1 for photo and title rises
+from 0.835 to 0.876. The service still uses the original model. [Training report](TRAINING.md).
+
 ## Query rewriting with Gemini
 
 On 200 difficult text queries, the workflow raised MRR from 0.374 to 0.454, failures included. 59% of
@@ -139,7 +144,8 @@ and the cost are in [ADR 0003](adr/0003-quality-workflow.md).
   describe the whole ABO catalog.
 - The query photo is another photo from the same listing, not one taken by a customer.
 - The test catalog has 4,990 products. A larger one is harder, and no larger one was tested.
-- Only one learned model was evaluated.
+- The tables above cover one learned model. [Two others](../experiments/encoder_comparison/README.md) were compared on
+  validation only.
 - Local latency has client and server on one laptop. Cloud latency has one client location and one
   short run.
 - The service applies its weights to its full catalog of 10,000 products; they were tuned on 3,001.

@@ -18,7 +18,7 @@ Status: accepted, 2026-12-20. Written after the validation run and before the te
 Reasons: the ABO images are at most 256 pixels, so a larger input size would upsample them. About
 half of the products have a non-English title, and SigLIP 2 is multilingual. One model covers both
 modalities, so there is one embedding space and one index. No other checkpoint was benchmarked, so
-this is a reasoned choice and not a measured best.
+this is a reasoned choice and not a measured best. [ADR 0004](0004-fine-tuned-encoder.md) later compared two others.
 
 Risk: WebLI is a web crawl. It may contain ABO product photos, which would raise the scores. This
 cannot be checked from public information.
