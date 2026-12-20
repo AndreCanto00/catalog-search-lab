@@ -40,6 +40,7 @@ class SearchService:
         # encoder uses the model that each request names, so the two can never be mixed.
         self.engine: Engine | None = None
         self.refresh_error: str | None = None
+        self._nothing_active = False  # the registry answered, and no release is active
         self._database_down_until = 0.0
         self._stop = threading.Event()
         self._thread = threading.Thread(target=self._refresh_loop, daemon=True)
@@ -61,6 +62,7 @@ class SearchService:
         """Follow the registry. On any failure, keep serving the engine already in memory."""
         try:
             version = self.registry.active_version()
+            self._nothing_active = version is None
             current = self.engine
             if version is not None and (current is None or current.version != version):
                 artifact = load_artifact(Path(self.settings.artifact_dir), version)
@@ -151,6 +153,15 @@ class SearchService:
             return None
         finally:
             record.stage("metadata", time.perf_counter() - start)
+
+    @property
+    def admits_traffic(self) -> bool:
+        """Whether a starting server may take requests.
+
+        The first deployment has no release yet. It must start anyway, or nothing could be promoted
+        to it. Any other server waits for its index, also when it cannot ask which one is active.
+        """
+        return self.encoder.ready and (self.engine is not None or self._nothing_active)
 
     @property
     def database_ok(self) -> bool:

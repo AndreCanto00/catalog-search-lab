@@ -165,8 +165,42 @@ def test_model_failures(live, failure, status, code):
     assert ("Retry-After" in response.headers) == (status == 503)
 
 
-def test_no_active_index_is_not_ready(stack):
+def test_server_takes_no_traffic_before_its_model_and_index_are_loaded(stack):
+    promote(stack.settings, stack.registry, make_artifact(stack.settings.artifact_dir))
+    assert stack.get("/healthz").status_code == 200
+    assert stack.get("/startupz").status_code == 503
     stack.service.start()
+    assert stack.get("/startupz").status_code == 200
+    assert stack.post("/v1/search", json={"text": "1"}).status_code == 200
+    stack.service.encoder.ready = False
+    assert stack.get("/startupz").status_code == 503
+
+
+def test_server_that_starts_during_a_database_outage_waits_for_its_index(stack, database):
+    promote(stack.settings, stack.registry, make_artifact(stack.settings.artifact_dir))
+    database.stop()
+    try:
+        stack.service.start()
+        assert stack.service.refresh_error == "database unavailable"
+        assert stack.get("/startupz").status_code == 503
+    finally:
+        database.start()
+    wait_for(lambda: stack.get("/startupz").status_code == 200, 15)
+    assert stack.post("/v1/search", json={"text": "1"}).status_code == 200
+
+
+def test_server_with_a_damaged_active_release_takes_no_traffic(stack):
+    version = make_artifact(stack.settings.artifact_dir)
+    promote(stack.settings, stack.registry, version)
+    (artifact_path(stack.settings.artifact_dir, version) / "index.faiss").write_bytes(b"damaged")
+    stack.service.start()
+    assert "checksum" in stack.service.refresh_error
+    assert stack.get("/startupz").status_code == 503
+
+
+def test_first_deployment_starts_without_a_release_but_is_not_ready(stack):
+    stack.service.start()
+    assert stack.get("/startupz").status_code == 200
     assert stack.get("/healthz").status_code == 200
     assert stack.get("/readyz").status_code == 503
     response = stack.post("/v1/search", json={"text": "1"})

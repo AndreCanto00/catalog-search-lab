@@ -153,6 +153,11 @@ def create_app(settings: Settings, service: SearchService | None = None) -> Fast
         )
         return JSONResponse(body.model_dump(), 200 if ready else 503)
 
+    @app.get("/startupz", responses={503: {}})
+    def startupz(request: Request) -> JSONResponse:
+        started = request.app.state.service.admits_traffic
+        return JSONResponse({"started": started}, 200 if started else 503)
+
     errors: dict[int | str, dict[str, Any]] = {
         status: {"model": ErrorResponse} for status in (413, 422, 500, 503)
     }

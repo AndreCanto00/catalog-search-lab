@@ -75,8 +75,20 @@ Each row has a test in `tests/test_service.py`, `tests/test_encoder.py`, `tests/
 | Database outage | Results without titles and `degraded: ["product_metadata"]`; the service retries after 5 seconds |
 | Product missing from metadata | The result has a null title |
 
-A server that starts during a database outage is not ready, because it cannot learn which version
-is active.
+### When a new server takes traffic
+
+Cloud Run sends requests to a server only after `GET /startupz` succeeds. The model must be loaded, and then:
+
+| Registry says | Takes traffic | Reason |
+| --- | --- | --- |
+| A version is active, and it is loaded | Yes | Normal start |
+| A version is active, but it cannot be loaded | No | A new revision fails, and the old one keeps the traffic |
+| Nothing is active | Yes, searches get 503 `index_unavailable` | First deployment: it must succeed before anything can be promoted |
+| No answer | No, it asks again every 5 seconds | It cannot learn which version is active |
+
+Cloud Run stops a server that is not admitted after 120 seconds of checks. With no other server running, callers wait
+during a database outage instead of getting a quick 503. The check applies only to the start: a running server keeps
+its engine and its traffic when the database fails.
 
 ## Capacity
 
@@ -138,17 +150,17 @@ the client.
 
 ## Known weak points
 
-Found in a review of the code on 2026-12-20. Two others, the fixed model version and a gate that could not find a worse
-model, were fixed with [ADR 0005](adr/0005-model-and-index-release.md).
+Found in a review of the code on 2026-12-20. Three others are fixed: the fixed model version and a gate that could not
+find a worse model, with [ADR 0005](adr/0005-model-and-index-release.md), and a server that took traffic before it was
+ready, with `/startupz`.
 
 | Weak point | Effect | Planned change |
 | --- | --- | --- |
-| The startup probe calls `/healthz`, which does not check the model or the index | The first requests can get 503 | Start only when ready, with a rule for the first deployment |
 | The encoder handles one request at a time | More clients add waiting, not throughput | Measure small batches |
 
 ## API
 
 The service publishes its schema at `/openapi.json`, with examples for text, image and combined
-requests. `GET /healthz` is liveness. `GET /readyz` needs a loaded index and model. Activation is a
+requests. `GET /healthz` is liveness. `GET /startupz` decides when a new server takes traffic. `GET /readyz` needs a loaded index and model. Activation is a
 CLI command and is not exposed over HTTP. The API has no authentication of its own: it listens on
 localhost, and in the cloud it relies on Cloud Run IAM.
