@@ -1,0 +1,155 @@
+{
+ "whole_title": {
+  "ar": {
+   "titles": 327,
+   "correct": 0.9817,
+   "guesses": {
+    "ar": 321,
+    "en": 3,
+    "de": 3
+   }
+  },
+  "cs": {
+   "titles": 85,
+   "correct": 0.9176,
+   "guesses": {
+    "cs": 78,
+    "en": 6,
+    "de": 1
+   }
+  },
+  "de": {
+   "titles": 212,
+   "correct": 0.9245,
+   "guesses": {
+    "de": 196,
+    "en": 8,
+    "fr": 6,
+    "es": 1
+   }
+  },
+  "en": {
+   "titles": 3001,
+   "correct": 0.9717,
+   "guesses": {
+    "en": 2916,
+    "fr": 40,
+    "de": 20,
+    "es": 16
+   }
+  },
+  "es": {
+   "titles": 105,
+   "correct": 0.981,
+   "guesses": {
+    "es": 103,
+    "en": 2
+   }
+  },
+  "fr": {
+   "titles": 111,
+   "correct": 0.973,
+   "guesses": {
+    "fr": 108,
+    "de": 2,
+    "en": 1
+   }
+  },
+  "hi": {
+   "titles": 534,
+   "correct": 0.9944,
+   "guesses": {
+    "hi": 531,
+    "es": 1,
+    "de": 1,
+    "fr": 1
+   }
+  },
+  "ja": {
+   "titles": 43,
+   "correct": 0.9767,
+   "guesses": {
+    "ja": 42,
+    "fr": 1
+   }
+  }
+ },
+ "first_3_words": {
+  "ar": {
+   "titles": 327,
+   "correct": 0.9419,
+   "guesses": {
+    "ar": 308,
+    "en": 13,
+    "de": 4,
+    "es": 2
+   }
+  },
+  "cs": {
+   "titles": 85,
+   "correct": 0.9059,
+   "guesses": {
+    "cs": 77,
+    "en": 6,
+    "de": 1,
+    "fr": 1
+   }
+  },
+  "de": {
+   "titles": 212,
+   "correct": 0.7406,
+   "guesses": {
+    "de": 157,
+    "en": 34,
+    "fr": 13,
+    "cs": 8
+   }
+  },
+  "en": {
+   "titles": 3001,
+   "correct": 0.8304,
+   "guesses": {
+    "en": 2492,
+    "fr": 199,
+    "cs": 166,
+    "de": 93
+   }
+  },
+  "es": {
+   "titles": 105,
+   "correct": 0.5524,
+   "guesses": {
+    "es": 58,
+    "en": 26,
+    "de": 9,
+    "cs": 6
+   }
+  },
+  "fr": {
+   "titles": 111,
+   "correct": 0.8108,
+   "guesses": {
+    "fr": 90,
+    "en": 11,
+    "es": 5,
+    "de": 3
+   }
+  },
+  "hi": {
+   "titles": 534,
+   "correct": 0.9326,
+   "guesses": {
+    "hi": 498,
+    "en": 33,
+    "cs": 3
+   }
+  },
+  "ja": {
+   "titles": 43,
+   "correct": 1.0,
+   "guesses": {
+    "ja": 43
+   }
+  }
+ }
+}

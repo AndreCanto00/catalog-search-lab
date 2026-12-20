@@ -1,0 +1,180 @@
+{
+ "note": "Simulated. There is no real traffic.",
+ "index_version": "c255989271ecefdf",
+ "model": "google/siglip2-base-patch16-224@75de2d55ec2d+lora.30a4058907ce",
+ "limits": {
+  "text": 0.1479,
+  "image": 0.8456,
+  "fusion": 0.5558
+ },
+ "rules": {
+  "weak_share_above": 0.1,
+  "language_share_change_above": 0.15
+ },
+ "scenarios": {
+  "no_change": {
+   "searches": 600,
+   "weak_share": {
+    "text": 0.078,
+    "image": 0.054,
+    "fusion": 0.041,
+    "all": 0.06
+   },
+   "languages": {
+    "en": 0.971,
+    "fr": 0.012,
+    "de": 0.007,
+    "es": 0.005,
+    "cs": 0.005
+   },
+   "alerts": [],
+   "alert_rate_in_windows_of_200": {
+    "0%": {
+     "weak_results": 0.009,
+     "language": 0.0,
+     "any": 0.009
+    }
+   }
+  },
+  "other_languages": {
+   "searches": 600,
+   "weak_share": {
+    "text": 0.221,
+    "image": 0.032,
+    "fusion": 0.104,
+    "all": 0.137
+   },
+   "languages": {
+    "hi": 0.417,
+    "ar": 0.216,
+    "de": 0.149,
+    "fr": 0.074,
+    "cs": 0.052,
+    "es": 0.05,
+    "ja": 0.032,
+    "en": 0.011
+   },
+   "alerts": [
+    "weak_results",
+    "language"
+   ],
+   "alert_rate_in_windows_of_200": {
+    "0%": {
+     "weak_results": 0.011,
+     "language": 0.0,
+     "any": 0.011
+    },
+    "25%": {
+     "weak_results": 0.116,
+     "language": 1.0,
+     "any": 1.0
+    },
+    "50%": {
+     "weak_results": 0.402,
+     "language": 1.0,
+     "any": 1.0
+    },
+    "100%": {
+     "weak_results": 0.92,
+     "language": 1.0,
+     "any": 1.0
+    }
+   }
+  },
+  "products_not_in_catalog": {
+   "searches": 600,
+   "weak_share": {
+    "text": 0.278,
+    "image": 0.116,
+    "fusion": 0.259,
+    "all": 0.223
+   },
+   "languages": {
+    "en": 0.971,
+    "fr": 0.017,
+    "es": 0.007,
+    "de": 0.005
+   },
+   "alerts": [
+    "weak_results"
+   ],
+   "alert_rate_in_windows_of_200": {
+    "0%": {
+     "weak_results": 0.011,
+     "language": 0.0,
+     "any": 0.011
+    },
+    "25%": {
+     "weak_results": 0.445,
+     "language": 0.0,
+     "any": 0.445
+    },
+    "50%": {
+     "weak_results": 0.958,
+     "language": 0.0,
+     "any": 0.958
+    },
+    "100%": {
+     "weak_results": 1.0,
+     "language": 0.0,
+     "any": 1.0
+    }
+   }
+  },
+  "dark_blurred_photos": {
+   "searches": 600,
+   "weak_share": {
+    "text": 0.043,
+    "image": 0.155,
+    "fusion": 0.244,
+    "all": 0.138
+   },
+   "languages": {
+    "en": 0.971,
+    "fr": 0.017,
+    "es": 0.005,
+    "de": 0.005,
+    "cs": 0.002
+   },
+   "alerts": [
+    "weak_results"
+   ],
+   "alert_rate_in_windows_of_200": {
+    "0%": {
+     "weak_results": 0.008,
+     "language": 0.0,
+     "any": 0.008
+    },
+    "25%": {
+     "weak_results": 0.113,
+     "language": 0.0,
+     "any": 0.113
+    },
+    "50%": {
+     "weak_results": 0.432,
+     "language": 0.0,
+     "any": 0.432
+    },
+    "100%": {
+     "weak_results": 0.942,
+     "language": 0.0,
+     "any": 0.942
+    }
+   }
+  }
+ },
+ "seconds": 46.1,
+ "environment": {
+  "processor": "Apple M4 Pro",
+  "logical_cpus": 12,
+  "memory_gb": 24.0,
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "python": "3.12.12",
+  "packages": {
+   "numpy": "2.5.5",
+   "pillow": "12.3.0"
+  },
+  "git_commit": "1cf1a13b8f22b1496460215f408efc489b7df7d1",
+  "git_dirty": true
+ }
+}

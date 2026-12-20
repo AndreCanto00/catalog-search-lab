@@ -7,13 +7,14 @@ from dataclasses import dataclass
 import numpy as np
 import numpy.typing as npt
 
-from catalog_search.artifacts import Artifact, InvalidArtifactError
+from catalog_search.artifacts import Artifact, Evaluation, InvalidArtifactError
 from catalog_search.baselines import LexicalIndex
 from catalog_search.ranking import Weights, fuse
 
 CANDIDATES = 100  # from each of the vector and lexical indexes
 PROBE_DEPTH = 10
 PROBE_RECALL = 0.95
+WEAK_PERCENTILE = 5
 
 Vectors = npt.NDArray[np.float32]
 
@@ -37,6 +38,26 @@ class Engine:
         self.index = artifact.index
         self.gallery: Vectors = artifact.index.reconstruct_n(0, artifact.index.ntotal)
         self.lexical = LexicalIndex([item.description for item in artifact.items])
+        self.weak_below = self._weak_limits(artifact.evaluation)
+
+    def _weak_limits(self, known: Evaluation | None) -> dict[str, float]:
+        """For each input type, the best similarity that 5% of the release's own queries stay below.
+
+        Scores of two models, or of photos and text, cannot be compared. So the limits come from
+        the labeled queries of the same release.
+        """
+        if known is None:
+            return {}
+        title, photo = known.title_vectors, known.photo_vectors
+        queries = {
+            "text": title,
+            "image": photo,
+            "fusion": fuse(title, photo, self.weights.image),
+        }
+        return {
+            name: float(np.percentile((vectors @ self.gallery.T).max(axis=1), WEAK_PERCENTILE))
+            for name, vectors in queries.items()
+        }
 
     def search(
         self,

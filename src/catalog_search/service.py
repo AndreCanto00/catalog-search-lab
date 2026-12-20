@@ -19,6 +19,7 @@ from catalog_search.encoder_process import (
 )
 from catalog_search.engine import Engine, Hit, check_probes
 from catalog_search.images import MAX_PIXELS, InvalidImageError
+from catalog_search.language import detect
 from catalog_search.registry import Registry
 from catalog_search.telemetry import SearchRecord, log_event
 
@@ -135,6 +136,10 @@ class SearchService:
         # Waiting for the encoder plus the cost of crossing the process boundary.
         record.stage("encoder_wait", elapsed - sum(encoding.seconds.values()))
         hits = engine.search(text, encoding.text, encoding.image, top_k, record.stage)
+        record.best_score = max(hit.vector_score for hit in hits)
+        if (limit := engine.weak_below.get(record.modality)) is not None:
+            record.weak = record.best_score < limit
+        record.language = detect(text) if text else "none"
         return engine, hits
 
     def describe(
