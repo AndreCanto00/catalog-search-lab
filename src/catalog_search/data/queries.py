@@ -123,13 +123,15 @@ def check_integrity(products: list[Product], queries: list[Query]) -> None:
             raise ValueError(f"{query.query_id} uses a gallery photo")
 
 
-def freeze_queries(benchmark: Path, products: list[Product]) -> dict[str, Any]:
+def freeze_queries(
+    benchmark: Path, products: list[Product], version: str = PROTOCOL_VERSION
+) -> dict[str, Any]:
     queries = build_queries(products)
     check_integrity(products, queries)
     lines = "".join(query.model_dump_json() + "\n" for query in queries).encode()
     manifest = gzip.decompress((benchmark / "manifest.jsonl.gz").read_bytes())
     protocol = {
-        "protocol_version": PROTOCOL_VERSION,
+        "protocol_version": version,
         "manifest_sha256": hashlib.sha256(manifest).hexdigest(),
         "queries_sha256": hashlib.sha256(lines).hexdigest(),
         "queries": {

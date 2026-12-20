@@ -53,10 +53,21 @@ Query sets: `text`, `image`, `fusion`, `text_multilingual`, and `fusion_incomple
 is missing. Slices were fixed before any result was computed: `lookalike`,
 `color_or_shape_variant`, `sparse_title`, `near_identical_photo`, `title_in_description`.
 
+## Protocol v2: a second, untouched test split
+
+The v1 test split has been used to report results, so it cannot judge a new model choice fairly.
+`src/catalog_search/data/holdout.py` continues the same fixed product order with the same rules, over
+listings that v1 never used: 5,000 test products and 6,237 more training products. No product, photo
+or title is shared with v1, and a test checks this. The files are in `benchmark/v2/`.
+
+Model choices use v1 train and validation. The v2 test split is embedded once, after the model and its
+settings are committed. It was frozen before any other encoder was compared.
+
 ## Reproduce
 
 ```bash
 uv run python -m catalog_search.data.abo   # also part of `make data`
+uv run python -m catalog_search.data.holdout   # protocol v2
 ```
 
 The command downloads about 280 MB. It resumes after an interruption, checks S3 checksums and fails
