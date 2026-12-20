@@ -1,6 +1,6 @@
 # Progress log
 
-Claude: append one entry per completed task with task ID, commit, command/check, observed result and any blocker. Do not mark an acceptance criterion passed without evidence.
+One entry per completed task: task ID, commit, check that was run, observed result and any blocker. No acceptance criterion is marked passed without evidence.
 
 | Task | Commit | Verification | Result / blocker |
 | --- | --- | --- | --- |
@@ -63,6 +63,7 @@ Claude: append one entry per completed task with task ID, commit, command/check,
 | Findings of the cloud test | see log | Cloud Run logs, `tests/test_service.py`, `tests/test_config.py` | The first real deployment was refused by `/startupz`: no tables yet. Fixed, with a test that fails without the fix. ONNX Runtime threads spun between the two models; fixed with 4 threads that do not spin. ONNX Runtime sent one telemetry event at import; now disabled before import. Two of my load runs mixed two releases because the switch took 78 s; they are not used. 150 tests pass. |
 | M8.6 Prepare publication | see log | Fresh clone: `make setup check test`; link check of every Markdown file; history search; copy script tried on a clone | 147 passed, 1 skipped (needs local model files). No broken links after one fix. Secrets: none found in any commit. The copy for GitHub drops the two planning documents and other organizations' names from all 55 commits. No LICENSE yet. Not published. |
 | M8.6 Publish on GitHub | see log | Owner chose MIT, name `catalog-search-lab`, public. `make check test`; history scan of the copy for other organizations' names, personal email, tokens and keys; first CI run | 150 tests pass. Copy: 59 commits, no match. Pushed to `AndreCanto00/catalog-search-lab` over HTTPS. First CI run passed in 1m16s, with a warning that `actions/checkout@v4` and `astral-sh/setup-uv@v6` target Node.js 20. `deploy.yml` not run. |
+| README: how this was built | see log | `make check`; history and copy scan | README says who decided and who wrote the code. Task list and log no longer address the agent or name the two unpublished planning files. |
 
 ## Commit identifiers
 

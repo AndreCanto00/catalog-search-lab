@@ -1,6 +1,6 @@
 # Atomic implementation plan
 
-This is the authoritative task list for Claude. Execute in order unless a task is explicitly independent. Mark each checkbox only after its acceptance check passes. Record command, result, commit and blockers in `PROGRESS.md`. Keep work local; private GCP tests are authorized under `CLAUDE_HANDOFF.md`.
+The task list for the project, in order. A checkbox is ticked only after its acceptance check passes. Each task's command, result, commit and blockers are in `PROGRESS.md`. Cloud tests ran in a private project with a budget of 20 EUR per month.
 
 ## M0 — Audit and establish engineering baseline
 
@@ -85,7 +85,7 @@ This is the authoritative task list for Claude. Execute in order unless a task i
 
 ## M8 — Operations and publication
 
-Approved by the owner on 2026-12-20. The order of work is in `docs/SESSION_HANDOVER.md`.
+Approved by the owner on 2026-12-20.
 
 - [x] **M8.1** Admit traffic only when model and index are loaded, with a rule for the first deployment, when nothing is active. **Accept:** tests for a normal start, a start without an active release and a start during a database outage.
 - [x] **M8.2** Monitor the model: score distribution, weak or empty results, query language. **Accept:** metrics without query content; a simulated change of the queries is detected; documented as simulated.
