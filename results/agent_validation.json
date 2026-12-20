@@ -1,0 +1,1687 @@
+{
+ "split": "validation",
+ "model": "gemini-3.8-flash",
+ "limits": {
+  "model_calls": 1,
+  "rewrites": 3
+ },
+ "margin": 0.00531,
+ "original_weight": 0.0,
+ "control_weight": 10.0,
+ "mrr_by_original_weight": {
+  "workflow": {
+   "0.0": 0.5789,
+   "0.25": 0.5648,
+   "0.5": 0.5681,
+   "1.0": 0.5592,
+   "2.0": 0.5282,
+   "3.0": 0.517,
+   "5.0": 0.4802,
+   "10.0": 0.4397
+  },
+  "control": {
+   "0.0": 0.3512,
+   "0.25": 0.3514,
+   "0.5": 0.359,
+   "1.0": 0.3624,
+   "2.0": 0.3762,
+   "3.0": 0.3768,
+   "5.0": 0.3882,
+   "10.0": 0.3978
+  }
+ },
+ "baseline": {
+  "all": {
+   "queries": 100,
+   "recall@1": {
+    "value": 0.21,
+    "ci95": [
+     0.13,
+     0.29
+    ]
+   },
+   "recall@10": {
+    "value": 0.76,
+    "ci95": [
+     0.68,
+     0.84
+    ]
+   },
+   "mrr@100": {
+    "value": 0.3979,
+    "ci95": [
+     0.3335,
+     0.4668
+    ]
+   }
+  },
+  "slices": {
+   "color_or_shape_variant": {
+    "queries": 2,
+    "recall@1": {
+     "value": 0.5,
+     "ci95": [
+      0.0,
+      1.0
+     ]
+    },
+    "recall@10": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "mrr@100": {
+     "value": 0.75,
+     "ci95": [
+      0.5,
+      1.0
+     ]
+    }
+   },
+   "lookalike": {
+    "queries": 54,
+    "recall@1": {
+     "value": 0.1667,
+     "ci95": [
+      0.0741,
+      0.2593
+     ]
+    },
+    "recall@10": {
+     "value": 0.7037,
+     "ci95": [
+      0.5741,
+      0.8148
+     ]
+    },
+    "mrr@100": {
+     "value": 0.3419,
+     "ci95": [
+      0.2552,
+      0.4358
+     ]
+    }
+   },
+   "near_identical_photo": {
+    "queries": 2,
+    "recall@1": {
+     "value": 0.5,
+     "ci95": [
+      0.0,
+      1.0
+     ]
+    },
+    "recall@10": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "mrr@100": {
+     "value": 0.5625,
+     "ci95": [
+      0.125,
+      1.0
+     ]
+    }
+   },
+   "sparse_title": {
+    "queries": 1,
+    "recall@1": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "recall@10": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "mrr@100": {
+     "value": 0.2,
+     "ci95": [
+      0.2,
+      0.2
+     ]
+    }
+   }
+  }
+ },
+ "control_without_model": {
+  "all": {
+   "queries": 100,
+   "recall@1": {
+    "value": 0.21,
+    "ci95": [
+     0.13,
+     0.29
+    ]
+   },
+   "recall@10": {
+    "value": 0.76,
+    "ci95": [
+     0.68,
+     0.84
+    ]
+   },
+   "mrr@100": {
+    "value": 0.3978,
+    "ci95": [
+     0.3337,
+     0.4664
+    ]
+   }
+  },
+  "slices": {
+   "color_or_shape_variant": {
+    "queries": 2,
+    "recall@1": {
+     "value": 0.5,
+     "ci95": [
+      0.0,
+      1.0
+     ]
+    },
+    "recall@10": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "mrr@100": {
+     "value": 0.75,
+     "ci95": [
+      0.5,
+      1.0
+     ]
+    }
+   },
+   "lookalike": {
+    "queries": 54,
+    "recall@1": {
+     "value": 0.1667,
+     "ci95": [
+      0.0741,
+      0.2593
+     ]
+    },
+    "recall@10": {
+     "value": 0.7037,
+     "ci95": [
+      0.5741,
+      0.8148
+     ]
+    },
+    "mrr@100": {
+     "value": 0.3417,
+     "ci95": [
+      0.2554,
+      0.4351
+     ]
+    }
+   },
+   "near_identical_photo": {
+    "queries": 2,
+    "recall@1": {
+     "value": 0.5,
+     "ci95": [
+      0.0,
+      1.0
+     ]
+    },
+    "recall@10": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "mrr@100": {
+     "value": 0.5625,
+     "ci95": [
+      0.125,
+      1.0
+     ]
+    }
+   },
+   "sparse_title": {
+    "queries": 1,
+    "recall@1": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "recall@10": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "mrr@100": {
+     "value": 0.2,
+     "ci95": [
+      0.2,
+      0.2
+     ]
+    }
+   }
+  }
+ },
+ "workflow": {
+  "all": {
+   "queries": 100,
+   "recall@1": {
+    "value": 0.45,
+    "ci95": [
+     0.35,
+     0.5402
+    ]
+   },
+   "recall@10": {
+    "value": 0.83,
+    "ci95": [
+     0.76,
+     0.9
+    ]
+   },
+   "mrr@100": {
+    "value": 0.5789,
+    "ci95": [
+     0.5019,
+     0.6564
+    ]
+   }
+  },
+  "slices": {
+   "color_or_shape_variant": {
+    "queries": 2,
+    "recall@1": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "recall@10": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "mrr@100": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "lookalike": {
+    "queries": 54,
+    "recall@1": {
+     "value": 0.3148,
+     "ci95": [
+      0.2037,
+      0.4444
+     ]
+    },
+    "recall@10": {
+     "value": 0.7778,
+     "ci95": [
+      0.6667,
+      0.8889
+     ]
+    },
+    "mrr@100": {
+     "value": 0.4645,
+     "ci95": [
+      0.3674,
+      0.5704
+     ]
+    }
+   },
+   "near_identical_photo": {
+    "queries": 2,
+    "recall@1": {
+     "value": 0.5,
+     "ci95": [
+      0.0,
+      1.0
+     ]
+    },
+    "recall@10": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "mrr@100": {
+     "value": 0.6667,
+     "ci95": [
+      0.3333,
+      1.0
+     ]
+    }
+   },
+   "sparse_title": {
+    "queries": 1,
+    "recall@1": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "recall@10": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "mrr@100": {
+     "value": 0.25,
+     "ci95": [
+      0.25,
+      0.25
+     ]
+    }
+   }
+  }
+ },
+ "by_query_set": {
+  "text": {
+   "queries": 47,
+   "baseline_mrr": 0.48,
+   "control_mrr": 0.48,
+   "workflow_mrr": 0.5895,
+   "workflow_minus_baseline": {
+    "mean": 0.1095,
+    "ci95": [
+     0.0269,
+     0.1968
+    ]
+   },
+   "workflow_minus_control": {
+    "mean": 0.1095,
+    "ci95": [
+     0.0276,
+     0.1974
+    ]
+   }
+  },
+  "text_multilingual": {
+   "queries": 53,
+   "baseline_mrr": 0.325,
+   "control_mrr": 0.3248,
+   "workflow_mrr": 0.5696,
+   "workflow_minus_baseline": {
+    "mean": 0.2445,
+    "ci95": [
+     0.1345,
+     0.36
+    ]
+   },
+   "workflow_minus_control": {
+    "mean": 0.2448,
+    "ci95": [
+     0.1347,
+     0.3603
+    ]
+   }
+  }
+ },
+ "workflow_minus_control_mrr": {
+  "mean": 0.1812,
+  "ci95": [
+   0.1126,
+   0.2513
+  ]
+ },
+ "difference": {
+  "mrr@100": {
+   "mean": 0.1811,
+   "ci95": [
+    0.1119,
+    0.2513
+   ]
+  },
+  "recall@1": {
+   "mean": 0.24,
+   "ci95": [
+    0.15,
+    0.34
+   ]
+  },
+  "recall@10": {
+   "mean": 0.07,
+   "ci95": [
+    0.0,
+    0.15
+   ]
+  },
+  "queries_better": 51,
+  "queries_worse": 24
+ },
+ "latency": {
+  "baseline": {
+   "p50_ms": 6.322,
+   "p95_ms": 7.986
+  },
+  "workflow": {
+   "p50_ms": 1579.732,
+   "p95_ms": 10462.023
+  },
+  "workflow_concurrency": 4
+ },
+ "failures": {
+  "count": 4,
+  "rate": 0.04,
+  "types": [
+   "TimeoutError"
+  ]
+ },
+ "cost": {
+  "input_tokens": 25165,
+  "output_tokens_with_thinking": 4180,
+  "usd_per_million": [
+   0.825,
+   4.125
+  ],
+  "usd_total": 0.038,
+  "usd_per_1000_calls": 0.38
+ },
+ "queries": [
+  {
+   "query_id": "text:B000HBYIKK",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text_multilingual:B00NLB6JWS",
+   "rank_before": 18,
+   "rank_control": 18,
+   "rank_after": 18,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B00NQ01Q2M",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B01DOOP2GA",
+   "rank_before": 3,
+   "rank_control": 3,
+   "rank_after": 3,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B01IAWSCS6",
+   "rank_before": 10,
+   "rank_control": 10,
+   "rank_after": 11,
+   "outcome": "merged",
+   "rewrites": [
+    "three ring binder folder",
+    "office school binder with round rings",
+    "three ring binder"
+   ]
+  },
+  {
+   "query_id": "text:B01LZ5B0XD",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 6,
+   "outcome": "merged",
+   "rewrites": [
+    "diamond platinum necklace",
+    "platinum pendant necklace with diamond",
+    "diamond necklace in platinum"
+   ]
+  },
+  {
+   "query_id": "text:B06VSGXL5C",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "fresh cut yellow pineapple chunks",
+    "diced pineapple pieces in a clear plastic container",
+    "fresh pineapple fruit chunks"
+   ]
+  },
+  {
+   "query_id": "text:B071H3NMHC",
+   "rank_before": 10,
+   "rank_control": 10,
+   "rank_after": 3,
+   "outcome": "merged",
+   "rewrites": [
+    "men black ankle boots classic style",
+    "mens classic black ankle boots"
+   ]
+  },
+  {
+   "query_id": "text:B0728MGJP2",
+   "rank_before": 5,
+   "rank_control": 5,
+   "rank_after": 4,
+   "outcome": "merged",
+   "rewrites": [
+    "Pinzon heated electric bed blanket with controller",
+    "heated fleece bed blanket with electric cord",
+    "electric warming blanket for bed"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B072JT89JC",
+   "rank_before": 3,
+   "rank_control": 3,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "medium duty shelving unit with particle board shelves and double posts",
+    "freestanding storage rack double post with particle board shelves",
+    "metal storage shelving unit with wooden particle board decks"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B072V9J1BH",
+   "rank_before": 6,
+   "rank_control": 6,
+   "rank_after": 3,
+   "outcome": "merged",
+   "rewrites": [
+    "The Fix black women pumps high heels",
+    "black heeled pumps for women",
+    "women black dress shoes pumps"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B072Y4BH7D",
+   "rank_before": 11,
+   "rank_control": 11,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "black multi purpose shower commode chair with backrest cushion and wheels",
+    "black bathroom chair on wheels with padded back support",
+    "rolling shower commode wheelchair with black back cushion"
+   ]
+  },
+  {
+   "query_id": "text:B0734TMVNN",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "purple court shoes",
+    "purple high heel pumps",
+    "purple womens court shoes"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B0735TZD8V",
+   "rank_before": 3,
+   "rank_control": 3,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "Stone and Beam Lottie traditional wool area rug",
+    "traditional wool rug patterned carpet",
+    "classic woven wool area rug"
+   ]
+  },
+  {
+   "query_id": "text:B073DC31R5",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "black vacuum sealer machine with vacuum bags",
+    "electric food vacuum sealer appliance in black",
+    "black vacuum sealer with heat sealing bar and bags"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B074H6NP8F",
+   "rank_before": 4,
+   "rank_control": 4,
+   "rank_after": 2,
+   "outcome": "merged",
+   "rewrites": [
+    "Whole Foods nutrient water beverage bottle blueberry antioxidant drink",
+    "blueberry antioxidant nutrient water bottle"
+   ]
+  },
+  {
+   "query_id": "text:B074H7J3HS",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 2,
+   "outcome": "merged",
+   "rewrites": [
+    "Whole Foods Market food sourced vitamin D3 supplement bottle",
+    "Whole Foods Market vitamin D3 dietary supplement capsules in bottle"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B0756L1LSQ",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "platinum plated sterling silver ring with white pearl",
+    "white pearl ring in platinum plated sterling silver band"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B075YM2V8Q",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "Stone and Beam teal sea fan framed wall art print",
+    "teal multicolor sea fan ocean coral wall art print",
+    "coastal sea fan botanical print wall art decor"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B076QFBFS5",
+   "rank_before": 47,
+   "rank_control": 50,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "Solimo voyager rucksack travel backpack",
+    "Solimo voyager rucksack bag with straps and pockets",
+    "travel rucksack backpack"
+   ]
+  },
+  {
+   "query_id": "text:B076ZZ4934",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "women black and white knit slip on jogger sneakers",
+    "women slip on running sneaker in black and white knit textile",
+    "black and white knit textile slip on athletic shoes for women"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07792T1H7",
+   "rank_before": 0,
+   "rank_control": 0,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "inverted umbrella with C shaped handle double layer windproof reverse stick umbrella",
+    "reverse folding umbrella with C shaped hands free handle double layer canopy",
+    "windproof inverted stick umbrella with C shaped handle for car and travel"
+   ]
+  },
+  {
+   "query_id": "text:B07895SMKV",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "women black suede round toe block high heel pumps",
+    "black suede round toe high block heels for women",
+    "womens high block heel pumps in black suede"
+   ]
+  },
+  {
+   "query_id": "text:B078HDCWXM",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "black book safe disguised as a book with hidden lock box inside",
+    "black diversion book safe security lock box with lock",
+    "portable black book safe lockbox"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B079145LX1",
+   "rank_before": 0,
+   "rank_control": 0,
+   "rank_after": 11,
+   "outcome": "merged",
+   "rewrites": [
+    "grey sneakers for men",
+    "men grey casual sneaker shoes"
+   ]
+  },
+  {
+   "query_id": "text:B079LFHQPM",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 4,
+   "outcome": "merged",
+   "rewrites": [
+    "black picture frame with white mat",
+    "rectangular black photo frame with matting",
+    "black photo picture frame"
+   ]
+  },
+  {
+   "query_id": "text:B079VX9YGC",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "BR30 LED flood light bulb with screw base",
+    "white BR30 dimmable LED reflector light bulb"
+   ]
+  },
+  {
+   "query_id": "text:B07BH1L7VC",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "red speckled high-density round foam roller",
+    "cylindrical exercise therapy foam roller in speckled red",
+    "round red speckled foam roller for exercise"
+   ]
+  },
+  {
+   "query_id": "text:B07BWMSQB7",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 2,
+   "outcome": "merged",
+   "rewrites": [
+    "Stone and Beam Hoffman grey tweed fabric loveseat sofa couch",
+    "grey tweed down-filled upholstered living room sofa couch",
+    "grey fabric performance tweed loveseat couch"
+   ]
+  },
+  {
+   "query_id": "text:B07D3FSGJR",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "black oscillating ceramic space heater with control dials",
+    "compact black ceramic tower space heater with thermostat knob",
+    "portable black electric space heater with front mesh grille"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07D7LGTSW",
+   "rank_before": 54,
+   "rank_control": 54,
+   "rank_after": 16,
+   "outcome": "merged",
+   "rewrites": [
+    "cubic zirconia silver long necklace",
+    "silver long chain necklace with cubic zirconia stones",
+    "women long silver necklace featuring cubic zirconia"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07DBFFHYR",
+   "rank_before": 3,
+   "rank_control": 3,
+   "rank_after": 3,
+   "outcome": "merged",
+   "rewrites": [
+    "brown recliner chair with wooden frame",
+    "brown wood recliner armchair"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07DBG898G",
+   "rank_before": 0,
+   "rank_control": 0,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "dark blue furniture piece Amazon Brand Ravenna Home Amanda Collection",
+    "dark blue upholstered furniture Ravenna Home Amanda Collection"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07F8RGK6B",
+   "rank_before": 12,
+   "rank_control": 14,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "bottle of pizza seasoning spice blend herbs with label",
+    "pizza seasoning herb shaker container Solimo"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07FMDBZ38",
+   "rank_before": 3,
+   "rank_control": 3,
+   "rank_after": 5,
+   "outcome": "merged",
+   "rewrites": [
+    "Solimo Riviera window curtain",
+    "fabric window curtain drape"
+   ]
+  },
+  {
+   "query_id": "text:B07GF4TL2P",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "polished brass exterior door knob with lock and deadbolt set round shape",
+    "round brass door knob and deadbolt lock set polished metal finish",
+    "polished brass keyed door knob with matching deadbolt hardware"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07GL1WHHQ",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "white sandwich bread loaf in bag",
+    "sliced white sandwich bread",
+    "loaf of sliced white bread"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07HGVK63H",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "kraft paper coffee cup sleeves",
+    "brown kraft cardboard cup sleeves for hot drinks",
+    "disposable paper cup sleeves for coffee cups"
+   ]
+  },
+  {
+   "query_id": "text:B07HH6F3CQ",
+   "rank_before": 0,
+   "rank_control": 0,
+   "rank_after": 0,
+   "outcome": "merged",
+   "rewrites": [
+    "womens tan brown slip on shoes",
+    "brown tan slip on loafers for women",
+    "womens brown slip on flats"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07HKGHTGT",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "modern matte black chandelier with five white glass shades",
+    "matte black 5-light chandelier white glass globe shades",
+    "contemporary black metal chandelier with 5 white glass lampshades"
+   ]
+  },
+  {
+   "query_id": "text:B07HSF5DN6",
+   "rank_before": 5,
+   "rank_control": 5,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "contemporary area rug in silver grey white",
+    "modern rectangular floor rug silver and grey white tones",
+    "silver grey white contemporary accent rug"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07J4TXJBT",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 4,
+   "outcome": "merged",
+   "rewrites": [
+    "clear whiskey glasses",
+    "transparent glass tumblers for whiskey",
+    "set of clear glass whiskey tumblers"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07KTL3RK2",
+   "rank_before": 8,
+   "rank_control": 8,
+   "rank_after": 2,
+   "outcome": "merged",
+   "rewrites": [
+    "Presto one touch air freshener dispenser with refill can",
+    "compact plastic wall mount air freshener spray unit",
+    "one touch room spray air freshener holder and refill"
+   ]
+  },
+  {
+   "query_id": "text:B07L3M84RP",
+   "rank_before": 28,
+   "rank_control": 28,
+   "rank_after": 70,
+   "outcome": "merged",
+   "rewrites": [
+    "women sparkly two band flat sandals open toe slides",
+    "women flat open toe slide sandals with glitter two straps"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07NGVR7TR",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 3,
+   "outcome": "merged",
+   "rewrites": [
+    "blue plastic lunch box food container set",
+    "blue plastic lunch containers with lids",
+    "blue food storage container box set"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07PDKB4QL",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "AmazonBasics universal dual outlet power adapter",
+    "two socket travel plug adapter AmazonBasics",
+    "universal electrical outlet plug adapter"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07PMGX9M1",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "bronze plated diamond twisted hoop earrings",
+    "bronze plated wrapped hoop earrings with diamonds",
+    "twisted bronze hoop earrings embellished with diamonds"
+   ]
+  },
+  {
+   "query_id": "text:B07PMT4LMD",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "silver ballet flats for women slip on flat shoes",
+    "women metallic silver round toe casual ballet flat shoes"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07PNHSR4G",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "classic 5 tier open white solid rubberwood bookshelf",
+    "white 5 shelf open bookcase wooden display rack",
+    "white solid wood 5 layer open shelving unit"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07QKGCTBT",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "365 organic teriyaki beef jerky snack pouch",
+    "teriyaki beef jerky bag",
+    "package of organic teriyaki dried beef jerky"
+   ]
+  },
+  {
+   "query_id": "text:B07R2XGHT7",
+   "rank_before": 4,
+   "rank_control": 4,
+   "rank_after": 2,
+   "outcome": "merged",
+   "rewrites": [
+    "black laptop bag with handles and shoulder strap",
+    "business laptop case black briefcase style with zipper"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07RC4XYJF",
+   "rank_before": 35,
+   "rank_control": 35,
+   "rank_after": 2,
+   "outcome": "merged",
+   "rewrites": [
+    "Inkast men beige loafers",
+    "mens beige slip on loafers",
+    "light almond beige casual loafers for men"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07RDQL6JY",
+   "rank_before": 0,
+   "rank_control": 0,
+   "rank_after": 43,
+   "outcome": "merged",
+   "rewrites": [
+    "men black leather formal shoes",
+    "Arthur Harvey black leather formal shoes for men",
+    "classic black leather dress shoes for men"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07RFRV6D1",
+   "rank_before": 29,
+   "rank_control": 30,
+   "rank_after": 7,
+   "outcome": "merged",
+   "rewrites": [
+    "men brown leather formal shoes",
+    "brown leather dress shoes for men",
+    "mens formal brown leather shoes"
+   ]
+  },
+  {
+   "query_id": "text:B07RT42F7S",
+   "rank_before": 7,
+   "rank_control": 7,
+   "rank_after": 12,
+   "outcome": "merged",
+   "rewrites": [
+    "navy blue men running shoes with laces",
+    "men navy athletic sports sneakers for running",
+    "navy running shoes for men"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07RT42F7S",
+   "rank_before": 39,
+   "rank_control": 39,
+   "rank_after": 15,
+   "outcome": "merged",
+   "rewrites": [
+    "blue men running shoes Symactive",
+    "men blue athletic running shoes with laces",
+    "blue sports running sneakers for men"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07RTZ4BWK",
+   "rank_before": 14,
+   "rank_control": 14,
+   "rank_after": 2,
+   "outcome": "merged",
+   "rewrites": [
+    "rectangular brass wall mirror with standard trim frame",
+    "brass rectangular wall mirror",
+    "metal brass framed rectangular mirror"
+   ]
+  },
+  {
+   "query_id": "text:B07RTZ6NCY",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 2,
+   "outcome": "merged",
+   "rewrites": [
+    "rectangular wall mirror with white trim frame",
+    "white standard frame rectangular hanging wall mirror",
+    "white bordered rectangular wall mounted mirror"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07RWK43Q8",
+   "rank_before": 5,
+   "rank_control": 5,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "white plastic organizer small tray",
+    "small white plastic tray organizer AmazonBasics",
+    "white plastic storage tray for organizing"
+   ]
+  },
+  {
+   "query_id": "text:B07RXRJQ4Y",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "satin nickel rigid door stop with rubber tip",
+    "rigid metal baseboard door stopper with rubber bumper satin nickel",
+    "satin nickel door stop post with black rubber tip"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07S64K2SP",
+   "rank_before": 6,
+   "rank_control": 6,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "white mailing envelopes with gummed flap seal",
+    "rectangular white paper business envelopes with gummed closure",
+    "AmazonBasics white gummed paper envelopes"
+   ]
+  },
+  {
+   "query_id": "text:B07S6G8459",
+   "rank_before": 4,
+   "rank_control": 4,
+   "rank_after": 8,
+   "outcome": "merged",
+   "rewrites": [
+    "cat activity tree with sisal scratching posts and platforms",
+    "multi-level cat tree tower with platforms and scratch posts",
+    "cat climbing tower with scratching posts and perch"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07S8T6VSZ",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "AmazonBasics sticky notes pads",
+    "square self adhesive sticky notes paper pads"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07T3GPKDY",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "cat litter scoop with holder stand",
+    "plastic pet litter scoop and caddy base"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07TCGFJ29",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 3,
+   "outcome": "merged",
+   "rewrites": [
+    "rectangular area rug with geometric pattern",
+    "Movian Ogosta geometric pattern rectangular carpet rug"
+   ]
+  },
+  {
+   "query_id": "text:B07VJR8GRV",
+   "rank_before": 3,
+   "rank_control": 3,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "light green women running shoes",
+    "women light green athletic running sneakers"
+   ]
+  },
+  {
+   "query_id": "text:B07VNR2VQB",
+   "rank_before": 7,
+   "rank_control": 7,
+   "rank_after": 8,
+   "outcome": "merged",
+   "rewrites": [
+    "men grey textile sneakers",
+    "men medium and light grey casual fabric sneakers",
+    "grey textile athletic shoes for men"
+   ]
+  },
+  {
+   "query_id": "text:B07VSFK4C4",
+   "rank_before": 0,
+   "rank_control": 0,
+   "rank_after": 2,
+   "outcome": "merged",
+   "rewrites": [
+    "Symbol men casual sky blue sneakers",
+    "mens low top sneakers in sky color",
+    "men sky blue lace up sneakers shoes"
+   ]
+  },
+  {
+   "query_id": "text:B07W54VC39",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "beige cat tree tower with cave house and scratching posts",
+    "cat tower with enclosed condo cave and sisal scratching posts in beige",
+    "large beige carpeted cat tree with hideaway cave and scratching posts"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07W5RK5L7",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 27,
+   "outcome": "merged",
+   "rewrites": [
+    "Amazon Essentials men Barry black athletic sneaker",
+    "black men casual sports sneakers with laces",
+    "black athletic low top running shoes for men"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07WHZPS63",
+   "rank_before": 3,
+   "rank_control": 3,
+   "rank_after": 9,
+   "outcome": "merged",
+   "rewrites": [
+    "Centrino men blue sneakers",
+    "blue casual sneakers for men",
+    "men blue lace up sneakers"
+   ]
+  },
+  {
+   "query_id": "text:B07WMJ276V",
+   "rank_before": 4,
+   "rank_control": 4,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "black 3 in 1 multi charging cable with Lightning Type C and micro USB connectors",
+    "black multi purpose phone charging cable with interchangeable Lightning USB C and Micro USB tips"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07WSPHYQY",
+   "rank_before": 13,
+   "rank_control": 13,
+   "rank_after": 10,
+   "outcome": "merged",
+   "rewrites": [
+    "men dual color blue running shoes",
+    "blue two tone men running sneakers",
+    "mens blue dual color athletic running shoes"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07WVS2SLJ",
+   "rank_before": 20,
+   "rank_control": 20,
+   "rank_after": 35,
+   "outcome": "merged",
+   "rewrites": [
+    "Klepe men running shoes in black",
+    "black running shoes for men Klepe",
+    "men black athletic running shoes"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07X2TGP2M",
+   "rank_before": 9,
+   "rank_control": 9,
+   "rank_after": 3,
+   "outcome": "merged",
+   "rewrites": [
+    "Amazon Basics white permanent ID printable label sheets",
+    "rectangular white self adhesive labels for laser and inkjet printers",
+    "printable white identification stickers on sheet"
+   ]
+  },
+  {
+   "query_id": "text:B07XC1CDY9",
+   "rank_before": 23,
+   "rank_control": 30,
+   "rank_after": 29,
+   "outcome": "merged",
+   "rewrites": [
+    "Flavia women black fashion slippers",
+    "black fashion slippers for women",
+    "women black slip on slippers"
+   ]
+  },
+  {
+   "query_id": "text:B07XD4C2QB",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "Flavia women grey fashion slippers",
+    "women grey casual slip on slippers"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07XFWWS4J",
+   "rank_before": 3,
+   "rank_control": 3,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "dark peach and beige biscuit womens wallet",
+    "women peach beige clutch wallet purse",
+    "ladies dark peach and beige wallet"
+   ]
+  },
+  {
+   "query_id": "text:B07XG4ZJZH",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "Flavia women grey fashion sandals",
+    "women grey sandals with straps",
+    "grey fashion sandals for women"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07XRX77WY",
+   "rank_before": 11,
+   "rank_control": 11,
+   "rank_after": 31,
+   "outcome": "merged",
+   "rewrites": [
+    "Symbol women blue sneakers",
+    "blue casual lace up sneakers for women",
+    "women blue low top sports sneakers"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07XRZ5242",
+   "rank_before": 3,
+   "rank_control": 3,
+   "rank_after": 2,
+   "outcome": "merged",
+   "rewrites": [
+    "Flavia women white fashion sandals",
+    "white fashion sandals for women",
+    "women white sandals"
+   ]
+  },
+  {
+   "query_id": "text:B07XRZKSW4",
+   "rank_before": 3,
+   "rank_control": 3,
+   "rank_after": 3,
+   "outcome": "merged",
+   "rewrites": [
+    "Flavia women white fashion slippers",
+    "white casual fashion slippers for women",
+    "womens white slip on slide slippers"
+   ]
+  },
+  {
+   "query_id": "text:B07XRZPMX2",
+   "rank_before": 6,
+   "rank_control": 7,
+   "rank_after": 5,
+   "outcome": "merged",
+   "rewrites": [
+    "Flavia women blue fashion sandals",
+    "women blue strap sandals fashion footwear",
+    "blue fashion sandals for women"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07XT19LYD",
+   "rank_before": 8,
+   "rank_control": 8,
+   "rank_after": 3,
+   "outcome": "merged",
+   "rewrites": [
+    "Amazon Basics BR30 LED flood light bulb",
+    "dimmable BR30 LED light bulb reflector shape",
+    "Amazon Basics dimmable floodlight LED bulb"
+   ]
+  },
+  {
+   "query_id": "text:B07YX97939",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "black tote bag for women with shoulder straps",
+    "women black handbag tote shopper bag",
+    "plain black womens shoulder tote bag"
+   ]
+  },
+  {
+   "query_id": "text:B07ZF941XV",
+   "rank_before": 4,
+   "rank_control": 4,
+   "rank_after": 5,
+   "outcome": "merged",
+   "rewrites": [
+    "industrial farmhouse wall sconce with light bulb in oil rubbed bronze finish",
+    "oil rubbed bronze wall mount sconce light fixture with exposed bulb",
+    "farmhouse industrial metal wall sconce light in dark bronze"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B081H44MHD",
+   "rank_before": 6,
+   "rank_control": 6,
+   "rank_after": 2,
+   "outcome": "merged",
+   "rewrites": [
+    "cream mid back leather padded office chair with armrests",
+    "cream upholstered computer desk chair with padded armrests",
+    "classic cream leather mid back desk chair with armrests"
+   ]
+  },
+  {
+   "query_id": "text:B081QLW13F",
+   "rank_before": 8,
+   "rank_control": 8,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "Bourge mens red running shoes",
+    "men red running sports sneakers",
+    "red athletic running shoes for men"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B081ZKCDZP",
+   "rank_before": 0,
+   "rank_control": 0,
+   "rank_after": 6,
+   "outcome": "merged",
+   "rewrites": [
+    "Jam and Honey southern rhino plush toy",
+    "soft stuffed rhinoceros animal toy",
+    "wild ones rhinoceros plushie"
+   ]
+  },
+  {
+   "query_id": "text:B083C76P6Z",
+   "rank_before": 4,
+   "rank_control": 4,
+   "rank_after": 6,
+   "outcome": "merged",
+   "rewrites": [
+    "men navy blue vulcanized canvas sneakers with white rubber sole",
+    "navy canvas lace up sneakers for men vulcanized shoes"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B0843Y9HQB",
+   "rank_before": 3,
+   "rank_control": 3,
+   "rank_after": 11,
+   "outcome": "merged",
+   "rewrites": [
+    "black running shoes for men",
+    "men black athletic running shoes",
+    "black sports shoes for men"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B0845BNGJF",
+   "rank_before": 55,
+   "rank_control": 53,
+   "rank_after": 35,
+   "outcome": "merged",
+   "rewrites": [
+    "Flavia women black running shoes",
+    "black running shoes for women",
+    "women black sports athletic shoes"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B0845BV8M4",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "women blue running shoes",
+    "FLAVIA blue running sneakers for women",
+    "women athletic sports running shoes in blue"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B0845C9917",
+   "rank_before": 4,
+   "rank_control": 4,
+   "rank_after": 5,
+   "outcome": "merged",
+   "rewrites": [
+    "Flavia women pink running shoes",
+    "pink running shoes for women",
+    "women pink sports athletic sneakers"
+   ]
+  },
+  {
+   "query_id": "text:B0846BWXDR",
+   "rank_before": 47,
+   "rank_control": 44,
+   "rank_after": 44,
+   "outcome": "merged",
+   "rewrites": [
+    "men brown formal shoes",
+    "brown dress shoes for men",
+    "Stanton brown formal footwear for men"
+   ]
+  },
+  {
+   "query_id": "text:B0846C59S1",
+   "rank_before": 31,
+   "rank_control": 30,
+   "rank_after": 49,
+   "outcome": "merged",
+   "rewrites": [
+    "men brown formal shoes",
+    "brown leather dress shoes for men",
+    "men brown formal oxfords or derby shoes"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B0853J9LTT",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 2,
+   "outcome": "merged",
+   "rewrites": [
+    "beige upholstered curved headboard with nailhead trim",
+    "curved fabric headboard with studded rivets beige",
+    "beige arched tufted or riveted upholstered bed headboard"
+   ]
+  },
+  {
+   "query_id": "text:B085J697FX",
+   "rank_before": 3,
+   "rank_control": 3,
+   "rank_after": 3,
+   "outcome": "merged",
+   "rewrites": [
+    "mens white sneakers",
+    "white casual sneakers for men",
+    "men white low top shoes"
+   ]
+  },
+  {
+   "query_id": "text:B085J6XBW5",
+   "rank_before": 6,
+   "rank_control": 5,
+   "rank_after": 8,
+   "outcome": "merged",
+   "rewrites": [
+    "men navy sneakers",
+    "navy blue casual sneakers for men",
+    "men navy athletic shoes"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B085PHBGXS",
+   "rank_before": 3,
+   "rank_control": 3,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "Amazon Basics magnetic dry erase whiteboard with aluminum frame",
+    "large magnetic whiteboard with silver aluminum frame",
+    "wall mounted dry erase board with aluminum trim"
+   ]
+  }
+ ],
+ "environment": {
+  "processor": "Apple M4 Pro",
+  "logical_cpus": 12,
+  "memory_gb": 24.0,
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "python": "3.12.12",
+  "packages": {
+   "google-adk": "2.17.1",
+   "google-genai": "3.12.0",
+   "faiss-cpu": "1.16.1"
+  },
+  "git_commit": "c0e3675c63068bc88d828ed40ea715853c6f72f9",
+  "git_dirty": false
+ }
+}
