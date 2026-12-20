@@ -61,8 +61,8 @@ class Query:
 class Models:
     """The models that the child process holds. torch is loaded only if one of them needs it."""
 
-    def __init__(self, device: str | None) -> None:
-        self._device = device
+    def __init__(self, device: str | None, threads: int | None = None) -> None:
+        self._device, self._threads = device, threads
         self._torch: Encoder | None = None
         self._exported: dict[str, ExportedEncoder] = {}
 
@@ -76,7 +76,7 @@ class Models:
             if version not in kept:
                 from catalog_search.exported import ExportedEncoder
 
-                kept[version] = ExportedEncoder(source)
+                kept[version] = ExportedEncoder(source, self._threads)
         self._exported = kept
 
     def use(self, version: str) -> "Encoder | ExportedEncoder":
@@ -94,9 +94,9 @@ class Models:
         return self._torch
 
 
-def _start(device: str | None, sources: Mapping[str, Source]) -> None:
+def _start(device: str | None, threads: int | None, sources: Mapping[str, Source]) -> None:
     global _models
-    _models = Models(device)
+    _models = Models(device, threads)
     _models.set(sources)
 
 
@@ -169,8 +169,10 @@ class EncoderProcess:
     up to `max_batch`. Nobody waits for a batch to fill, so a single client sees no delay.
     """
 
-    def __init__(self, device: str | None = None, max_batch: int = 1) -> None:
-        self._device = device
+    def __init__(
+        self, device: str | None = None, max_batch: int = 1, threads: int | None = None
+    ) -> None:
+        self._device, self._threads = device, threads
         self._max_batch = max_batch
         # Adapters are bytes and not paths, so a replacement process does not need the artifact.
         # Exported models are too large for that and are read from the artifact again.
@@ -194,7 +196,7 @@ class EncoderProcess:
             max_workers=1,
             mp_context=multiprocessing.get_context("spawn"),
             initializer=_start,
-            initargs=(self._device, self._sources),
+            initargs=(self._device, self._threads, self._sources),
         )
 
         def loaded(future: Future[None]) -> None:

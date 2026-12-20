@@ -19,22 +19,24 @@ from catalog_search.model import MODEL_ID, MODEL_REVISION, TEXT_TOKENS, Exported
 IMAGE_SIZE = 224
 Vectors = npt.NDArray[np.float32]
 
-onnxruntime.disable_telemetry_events()
-
 
 class ExportedEncoder:
     """Same steps and results as catalog_search.encoder.Encoder, apart from rounding."""
 
-    def __init__(self, files: ExportedFiles) -> None:
-        self._photo, self._title = (self._open(path) for path in (files.photo, files.title))
+    def __init__(self, files: ExportedFiles, threads: int | None = None) -> None:
+        self._photo, self._title = (self._open(p, threads) for p in (files.photo, files.title))
         path = hf_hub_download(MODEL_ID, "tokenizer.json", revision=MODEL_REVISION)
         self._tokenizer = Tokenizer.from_file(path)
         self._tokenizer.enable_truncation(TEXT_TOKENS)
         self._tokenizer.enable_padding(length=TEXT_TOKENS, pad_id=0, pad_token="<pad>")  # noqa: S106
 
     @staticmethod
-    def _open(path: Path) -> onnxruntime.InferenceSession:
-        return onnxruntime.InferenceSession(str(path), providers=["CPUExecutionProvider"])
+    def _open(path: Path, threads: int | None) -> onnxruntime.InferenceSession:
+        options = onnxruntime.SessionOptions()
+        options.intra_op_num_threads = threads or 0  # 0: one for each core that it sees
+        # Idle threads of one model would keep the cores busy while the other model runs.
+        options.add_session_config_entry("session.intra_op.allow_spinning", "0")
+        return onnxruntime.InferenceSession(str(path), options, providers=["CPUExecutionProvider"])
 
     def text_inputs(self, texts: Sequence[str]) -> npt.NDArray[np.int64]:
         encoded = self._tokenizer.encode_batch([text.lower() for text in texts])
