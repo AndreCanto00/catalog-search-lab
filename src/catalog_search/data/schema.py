@@ -36,6 +36,13 @@ class Product(Record):
     gallery_image: ImageRef
 
 
+class GalleryPhotos(Record):
+    """All catalog photos of one product in protocol v3. The first one is its v1 main photo."""
+
+    product_id: Text
+    photos: tuple[ImageRef, ...]
+
+
 class Query(Record):
     query_id: Text
     query_set: QuerySet

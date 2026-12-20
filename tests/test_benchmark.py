@@ -6,7 +6,9 @@ import pytest
 
 from catalog_search.baselines import LexicalIndex, color_histogram, top
 from catalog_search.data.abo import load_manifest, rejection, select_candidates
+from catalog_search.data.gallery import check_gallery, load_gallery, other_photos, select_photos
 from catalog_search.data.queries import build_queries, check_integrity, freeze_queries, load_queries
+from catalog_search.data.schema import GalleryPhotos
 from catalog_search.evaluation.harness import load_test
 from catalog_search.evaluation.metrics import rank_of, report, summarize
 
@@ -140,3 +142,56 @@ def test_v2_shares_no_product_photo_or_title_with_v1(products):
         return photos | {p.product_id for p in items} | {p.title.casefold() for p in items}
 
     assert not keys(products) & keys(v2)
+
+
+def test_v3_gallery_never_holds_a_query_photo(products):
+    gallery = load_gallery(BENCHMARK)
+    check_gallery(products, gallery)
+    assert sum(len(entry.photos) for entry in gallery) > 2 * len(products)
+    queries = {p.query_image.path for p in products}
+    assert not queries & {ref.path for entry in gallery for ref in entry.photos}
+
+
+def test_v3_leaves_out_copies_of_the_query_and_photos_of_two_products(products):
+    left, right = products[:2]
+
+    def other(name, sha, dhash="5555555555555555"):
+        return left.gallery_image.model_copy(
+            update={"image_id": name, "sha256": sha * 64, "dhash": dhash}
+        )
+
+    near = f"{int(left.query_image.dhash, 16) ^ 0b101:016x}"
+    candidates = {
+        left.product_id: [
+            left.query_image,
+            other("near", "a", near),
+            other("shared", "b"),
+            other("good", "c"),
+            other("again", "c"),
+        ],
+        right.product_id: [other("shared", "b")],
+    }
+    rejected = Counter()
+    chosen = select_photos([left, right], candidates, rejected)
+    assert [ref.image_id for ref in chosen[0].photos[1:]] == ["good"]
+    assert len(chosen[1].photos) == 1
+    assert rejected == {
+        "repeated_in_product": 2,
+        "looks_like_the_query_photo": 1,
+        "used_by_another_product": 2,
+    }
+    check_gallery([left, right], chosen)
+    for photo in (left.query_image, right.query_image, other("near", "a", near)):
+        leak = GalleryPhotos(product_id=left.product_id, photos=(left.gallery_image, photo))
+        with pytest.raises(ValueError, match="query photo"):
+            check_gallery([left, right], [leak, chosen[1]])
+
+
+def test_v3_photos_come_from_the_listing_of_the_manifest(products):
+    product = products[0]
+    main, query = product.gallery_image.image_id, product.query_image.image_id
+    own = listing(
+        product.product_id, [main, query, "x", main, "y", "x"], domain_name=product.domain
+    )
+    foreign = listing(product.product_id, [main, query, "z"], domain_name="elsewhere")
+    assert other_photos([foreign, own], [product]) == {product.product_id: ["x", "y"]}
