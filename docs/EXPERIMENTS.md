@@ -16,6 +16,8 @@ MRR is the mean of 1 divided by the rank of the right product; higher is better.
 | 9 | Does training on the catalog help? | **Yes.** Recall@1 0.835 to 0.876 on new test products, same speed | Released, [ADR 0005](adr/0005-model-and-index-release.md) | [Training](TRAINING.md) |
 | 10 | Do batches of similar products train it better? | **No**, slightly worse overall | Keep random batches | [Training](TRAINING.md) |
 | 11 | Can it learn from two encoders at once? | **No**, it was already better than that teacher on photos | Dropped | [Training](TRAINING.md) |
+| 12 | Does another CPU runtime make the model faster? | Little: 3% to 21% with ONNX Runtime or OpenVINO | Not enough alone | [CPU runtimes](../experiments/cpu_runtime/README.md) |
+| 13 | Can the model run in 8 bits? | In blocks, yes: about twice as fast, MRR within 0.002. The usual conversion, **no**: photo MRR falls from 0.691 to 0.213 | Candidate; measure on Cloud Run first | [CPU runtimes](../experiments/cpu_runtime/README.md) |
 
 ## Rules used
 
@@ -26,5 +28,5 @@ MRR is the mean of 1 divided by the rank of the right product; higher is better.
 
 ## Not tested
 
-SAM for removing real backgrounds, DINOv3, TIPSv2, EmbeddingGemma 2, several catalog photos per product, reading text
-in photos, and quantized inference on CPU.
+SAM for removing real backgrounds, DINOv3, TIPSv2, EmbeddingGemma 2, several catalog photos per product, and reading
+text in photos.
