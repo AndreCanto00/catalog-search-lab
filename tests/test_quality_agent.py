@@ -10,6 +10,7 @@ from google.genai import types
 from pydantic import Field
 
 from catalog_search.engine import Hit
+from catalog_search.evaluation.run_agent import strip_codes
 from catalog_search.quality_agent import MAX_REWRITES, improve, is_hard, merge
 
 
@@ -102,3 +103,8 @@ def test_trigger_rule_and_merge_order():
     assert merge(["a", "b"], [], 1) == ["a", "b"]
     assert merge(["a", "b"], [["b", "a"]], 1) == ["a", "b"]
     assert merge(["a", "b"], [["b"]], 100) == ["a", "b"]
+
+
+def test_control_removes_codes_and_sizes():
+    assert strip_codes("Men's Boots-9 UK (43 EU) Black [X1]") == "Men's UK Black"
+    assert strip_codes("123 456") == "123 456"

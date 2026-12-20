@@ -7,6 +7,7 @@ weight. Set GOOGLE_GENAI_USE_VERTEXAI, GOOGLE_CLOUD_PROJECT and GOOGLE_CLOUD_LOC
 import argparse
 import asyncio
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -21,8 +22,15 @@ from catalog_search.evaluation.harness import environment, percentiles
 from catalog_search.evaluation.metrics import BOOTSTRAP_SAMPLES, DEPTH, rank_of, report
 from catalog_search.quality_agent import MAX_MODEL_CALLS, MAX_REWRITES, Report, improve, merge
 
-WEIGHTS = [0.5, 1.0, 2.0, 3.0, 5.0, 10.0]
+WEIGHTS = [0.0, 0.25, 0.5, 1.0, 2.0, 3.0, 5.0, 10.0]
 CONCURRENCY = 4
+
+
+def strip_codes(text: str) -> str:
+    """Control without a model: drop brackets and every word with a digit, such as sizes."""
+    text = re.sub(r"\([^)]*\)|\[[^\]]*\]", " ", text)
+    kept = [word for word in text.split() if not re.search(r"\d", word)]
+    return " ".join(kept) or text
 
 
 def reciprocal(ranks: np.ndarray) -> np.ndarray:
@@ -67,12 +75,13 @@ async def run(options: argparse.Namespace) -> None:
     async def retrieve(text: str) -> list[Hit]:
         return await asyncio.to_thread(search, text)
 
-    weight = 1.0
+    weight = control_weight = 1.0
     if options.split == "test":
         validation = json.loads(options.weight_from.read_text())
         if validation["model"] != options.model:
             raise ValueError("The weight was tuned for another model")
         weight = validation["original_weight"]
+        control_weight = validation["control_weight"]
 
     plain_seconds = []
     for query in queries:  # alone, so that the latency has no queueing in it
@@ -89,41 +98,69 @@ async def run(options: argparse.Namespace) -> None:
             )
 
     reports = await asyncio.gather(*(one(q.text or "") for q in queries))
+
+    def ids(text: str) -> list[str]:
+        return [hit.product_id for hit in search(text)]
+
+    baseline = [ids(q.text or "") for q in queries]
+    # A fallback has no rewrites; its ranking must stay the original one at every weight.
+    rewritten = [[ids(e.query) for e in r.rewrites] for r in reports]
+    stripped = [[ids(strip_codes(q.text or ""))] for q in queries]
+
+    def merged(extra: list[list[list[str]]], w: float) -> list[list[str]]:
+        return [merge(b, e, w) if e else b for b, e in zip(baseline, extra, strict=True)]
+
+    def ranks(lists: list[list[str]]) -> np.ndarray:
+        return np.array([rank_of(x, q.product_id) for x, q in zip(lists, queries, strict=True)])
+
+    def tune(extra: list[list[list[str]]]) -> dict[float, float]:
+        return {w: round(float(reciprocal(ranks(merged(extra, w))).mean()), 4) for w in WEIGHTS}
+
     tuning = {}
-    rankings = [r.ranking for r in reports]
     if options.split == "validation":
-        originals = {q.query_id: [h.product_id for h in search(q.text or "")] for q in queries}
-        rewritten = {
-            q.query_id: [[h.product_id for h in search(e.query)] for e in r.rewrites]
-            for q, r in zip(queries, reports, strict=True)
-        }
-        merged = {
-            w: [merge(originals[q.query_id], rewritten[q.query_id], w) for q in queries]
-            for w in WEIGHTS
-        }
-        for w, lists in merged.items():
-            found = [rank_of(x, q.product_id) for x, q in zip(lists, queries, strict=True)]
-            tuning[w] = round(float(reciprocal(np.array(found)).mean()), 4)
-        weight = max(WEIGHTS, key=lambda w: tuning[w])
-        rankings = merged[weight]
-    baseline = [[h.product_id for h in search(q.text or "")] for q in queries]
+        tuning = {"workflow": tune(rewritten), "control": tune(stripped)}
+        weight = max(WEIGHTS, key=lambda w: tuning["workflow"][w])
+        control_weight = max(WEIGHTS, key=lambda w: tuning["control"][w])
+        rankings = merged(rewritten, weight)
+    else:
+        rankings = [r.ranking for r in reports]
     encoder.close()
 
-    before = np.array([rank_of(x, q.product_id) for x, q in zip(baseline, queries, strict=True)])
-    after = np.array([rank_of(x, q.product_id) for x, q in zip(rankings, queries, strict=True)])
+    before, after = ranks(baseline), ranks(rankings)
+    control = ranks(merged(stripped, control_weight))
+    by_set = {
+        name: {
+            "queries": int(mask.sum()),
+            "baseline_mrr": round(float(reciprocal(before[mask]).mean()), 4),
+            "control_mrr": round(float(reciprocal(control[mask]).mean()), 4),
+            "workflow_mrr": round(float(reciprocal(after[mask]).mean()), 4),
+            "workflow_minus_baseline": paired_difference(
+                reciprocal(before[mask]), reciprocal(after[mask])
+            ),
+            "workflow_minus_control": paired_difference(
+                reciprocal(control[mask]), reciprocal(after[mask])
+            ),
+        }
+        for name in ("text", "text_multilingual")
+        if (mask := np.array([q.query_set == name for q in queries])).any()
+    }
     called = [r for r in reports if r.outcome != "not_triggered"]
     tokens = (sum(r.input_tokens for r in reports), sum(r.output_tokens for r in reports))
     cost = (tokens[0] * options.input_price + tokens[1] * options.output_price) / 1e6
     failures = [r.failure for r in reports if r.failure]
-    result = {
+    result: dict[str, Any] = {
         "split": options.split,
         "model": options.model,
         "limits": {"model_calls": MAX_MODEL_CALLS, "rewrites": MAX_REWRITES},
         "margin": frozen["margin"],
         "original_weight": weight,
+        "control_weight": control_weight,
         "mrr_by_original_weight": tuning,
         "baseline": report(queries, before),
+        "control_without_model": report(queries, control),
         "workflow": report(queries, after),
+        "by_query_set": by_set,
+        "workflow_minus_control_mrr": paired_difference(reciprocal(control), reciprocal(after)),
         "difference": {
             "mrr@100": paired_difference(reciprocal(before), reciprocal(after)),
             "recall@1": paired_difference((before == 1).astype(float), (after == 1).astype(float)),
@@ -155,16 +192,31 @@ async def run(options: argparse.Namespace) -> None:
             {
                 "query_id": q.query_id,
                 "rank_before": int(b),
+                "rank_control": int(c),
                 "rank_after": int(a),
                 "outcome": r.outcome,
                 "rewrites": [e.query for e in r.rewrites],
             }
-            for q, r, b, a in zip(queries, reports, before, after, strict=True)
+            for q, r, b, c, a in zip(queries, reports, before, control, after, strict=True)
         ],
         "environment": environment(("google-adk", "google-genai", "faiss-cpu")),
     }
     options.output.write_text(json.dumps(result, indent=1) + "\n")
-    print(json.dumps({k: v for k, v in result.items() if k not in ("queries", "environment")}))
+    for name in ("baseline", "control_without_model", "workflow"):
+        metrics = result[name]["all"]
+        print(name, {k: metrics[k]["value"] for k in ("recall@1", "recall@10", "mrr@100")})
+    shown = (
+        "original_weight",
+        "control_weight",
+        "mrr_by_original_weight",
+        "by_query_set",
+        "workflow_minus_control_mrr",
+        "difference",
+        "latency",
+        "failures",
+        "cost",
+    )
+    print(json.dumps({key: result[key] for key in shown}, indent=1))
 
 
 def main() -> None:
