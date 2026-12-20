@@ -20,6 +20,15 @@ def rank_of(results: Sequence[str], relevant: str) -> int:
     return top.index(relevant) + 1 if relevant in top else 0
 
 
+def ranks_from_scores(scores: npt.NDArray[Any], relevant: npt.NDArray[Any]) -> npt.NDArray[Any]:
+    """Rank of the relevant column per row; ties go to the lower column, as in exact_search."""
+    target = np.take_along_axis(scores, relevant[:, None], axis=1)
+    columns = np.arange(scores.shape[1])
+    ahead = (scores > target) | ((scores == target) & (columns < relevant[:, None]))
+    ranks: Ranks = ahead.sum(axis=1) + 1
+    return np.where(ranks <= DEPTH, ranks, 0)
+
+
 def summarize(ranks: Ranks, seed: int = 0) -> dict[str, Any]:
     """Recall@1, Recall@10 and MRR@100 with 95% percentile-bootstrap intervals over queries."""
     found = ranks > 0
