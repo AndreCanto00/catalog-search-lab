@@ -55,6 +55,26 @@ requests. Under steady traffic, the two later changes caused no errors.
 
 Cleanup is described in [COSTS.md](COSTS.md).
 
+## Traces and metrics
+
+In the cloud, export is on. To send local searches to the project as well, set
+`CATALOG_TELEMETRY_EXPORT=true`, `CATALOG_GCP_PROJECT` and `CATALOG_GCP_REGION`, and point
+`GOOGLE_APPLICATION_CREDENTIALS` to the isolated credentials.
+
+- Open a trace from a log line: in Logs Explorer, filter on `jsonPayload.request_id` and follow the trace
+  link. Every response has that ID in `X-Request-ID`.
+- 95th percentile of each stage, in Metrics Explorer with PromQL:
+
+  ```promql
+  histogram_quantile(0.95, sum by (le, stage) (rate({"catalog_search.stage.duration_bucket"}[5m])))
+  ```
+
+- Failed requests:
+
+  ```promql
+  sum by (outcome) (rate({"catalog_search.request.duration_count", outcome!="ok"}[5m]))
+  ```
+
 ## Symptoms
 
 | Symptom | Meaning | Action |
@@ -63,4 +83,5 @@ Cleanup is described in [COSTS.md](COSTS.md).
 | `/readyz` 503, `index_version: null` | Nothing is active, or the database was down at start | `status`, then `promote` |
 | `refresh_error` with a checksum message | The active artifact is damaged; the old engine still serves | `rollback`, then build again |
 | `degraded: ["product_metadata"]` | The database is unavailable | Restore it; the service recovers without a restart |
+| Export succeeds but Cloud Trace is empty | `observability.googleapis.com` is off, so the project has no bucket for traces. Google drops them without an error. | Apply the Terraform plan, which enables it; the bucket appears within a minute |
 | 503 `overloaded` | Requests queue for longer than `CATALOG_QUEUE_TIMEOUT_SECONDS` | Add replicas |
