@@ -57,6 +57,7 @@ Claude: append one entry per completed task with task ID, commit, command/check,
 | M7.7 CPU runtimes | see log | `experiments/cpu_runtime/results.json` | ONNX Runtime with 8-bit blocks: photo 96.3 to 50.3 ms, title 36.1 to 15.6 ms, passes the release gate. The usual 8-bit conversion fails it, with photo MRR 0.691 to 0.213. Local arm64 container only; the service is unchanged. The Cloud Run part of the original task is now M7.8. |
 | M8.1 Startup readiness | see log | `tests/test_service.py`; three starts with the real model and index; `terraform fmt` | 122 tests pass. Normal start: admitted after 8.6 s, first search 200. First deployment: admitted after 7.6 s, not ready, search 503. Database outage: refused until the database returned, then admitted and first search 200. The new probe has not run on Cloud Run. |
 | M8.2 Model monitoring | d6b4ea1 | `results/monitoring.json`, `results/language.json`, `tests/test_service.py`, `tests/test_language.py`, `tests/test_telemetry.py` | 137 tests pass. Three simulated changes raise an alert, normal traffic does not. A test checks that metrics hold no query text. The alert queries for Google Cloud have not run there. |
+| M8.3 Several photos per product | see log | `benchmark/v3`, `tests/test_benchmark.py`, `experiments/gallery_photos/` | Rule committed before the results. No variant passes: photo MRR 0.798 to 0.704 with all photos. Cause checked: the model matches the kind of shot. The index keeps one photo. |
 
 ## Commit identifiers
 

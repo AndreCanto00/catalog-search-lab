@@ -53,7 +53,7 @@ flowchart LR
   validation and committed before the test split was used.
 - **Model choices with evidence.** Perception Encoder and DINOv2 were compared with SigLIP 2 and rejected. Training
   had its success rule committed before the first full run, and a fresh test split that was opened once.
-  [All 14 experiments](docs/EXPERIMENTS.md), including the ones that failed, are in one table.
+  [All 15 experiments](docs/EXPERIMENTS.md), including the ones that failed, are in one table.
 - **Safe model changes.** Model, index and weights are one immutable release. The service switched to the fine-tuned
   model and back during 1,796 searches: none failed and none mixed two versions. A gate compares ranking
   with the active version and refuses a worse one. [ADR 0005](docs/adr/0005-model-and-index-release.md)

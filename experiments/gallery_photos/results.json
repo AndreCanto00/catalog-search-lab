@@ -1,0 +1,364 @@
+{
+ "model": "google/siglip2-base-patch16-224@75de2d55ec2d+lora.30a4058907ce",
+ "protocol": {
+  "protocol_version": "3",
+  "products_and_queries": {
+   "manifest_sha256": "2d97efb881eaafd84e0434e00aae1dee189784cb71d2feeffd3031e273d476e6",
+   "queries_sha256": "66d91e70606514b8ba3b7876560822d57d221cefe26d2e381ccdb2e3448cff59"
+  },
+  "gallery_sha256": "1c0beaa321d11b37d5a95fb2ea7e9a46a744ebafa80be491fb6748615964ef21",
+  "photos": 45674,
+  "products_by_photo_count": {
+   "1": 579,
+   "2": 705,
+   "3": 1353,
+   "4": 1860,
+   "5": 2720,
+   "6": 1527,
+   "7": 891,
+   "8": 221,
+   "9": 77,
+   "10": 38,
+   "11": 14,
+   "12": 7,
+   "13": 6,
+   "14": 1,
+   "16": 1
+  },
+  "rejected": {
+   "looks_like_the_query_photo": 203,
+   "repeated_in_product": 2,
+   "used_by_another_product": 8
+  }
+ },
+ "products": 3001,
+ "products_with_one_gallery_photo": 179,
+ "variants": {
+  "one": {
+   "vectors": 3001,
+   "weights": {
+    "image": 0.4,
+    "lexical": 0.05
+   },
+   "mrr": {
+    "image": 0.7979,
+    "text": 0.8422,
+    "text_multilingual": 0.6223,
+    "fusion": 0.9551,
+    "mean": 0.8044
+   },
+   "recall@1": {
+    "image": 0.7381,
+    "text": 0.7671,
+    "text_multilingual": 0.4905,
+    "fusion": 0.9227
+   },
+   "recall@10": {
+    "image": 0.903,
+    "text": 0.967,
+    "text_multilingual": 0.8532,
+    "fusion": 0.997
+   },
+   "mrr_change_from_one": {
+    "image": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "text": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "text_multilingual": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "fusion": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "photo_mrr_by_photos_in_gallery": {
+    "one": 0.7616,
+    "several": 0.8003
+   }
+  },
+  "max2": {
+   "vectors": 5823,
+   "weights": {
+    "image": 0.3,
+    "lexical": 0.05
+   },
+   "mrr": {
+    "image": 0.7117,
+    "text": 0.8417,
+    "text_multilingual": 0.6126,
+    "fusion": 0.9235,
+    "mean": 0.7724
+   },
+   "recall@1": {
+    "image": 0.6371,
+    "text": 0.7637,
+    "text_multilingual": 0.4813,
+    "fusion": 0.8704
+   },
+   "recall@10": {
+    "image": 0.8461,
+    "text": 0.9663,
+    "text_multilingual": 0.8511,
+    "fusion": 0.9967
+   },
+   "mrr_change_from_one": {
+    "image": [
+     -0.0862,
+     -0.0966,
+     -0.0757
+    ],
+    "text": [
+     -0.0004,
+     -0.0048,
+     0.0041
+    ],
+    "text_multilingual": [
+     -0.0096,
+     -0.018,
+     -0.0013
+    ],
+    "fusion": [
+     -0.0316,
+     -0.0378,
+     -0.0256
+    ]
+   },
+   "photo_mrr_by_photos_in_gallery": {
+    "one": 0.5975,
+    "several": 0.719
+   }
+  },
+  "max3": {
+   "vectors": 8446,
+   "weights": {
+    "image": 0.3,
+    "lexical": 0.05
+   },
+   "mrr": {
+    "image": 0.7079,
+    "text": 0.8456,
+    "text_multilingual": 0.6146,
+    "fusion": 0.9174,
+    "mean": 0.7714
+   },
+   "recall@1": {
+    "image": 0.6281,
+    "text": 0.7701,
+    "text_multilingual": 0.482,
+    "fusion": 0.8607
+   },
+   "recall@10": {
+    "image": 0.85,
+    "text": 0.966,
+    "text_multilingual": 0.856,
+    "fusion": 0.9947
+   },
+   "mrr_change_from_one": {
+    "image": [
+     -0.0901,
+     -0.1012,
+     -0.0787
+    ],
+    "text": [
+     0.0035,
+     -0.0018,
+     0.0092
+    ],
+    "text_multilingual": [
+     -0.0076,
+     -0.0179,
+     0.003
+    ],
+    "fusion": [
+     -0.0377,
+     -0.0442,
+     -0.0311
+    ]
+   },
+   "photo_mrr_by_photos_in_gallery": {
+    "one": 0.564,
+    "several": 0.717
+   }
+  },
+  "max4": {
+   "vectors": 10656,
+   "weights": {
+    "image": 0.3,
+    "lexical": 0.05
+   },
+   "mrr": {
+    "image": 0.7053,
+    "text": 0.8474,
+    "text_multilingual": 0.6152,
+    "fusion": 0.9127,
+    "mean": 0.7702
+   },
+   "recall@1": {
+    "image": 0.6248,
+    "text": 0.7731,
+    "text_multilingual": 0.4827,
+    "fusion": 0.8544
+   },
+   "recall@10": {
+    "image": 0.8481,
+    "text": 0.9673,
+    "text_multilingual": 0.856,
+    "fusion": 0.994
+   },
+   "mrr_change_from_one": {
+    "image": [
+     -0.0926,
+     -0.1041,
+     -0.0818
+    ],
+    "text": [
+     0.0052,
+     -0.0003,
+     0.0112
+    ],
+    "text_multilingual": [
+     -0.0071,
+     -0.0181,
+     0.0038
+    ],
+    "fusion": [
+     -0.0425,
+     -0.0495,
+     -0.0358
+    ]
+   },
+   "photo_mrr_by_photos_in_gallery": {
+    "one": 0.535,
+    "several": 0.7161
+   }
+  },
+  "max_all": {
+   "vectors": 13661,
+   "weights": {
+    "image": 0.2,
+    "lexical": 0.05
+   },
+   "mrr": {
+    "image": 0.7039,
+    "text": 0.8483,
+    "text_multilingual": 0.6138,
+    "fusion": 0.9138,
+    "mean": 0.7699
+   },
+   "recall@1": {
+    "image": 0.6208,
+    "text": 0.7734,
+    "text_multilingual": 0.4792,
+    "fusion": 0.855
+   },
+   "recall@10": {
+    "image": 0.8504,
+    "text": 0.9673,
+    "text_multilingual": 0.8532,
+    "fusion": 0.9927
+   },
+   "mrr_change_from_one": {
+    "image": [
+     -0.0941,
+     -0.1057,
+     -0.0822
+    ],
+    "text": [
+     0.0061,
+     0.0004,
+     0.0122
+    ],
+    "text_multilingual": [
+     -0.0084,
+     -0.0195,
+     0.0026
+    ],
+    "fusion": [
+     -0.0414,
+     -0.0484,
+     -0.0343
+    ]
+   },
+   "photo_mrr_by_photos_in_gallery": {
+    "one": 0.5289,
+    "several": 0.715
+   }
+  },
+  "mean": {
+   "vectors": 3001,
+   "weights": {
+    "image": 0.3,
+    "lexical": 0.05
+   },
+   "mrr": {
+    "image": 0.7519,
+    "text": 0.8321,
+    "text_multilingual": 0.6127,
+    "fusion": 0.9187,
+    "mean": 0.7788
+   },
+   "recall@1": {
+    "image": 0.6738,
+    "text": 0.7461,
+    "text_multilingual": 0.4834,
+    "fusion": 0.8594
+   },
+   "recall@10": {
+    "image": 0.8864,
+    "text": 0.966,
+    "text_multilingual": 0.8645,
+    "fusion": 0.9967
+   },
+   "mrr_change_from_one": {
+    "image": [
+     -0.0461,
+     -0.0558,
+     -0.0363
+    ],
+    "text": [
+     -0.0101,
+     -0.0179,
+     -0.0023
+    ],
+    "text_multilingual": [
+     -0.0096,
+     -0.0219,
+     0.0029
+    ],
+    "fusion": [
+     -0.0365,
+     -0.0431,
+     -0.0298
+    ]
+   },
+   "photo_mrr_by_photos_in_gallery": {
+    "one": 0.5579,
+    "several": 0.7642
+   }
+  }
+ },
+ "seconds": 27.0,
+ "environment": {
+  "processor": "Apple M4 Pro",
+  "logical_cpus": 12,
+  "memory_gb": 24.0,
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "python": "3.12.12",
+  "packages": {
+   "numpy": "2.5.5",
+   "pillow": "12.3.0"
+  },
+  "git_commit": "3dcf82d9b0a0691c0140a60da31723e28c88c6df",
+  "git_dirty": false
+ }
+}

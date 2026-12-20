@@ -89,7 +89,7 @@ Approved by the owner on 2026-12-20. The order of work is in `docs/SESSION_HANDO
 
 - [x] **M8.1** Admit traffic only when model and index are loaded, with a rule for the first deployment, when nothing is active. **Accept:** tests for a normal start, a start without an active release and a start during a database outage.
 - [x] **M8.2** Monitor the model: score distribution, weak or empty results, query language. **Accept:** metrics without query content; a simulated change of the queries is detected; documented as simulated.
-- [ ] **M8.3** Index several photos per product, never the query photo. **Accept:** new protocol version, leakage test, comparison on validation, index size and latency.
+- [x] **M8.3** Index several photos per product, never the query photo. **Accept:** new protocol version, leakage test, comparison on validation, index size and latency.
 - [ ] **M8.4** Measure small batches in the encoder. **Accept:** latency and throughput at 1, 4 and 8 clients; a bad request does not fail its batch; adopt only if it helps.
 - [ ] **M8.5** Redesign the demo UI with the Apple and Anthropic design skills. **Accept:** keyboard, contrast, small screen and error states checked.
 - [ ] **M8.6** Prepare publication: planning documents, secret scan, first run of the GitHub workflows. **Accept:** owner approves before any repository or push.

@@ -1,0 +1,35 @@
+{
+ "one": {
+  "vectors": 10000,
+  "index_mb": 33.4,
+  "build_seconds_all_threads": 0.3,
+  "search_and_rank": {
+   "p50_ms": 0.217,
+   "p95_ms": 0.327
+  },
+  "median_products_found": 100
+ },
+ "all": {
+  "vectors": 45674,
+  "index_mb": 152.7,
+  "build_seconds_all_threads": 2.1,
+  "search_and_rank": {
+   "p50_ms": 0.557,
+   "p95_ms": 0.788
+  },
+  "median_products_found": 232
+ },
+ "environment": {
+  "processor": "Apple M4 Pro",
+  "logical_cpus": 12,
+  "memory_gb": 24.0,
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "python": "3.12.12",
+  "packages": {
+   "numpy": "2.5.5",
+   "faiss-cpu": "1.16.1"
+  },
+  "git_commit": "3dcf82d9b0a0691c0140a60da31723e28c88c6df",
+  "git_dirty": false
+ }
+}

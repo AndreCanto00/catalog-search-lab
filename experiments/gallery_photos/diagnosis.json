@@ -1,0 +1,39 @@
+{
+ "stored_vectors_match_their_files_min_cosine": 0.9999997615814209,
+ "tuned": {
+  "photo_mrr_main_only": 0.7979,
+  "photo_mrr_all_photos": 0.7039,
+  "change": [
+   -0.0941,
+   -0.1057,
+   -0.0822
+  ],
+  "photo_mrr_other_photos_only": 0.6695,
+  "right_before_and_wrong_now": 478,
+  "of_these_beaten_by_another_photo": 478,
+  "median_cosine": {
+   "own_main": 0.914,
+   "own_best_other": 0.931,
+   "best_wrong_main": 0.878,
+   "best_wrong_other": 0.92
+  }
+ },
+ "original": {
+  "photo_mrr_main_only": 0.7297,
+  "photo_mrr_all_photos": 0.6311,
+  "change": [
+   -0.0986,
+   -0.1114,
+   -0.0856
+  ],
+  "photo_mrr_other_photos_only": 0.5932,
+  "right_before_and_wrong_now": 535,
+  "of_these_beaten_by_another_photo": 535,
+  "median_cosine": {
+   "own_main": 0.828,
+   "own_best_other": 0.863,
+   "best_wrong_main": 0.783,
+   "best_wrong_other": 0.867
+  }
+ }
+}

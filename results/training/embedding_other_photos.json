@@ -1,0 +1,27 @@
+{
+ "model": "google/siglip2-base-patch16-224@75de2d55ec2d+lora.30a4058907ce",
+ "device": "mps",
+ "batch_size": 64,
+ "timing": {
+  "gallery_other": {
+   "items": 35674,
+   "seconds": 360.8,
+   "items_per_second": 98.9
+  }
+ },
+ "peak_memory_mb": 6917.6,
+ "environment": {
+  "processor": "Apple M4 Pro",
+  "logical_cpus": 12,
+  "memory_gb": 24.0,
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "python": "3.12.12",
+  "packages": {
+   "numpy": "2.5.5",
+   "torch": "2.16.0",
+   "transformers": "5.27.1"
+  },
+  "git_commit": "3dcf82d9b0a0691c0140a60da31723e28c88c6df",
+  "git_dirty": false
+ }
+}
