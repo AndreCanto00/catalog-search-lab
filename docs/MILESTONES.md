@@ -29,19 +29,19 @@ This is the authoritative task list for Claude. Execute in order unless a task i
 - [x] **M2.4** Add a FAISS index with documented index type and parameters. **Accept:** ANN candidate recall versus exact search measured.
 - [x] **M2.5** Implement text-only, image-only and fusion ranking, including missing modality behavior. **Accept:** unit tests and ablation results.
 - [x] **M2.6** Add artifact metadata: dataset hash, model version, index parameters, schema version and checksums. **Accept:** incompatible artifact rejected before serving.
-- [ ] **M2.7** Run the frozen test protocol once after validation choices are locked. **Accept:** results table, per-slice error analysis and reproduction command.
-- [ ] **M2.8** Profile preprocessing, inference, vector search and metadata lookup. **Accept:** a trace or timing breakdown identifies the dominant cost; C++/TensorRT decision documented.
+- [x] **M2.7** Run the frozen test protocol once after validation choices are locked. **Accept:** results table, per-slice error analysis and reproduction command.
+- [x] **M2.8** Profile preprocessing, inference, vector search and metadata lookup. **Accept:** a trace or timing breakdown identifies the dominant cost; C++/TensorRT decision documented.
 
 ## M3 — Service and system design
 
-- [ ] **M3.1** Write typed FastAPI request/response/error models and OpenAPI examples for text, image and fusion. **Accept:** schema tests for bounds and malformed input.
-- [ ] **M3.2** Integrate model, FAISS and metadata lookup in a local service. **Accept:** end-to-end queries return product IDs and both version IDs.
-- [ ] **M3.3** Put product metadata and activation registry in PostgreSQL with migrations. **Accept:** fresh database setup and migration test pass.
-- [ ] **M3.4** Implement isolated artifact build, validation gate and atomic activation of a compatible model/index pair. **Accept:** concurrent reads never observe partial artifacts.
-- [ ] **M3.5** Implement rollback to the last validated version. **Accept:** integration test changes active version back while queries continue.
-- [ ] **M3.6** Define failure behavior for bad images, missing products, corrupt index, database outage and model timeout. **Accept:** fault tests return documented status or safe fallback.
-- [ ] **M3.7** Add OpenTelemetry traces/metrics for stages, request outcome, latency and version. **Accept:** local trace export and no image/text payload leakage in logs.
-- [ ] **M3.8** Run local concurrency and load tests at a stated catalog size. **Accept:** p50/p95, throughput, memory and error-rate report; design doc updated with actual tradeoffs.
+- [x] **M3.1** Write typed FastAPI request/response/error models and OpenAPI examples for text, image and fusion. **Accept:** schema tests for bounds and malformed input.
+- [x] **M3.2** Integrate model, FAISS and metadata lookup in a local service. **Accept:** end-to-end queries return product IDs and both version IDs.
+- [x] **M3.3** Put product metadata and activation registry in PostgreSQL with migrations. **Accept:** fresh database setup and migration test pass.
+- [x] **M3.4** Implement isolated artifact build, validation gate and atomic activation of a compatible model/index pair. **Accept:** concurrent reads never observe partial artifacts.
+- [x] **M3.5** Implement rollback to the last validated version. **Accept:** integration test changes active version back while queries continue.
+- [x] **M3.6** Define failure behavior for bad images, missing products, corrupt index, database outage and model timeout. **Accept:** fault tests return documented status or safe fallback.
+- [x] **M3.7** Add OpenTelemetry traces/metrics for stages, request outcome, latency and version. **Accept:** local trace export and no image/text payload leakage in logs.
+- [x] **M3.8** Run local concurrency and load tests at a stated catalog size. **Accept:** p50/p95, throughput, memory and error-rate report; design doc updated with actual tradeoffs.
 
 ## M4 — Measured Gemini + ADK quality workflow
 
