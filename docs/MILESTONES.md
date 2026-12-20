@@ -69,4 +69,4 @@ This is the authoritative task list for Claude. Execute in order unless a task i
 - [x] **M6.3** Finalize architecture diagram, capacity math, ADRs, failure modes, rollout and rollback runbook. **Accept:** documents match code and observed behavior.
 - [x] **M6.4** Add a benchmark report with all baselines, ablations, environment, uncertainty and limitations. **Accept:** another engineer can reproduce from manifest and commands.
 - [x] **M6.5** Draft two truthful CV bullets and a short project description for applications. **Accept:** every number is traceable to benchmark output.
-- [ ] **M6.6** Run final local checks, secret scan, private-cloud cleanup audit and repository review. **Accept:** final handoff lists passed checks, unresolved risks and exact next steps for later public release.
+- [x] **M6.6** Run final local checks, secret scan, private-cloud cleanup audit and repository review. **Accept:** final handoff lists passed checks, unresolved risks and exact next steps for later public release.

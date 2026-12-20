@@ -9,7 +9,7 @@ The workflow stays an offline evaluation tool. The search service does not call 
 ## Evidence
 
 200 difficult text queries from the test split, evaluated once, with four workflows running at a
-time. The merge weight was committed in `c5a83b0` before the run. Brackets are 95% bootstrap intervals.
+time. The merge weight was committed in `992f64d` before the run. Brackets are 95% bootstrap intervals.
 
 | System | Recall@1 | Recall@10 | MRR@100 |
 | --- | --- | --- | --- |

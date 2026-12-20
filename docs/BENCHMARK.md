@@ -6,7 +6,7 @@ from 1,000 resamples.
 
 ## Quality on the test split
 
-Weights were chosen on validation and committed in `8545c4c` before this split was evaluated.
+Weights were chosen on validation and committed in `0fcb702` before this split was evaluated.
 
 | Queries | System | Recall@1 | Recall@10 | MRR@100 |
 | --- | --- | --- | --- | --- |
