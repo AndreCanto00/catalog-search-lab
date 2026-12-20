@@ -142,7 +142,7 @@ resource "google_cloud_run_v2_service" "search" {
       }
       startup_probe {
         http_get {
-          path = "/healthz"
+          path = "/startupz" # ready, or nothing has been activated yet
         }
         period_seconds    = 2
         failure_threshold = 60

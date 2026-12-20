@@ -60,6 +60,8 @@ infra/gcp/deploy.sh operate rollback
 
 Read each plan before `apply`. The cloud service gets CPU only during requests, so it notices a new
 activation on the first requests after it. Those requests may still get the old version.
+A new revision takes traffic only when its model and index are loaded (`/startupz`). The first deployment is the
+exception: it starts with no index, so searches fail until the first `publish`.
 After the very first activation, the service returned 503 `index_unavailable` for over 7 seconds of
 requests. Under steady traffic, the two later changes caused no errors.
 
@@ -91,6 +93,7 @@ In the cloud, export is on. To send local searches to the project as well, set
 | --- | --- | --- |
 | `/readyz` 503, `model: loading` | The encoder is starting or was replaced after a timeout | Wait. If it repeats, look for `model_unavailable` in the logs. |
 | `/readyz` 503, `index_version: null` | Nothing is active, or the database was down at start | `status`, then `promote` |
+| `/startupz` 503 for longer than a minute, or a Cloud Run revision that does not start | The database is down, or the active artifact cannot be loaded | Read the `refresh_failed` log line. Restore the database, or `rollback`. |
 | `refresh_error`: `The model does not reproduce the vectors of this index` | The artifact was embedded with another model or library version | `rollback`, then embed and build again |
 | `refresh_error` with a checksum message | The active artifact is damaged; the old engine still serves | `rollback`, then build again |
 | `degraded: ["product_metadata"]` | The database is unavailable | Restore it; the service recovers without a restart |
