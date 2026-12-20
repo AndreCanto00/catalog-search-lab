@@ -258,6 +258,8 @@ def test_traces_and_logs_have_versions_and_stages_but_no_payload(live, monkeypat
     provider = TracerProvider(sampler=ALWAYS_ON)
     provider.add_span_processor(SimpleSpanProcessor(exporter))
     monkeypatch.setattr(telemetry, "tracer", provider.get_tracer("test"))
+    # FastAPI uses the global provider for its own spans, which must stay off.
+    monkeypatch.setattr("opentelemetry.trace._TRACER_PROVIDER", provider)
     monkeypatch.setattr(telemetry.logger, "propagate", True)
     image = photo()
     with caplog.at_level("INFO"):

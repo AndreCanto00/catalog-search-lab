@@ -9,7 +9,7 @@ description = "Versioned multimodal retrieval system design lab"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "faiss-cpu>=1.12",
-    "fastapi>=0.116",
+    "fastapi>=0.168",
     "google-auth[requests]>=2.40",
     "httpx>=0.28",
     "numpy>=2.2",

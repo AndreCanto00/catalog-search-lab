@@ -83,7 +83,13 @@ def create_app(settings: Settings, service: SearchService | None = None) -> Fast
         # uvicorn ends the process with the signal it received, which skips atexit handlers.
         stop_telemetry()
 
-    app = FastAPI(title="Catalog Search Lab", version="1.0.0", lifespan=lifespan)
+    app = FastAPI(
+        title="Catalog Search Lab",
+        version="1.0.0",
+        lifespan=lifespan,
+        # FastAPI's own telemetry records query strings and error messages. Ours has a fixed list.
+        telemetry={"tracing": False, "metrics": False, "logs": False},
+    )
 
     @app.middleware("http")
     async def limit_body(
