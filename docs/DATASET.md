@@ -63,6 +63,13 @@ or title is shared with v1, and a test checks this. The files are in `benchmark/
 Model choices use v1 train and validation. The v2 test split is embedded once, after the model and its
 settings are committed. It was frozen before any other encoder was compared.
 
+## Protocol v3: several catalog photos
+
+`benchmark/v3` keeps the products and queries of v1 and lists every other photo of each listing for the gallery: 45,674
+photos for 10,000 products. It leaves out the query photo, 203 photos that look almost the same as it, and photos that
+two products share. A test checks this. It served one experiment, which
+[did not help](../experiments/gallery_photos/README.md), so the service does not use it.
+
 ## Reproduce
 
 ```bash

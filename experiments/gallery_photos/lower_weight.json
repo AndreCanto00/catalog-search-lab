@@ -1,0 +1,38 @@
+{
+ "tuned": {
+  "main_only_first_half": 0.7821,
+  "first_half": {
+   "max(main, other - 0.02)": 0.7201,
+   "max(main, other - 0.05)": 0.7554,
+   "max(main, other - 0.1)": 0.7795,
+   "0.9 main + 0.1 other": 0.7802,
+   "0.8 main + 0.2 other": 0.7759,
+   "0.7 main + 0.3 other": 0.7692,
+   "0.5 main + 0.5 other": 0.7451
+  },
+  "chosen": "0.9 main + 0.1 other",
+  "change_on_second_half": [
+   -0.0013,
+   -0.007,
+   0.0042
+  ]
+ },
+ "original": {
+  "main_only_first_half": 0.7169,
+  "first_half": {
+   "max(main, other - 0.02)": 0.6406,
+   "max(main, other - 0.05)": 0.6685,
+   "max(main, other - 0.1)": 0.7004,
+   "0.9 main + 0.1 other": 0.7191,
+   "0.8 main + 0.2 other": 0.7164,
+   "0.7 main + 0.3 other": 0.7083,
+   "0.5 main + 0.5 other": 0.681
+  },
+  "chosen": "0.9 main + 0.1 other",
+  "change_on_second_half": [
+   0.0036,
+   -0.0017,
+   0.009
+  ]
+ }
+}
