@@ -26,7 +26,7 @@ The gain in MRR is 0.080 [0.045, 0.112] over search and 0.074 [0.038, 0.106] ove
 queries improved and 10 got worse.
 
 Failures were exhausted quota (`_ResourceExhaustedError`) and the 15-second limit (`TimeoutError`).
-The result file does not count them separately. On validation, about 10 minutes earlier, the same code failed on
+The result file does not count them separately. On validation, run shortly before, the same code failed on
 4 of 100 queries and took 1.6 s at p50. So the failure rate depends on the model capacity available
 at that moment, which this project does not control.
 
