@@ -15,6 +15,9 @@ price comes from its pricing page.
 | Cloud Storage, under 0.1 GB | Under $0.01 | $0 | $0.01 |
 | Secret Manager, 1 version | 6 versions free, then $0.06 each per month | $0 | $0 |
 | Cloud Build, 6 minutes per image on 2 vCPUs | 2,500 minutes free per month, then $0.006 | $0 | $0 |
+| Cloud Trace, at most 9 spans per search | 2.5 million spans free per month, then $0.20 per million | $0 | $0 |
+| Cloud Monitoring, OTLP metrics | $0.06 per million samples | $0 | Under $0.10 |
+| Cloud Logging | 50 GiB free per month, then $0.50 per GiB | $0 | $0 |
 | Gemini 3.8 Flash | $0.825 input and $4.125 output per million tokens, outside the global endpoint, until 2026-12-31 | $0.11 for all runs, from reported tokens | $0 |
 
 Estimate for one test day: under $2. Estimate if everything stays up and idle for a month: about

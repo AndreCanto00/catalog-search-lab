@@ -22,7 +22,7 @@ flowchart LR
   S <--> M[Encoder child process]
   S -->|titles| R
   U[Client] --> S
-  S --> T[OpenTelemetry, JSON logs]
+  S --> T[OpenTelemetry traces and metrics,<br/>JSON logs]
 ```
 
 ## Request path
@@ -95,13 +95,35 @@ On Cloud Run with 4 vCPUs and no GPU, a combined request takes 710 ms at p50, an
 
 ## Telemetry
 
-Each search creates one span and one JSON log line with request ID, outcome, modality, index and
-model versions, and stage timings. The telemetry module has no field for query text or images, and
-a test checks that neither appears in spans or logs. `Server-Timing` returns the stage timings to
-the client. Set `CATALOG_TRACE_CONSOLE=true` to print spans.
+Each search creates one trace, two kinds of metrics and one JSON log line.
 
-There is no exporter to a tracing or metrics backend yet. In the cloud, only the JSON logs are
-collected, and the OpenTelemetry metrics are recorded but not read by anything.
+| Signal | Content | In the cloud |
+| --- | --- | --- |
+| Trace | A `search` span with a child span for each stage, at its real start time | Cloud Trace |
+| Metrics | Histograms `catalog_search.request.duration` and `catalog_search.stage.duration`, in seconds, by outcome, modality, index version or stage | Cloud Monitoring, queried with PromQL |
+| Log | Request ID, trace ID, outcome, versions and stage times | Cloud Logging, linked to the trace |
+
+The encoder runs in another process, so it returns the wall-clock start of each of its stages with the
+vectors. Time spent waiting for it has no span, because it is a sum of gaps. It is the attribute
+`stage.encoder_wait.ms`, and the gap is visible in the trace.
+
+`CATALOG_TELEMETRY_EXPORT=true` sends traces and metrics straight to `telemetry.googleapis.com` with
+OTLP over HTTP, in background threads. There is no collector to run. The session refreshes its own
+token. If the endpoint fails, searches continue. `CATALOG_TRACE_CONSOLE=true` prints spans locally.
+
+Design choices:
+
+- **Every request is traced.** The default sampler follows the caller, and Cloud Run marks most
+  requests as not sampled. At high traffic, sample by ratio instead.
+- **The caller's trace continues**, through the `traceparent` header.
+- **Only listed fields leave the process.** The telemetry module has no field for query text or images.
+  FastAPI's own telemetry is off, because it records query strings and error messages. A test checks
+  both, and checks that no payload appears in spans or logs.
+- **Histogram buckets run from 1 ms to 10 s.** The SDK's default buckets would put every request in one.
+- **Shutdown flushes explicitly**, because uvicorn ends the process in a way that skips exit handlers.
+
+Cloud Trace stores the spans in a bucket in the `us` location. `Server-Timing` returns the stage times to
+the client.
 
 ## API
 
