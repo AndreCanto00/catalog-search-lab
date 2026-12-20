@@ -97,7 +97,7 @@ def main() -> None:
 
             result = load_test(call, bodies, concurrency)
             runs.append({"modality": name, **result, "statuses": dict(statuses)})
-            if concurrency == 1:
+            if concurrency == options.concurrency[0]:
                 rank_lists[name] = [ranks[id(body)] for body in bodies]  # 0: not in the top 10
             print(runs[-1], flush=True)
             if concurrency == 1:
