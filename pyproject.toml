@@ -59,6 +59,7 @@ select = ["E", "F", "I", "B", "UP", "S", "RUF"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S"]
+"experiments/**" = ["S101"]
 
 [tool.mypy]
 packages = ["catalog_search"]

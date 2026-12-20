@@ -44,6 +44,8 @@ Claude: append one entry per completed task with task ID, commit, command/check,
 | M6.6 | see log | `make check`, 95 tests, `shellcheck`, `actionlint`, secret scan of files and history | Pass; scan findings are placeholders and hashes. The email address is gone from every commit. |
 | M3.7, telemetry export | see log | `tests/test_telemetry.py`, `tests/test_service.py`; stored traces compared with logs | 98 tests pass. Local: 930 of 930 traces stored. Cloud Run: 183 of 183, joined to Cloud Run's own trace. |
 | Findings | see log | Reading the data back from Google Cloud | Without the Observability API, exports return success and the traces are dropped; Terraform now enables it. FastAPI's own telemetry recorded query strings, so it is off and a test checks that. |
+| Photo search errors, exploratory | see log | `experiments/photo_errors/`, run twice with identical results | On validation, reranking the top 20 by patch similarity adds 0.0120 MRR for photos and 0.0048 for photo and title. Cropping white-background photos lowers MRR. The test split was not used, and the service is unchanged. |
+| Release review | see log | `src/catalog_search/cli.py`, `artifacts.py`, `infra/gcp/terraform/service.tf` read | Three weak points found and not yet fixed: the release gate checks index integrity but not quality; the model version is fixed in the code, so a model change is not one atomic release; the startup probe passes before the service is ready. |
 
 ## Commit identifiers
 
