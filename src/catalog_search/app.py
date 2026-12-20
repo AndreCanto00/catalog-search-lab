@@ -58,7 +58,7 @@ def error(status: int, code: ErrorCode, message: str, request_id: str) -> JSONRe
 
 
 def create_app(settings: Settings, service: SearchService | None = None) -> FastAPI:
-    configure(settings.trace_console)
+    stop_telemetry = configure(settings)
     # Base64 needs 4 bytes for 3; leave room for the text field and JSON syntax.
     max_body = math.ceil(settings.max_image_bytes * 4 / 3) + 4 * settings.max_text_chars + 1_000
 
@@ -80,6 +80,8 @@ def create_app(settings: Settings, service: SearchService | None = None) -> Fast
         app.state.service.stop()
         encoder.close()
         registry.close()
+        # uvicorn ends the process with the signal it received, which skips atexit handlers.
+        stop_telemetry()
 
     app = FastAPI(title="Catalog Search Lab", version="1.0.0", lifespan=lifespan)
 
@@ -156,7 +158,7 @@ def create_app(settings: Settings, service: SearchService | None = None) -> Fast
         state: SearchService = request.app.state.service
         request_id: str = request.state.request_id
         image = query.image_base64 or None
-        with observe_search(request_id) as record:
+        with observe_search(request_id, request.headers.get("traceparent")) as record:
 
             def fail(status: int, code: ErrorCode, message: str) -> JSONResponse:
                 record.status, record.outcome = status, code

@@ -16,6 +16,7 @@ class Settings(BaseSettings):
     # SecretStr keeps the password out of logs and error messages.
     database_url: SecretStr | None = None
     gcp_project: str | None = None
+    gcp_region: str | None = None
     max_image_bytes: int = Field(default=1_000_000, gt=0, le=10_000_000)
     max_image_pixels: int = Field(default=20_000_000, gt=0, le=50_000_000)
 
@@ -25,6 +26,7 @@ class Settings(BaseSettings):
     queue_timeout_seconds: float = Field(default=2.0, gt=0, le=60)
     refresh_seconds: float = Field(default=5.0, gt=0, le=3600)
     trace_console: bool = False
+    telemetry_export: bool = False  # send traces and metrics to Google Cloud
     images_dir: Path | None = None  # product photos for the demo page
 
     @model_validator(mode="after")
@@ -38,4 +40,6 @@ class Settings(BaseSettings):
             missing = [n for n in ("database_url", "gcp_project") if getattr(self, n) is None]
             if missing:
                 raise ValueError(f"cloud environment requires: {', '.join(missing)}")
+        if self.telemetry_export and not (self.gcp_project and self.gcp_region):
+            raise ValueError("telemetry_export requires gcp_project and gcp_region")
         return self

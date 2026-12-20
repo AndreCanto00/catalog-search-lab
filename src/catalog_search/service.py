@@ -86,7 +86,8 @@ class SearchService:
             queue_timeout=self.settings.queue_timeout_seconds,
         )
         elapsed = time.perf_counter() - start
-        record.stages.update(encoding.seconds)
+        for name, seconds in encoding.seconds.items():
+            record.stage(name, seconds, encoding.started_ns.get(name))
         # Waiting for the encoder plus the cost of crossing the process boundary.
         record.stage("encoder_wait", elapsed - sum(encoding.seconds.values()))
         hits = engine.search(text, encoding.text, encoding.image, top_k, record.stage)

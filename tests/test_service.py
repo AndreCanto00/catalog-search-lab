@@ -11,6 +11,7 @@ from fastapi.testclient import TestClient
 from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.trace.export import SimpleSpanProcessor
 from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
+from opentelemetry.sdk.trace.sampling import ALWAYS_ON
 from PIL import Image
 
 from catalog_search import telemetry
@@ -42,7 +43,8 @@ class FakeEncoder:
         return Encoding(
             VECTORS[int(text.split()[0])] if text else None,
             VECTORS[3] if image is not None else None,
-            {"text_inference": 0.001},
+            {"text_inference": 1e-6},
+            {"text_inference": time.time_ns()},
         )
 
 
@@ -252,22 +254,37 @@ def test_activation_and_rollback_under_concurrent_reads(live):
 
 def test_traces_and_logs_have_versions_and_stages_but_no_payload(live, monkeypatch, caplog):
     exporter = InMemorySpanExporter()
-    provider = TracerProvider()
+    # As in production: the caller below does not ask for a sample, like most Cloud Run requests.
+    provider = TracerProvider(sampler=ALWAYS_ON)
     provider.add_span_processor(SimpleSpanProcessor(exporter))
     monkeypatch.setattr(telemetry, "tracer", provider.get_tracer("test"))
     monkeypatch.setattr(telemetry.logger, "propagate", True)
     image = photo()
     with caplog.at_level("INFO"):
-        live.post("/v1/search", json={"text": f"7 {SECRET}", "image_base64": image})
+        live.post(
+            "/v1/search",
+            json={"text": f"7 {SECRET}", "image_base64": image},
+            headers={"traceparent": f"00-{'a' * 32}-{'b' * 16}-00"},
+        )
         live.service.encoder.failure = RuntimeError(SECRET)
         live.post("/v1/search", json={"text": f"7 {SECRET}"})
-    good, bad = exporter.get_finished_spans()
+    spans = exporter.get_finished_spans()
+    good, bad = (span for span in spans if span.name == "search")
+    children = [span for span in spans if span.name != "search"]
     assert good.attributes["index_version"] == live.version
     assert good.attributes["model_version"] == MODEL_VERSION
     stages = {"encoder_wait", "text_inference", "vector_search", "rank", "metadata"}
     assert {f"stage.{name}.ms" for name in stages} <= set(good.attributes)
     assert bad.attributes["outcome"] == "internal_error:RuntimeError"
-    exported = good.to_json() + bad.to_json() + caplog.text
+    assert not bad.status.is_ok
+    # The caller's trace continues, and every stage is an interval inside its request.
+    assert good.context.trace_id == int("a" * 32, 16)
+    assert "a" * 32 in caplog.text
+    assert {span.name for span in children} == stages - {"encoder_wait"}
+    for child in children:
+        assert child.parent.span_id == good.context.span_id
+        assert good.start_time <= child.start_time <= child.end_time <= good.end_time
+    exported = "".join(span.to_json() for span in spans) + caplog.text
     assert live.version in caplog.text
     assert SECRET not in exported
     assert image[:40] not in exported

@@ -7,9 +7,11 @@ aborts. A separate process also makes the model timeout real: a stuck call can b
 import multiprocessing
 import threading
 import time
+from collections.abc import Iterator
 from concurrent.futures import Future, ProcessPoolExecutor
 from concurrent.futures import TimeoutError as FutureTimeoutError
 from concurrent.futures.process import BrokenProcessPool
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
@@ -39,6 +41,7 @@ class Encoding:
     text: Vectors | None = None
     image: Vectors | None = None
     seconds: dict[str, float] = field(default_factory=dict)
+    started_ns: dict[str, int] = field(default_factory=dict)  # wall clock, shared by processes
 
 
 def _start(device: str | None) -> None:
@@ -55,24 +58,26 @@ def _ping() -> None:
 
 def _encode(text: str | None, image: bytes | None, max_pixels: int) -> Encoding:
     result = Encoding()
-    clock = time.perf_counter
+
+    @contextmanager
+    def stage(name: str) -> Iterator[None]:
+        result.started_ns[name] = time.time_ns()
+        start = time.perf_counter()
+        yield
+        result.seconds[name] = time.perf_counter() - start
+
     if image is not None:
-        start = clock()
-        decoded = decode_image(image, max_pixels)
-        result.seconds["image_decode"] = clock() - start
-        start = clock()
-        inputs = _encoder.image_inputs([decoded])
-        result.seconds["image_preprocess"] = clock() - start
-        start = clock()
-        result.image = _encoder.run_image(inputs)[0]
-        result.seconds["image_inference"] = clock() - start
+        with stage("image_decode"):
+            decoded = decode_image(image, max_pixels)
+        with stage("image_preprocess"):
+            inputs = _encoder.image_inputs([decoded])
+        with stage("image_inference"):
+            result.image = _encoder.run_image(inputs)[0]
     if text is not None:
-        start = clock()
-        inputs = _encoder.text_inputs([text])
-        result.seconds["text_preprocess"] = clock() - start
-        start = clock()
-        result.text = _encoder.run_text(inputs)[0]
-        result.seconds["text_inference"] = clock() - start
+        with stage("text_preprocess"):
+            inputs = _encoder.text_inputs([text])
+        with stage("text_inference"):
+            result.text = _encoder.run_text(inputs)[0]
     return result
 
 

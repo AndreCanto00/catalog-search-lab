@@ -20,6 +20,12 @@ resource "google_project_iam_member" "runtime_connects_to_sql" {
   member  = google_service_account.runtime.member
 }
 
+resource "google_project_iam_member" "runtime_writes_telemetry" {
+  project = var.project_id
+  role    = "roles/telemetry.writer"
+  member  = google_service_account.runtime.member
+}
+
 resource "google_sql_database_instance" "registry" {
   count               = local.deployed
   name                = "catalog-search"
@@ -247,10 +253,12 @@ resource "google_cloud_run_v2_job" "operator" {
 
 locals {
   environment = {
-    CATALOG_ENVIRONMENT  = "cloud"
-    CATALOG_GCP_PROJECT  = var.project_id
-    CATALOG_ARTIFACT_DIR = "/artifacts"
-    CATALOG_MODEL_DEVICE = "cpu"
+    CATALOG_ENVIRONMENT      = "cloud"
+    CATALOG_GCP_PROJECT      = var.project_id
+    CATALOG_GCP_REGION       = var.region
+    CATALOG_TELEMETRY_EXPORT = "true"
+    CATALOG_ARTIFACT_DIR     = "/artifacts"
+    CATALOG_MODEL_DEVICE     = "cpu"
   }
 }
 
