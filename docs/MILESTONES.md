@@ -48,14 +48,14 @@ This is the authoritative task list for Claude. Execute in order unless a task i
 - [x] **M4.1** Define a bounded task: for hard or zero-result queries, Gemini proposes up to N structured rewrites; ADK orchestrates rewrite, retrieval and evidence report. **Accept:** input/output schema, trigger rule, max calls and fallback documented.
 - [x] **M4.2** Implement the workflow with explicit tool boundaries and timeouts. **Accept:** local mocked tests cover valid, malformed and failed model output.
 - [x] **M4.3** Create a fixed difficult-query holdout separate from model tuning. **Accept:** query IDs, relevance labels and no-leakage check.
-- [ ] **M4.4** Run a no-agent baseline and the agent workflow on the same holdout. **Accept:** Recall@K/MRR, p95 latency, failure rate, token/API cost and per-query delta reported.
-- [ ] **M4.5** Analyze failures and decide whether the workflow remains user-facing, offline-only or disabled. **Accept:** evidence-based ADR 0003; no unsupported improvement claim.
+- [x] **M4.4** Run a no-agent baseline and the agent workflow on the same holdout. **Accept:** Recall@K/MRR, p95 latency, failure rate, token/API cost and per-query delta reported.
+- [x] **M4.5** Analyze failures and decide whether the workflow remains user-facing, offline-only or disabled. **Accept:** evidence-based ADR 0003; no unsupported improvement claim.
 
 ## M5 — Private GCP deployment and operations
 
-- [ ] **M5.1** Verify active identity is `OWNER_EMAIL`, create a new dedicated project, and record project ID. **Accept:** no resource of another account touched.
-- [ ] **M5.2** Estimate cost for each planned service and configure budget alerts below the €20/month ceiling. **Accept:** cost worksheet and cleanup plan; stop if projected cost exceeds ceiling.
-- [ ] **M5.3** Write Terraform for required APIs, private artifact storage, service accounts/IAM, Cloud Run, monitoring and budget configuration where supported. **Accept:** `terraform fmt`, validation and reviewed plan.
+- [x] **M5.1** Verify active identity is `OWNER_EMAIL`, create a new dedicated project, and record project ID. **Accept:** no resource of another account touched.
+- [x] **M5.2** Estimate cost for each planned service and configure budget alerts below the €20/month ceiling. **Accept:** cost worksheet and cleanup plan; stop if projected cost exceeds ceiling.
+- [x] **M5.3** Write Terraform for required APIs, private artifact storage, service accounts/IAM, Cloud Run, monitoring and budget configuration where supported. **Accept:** `terraform fmt`, validation and reviewed plan.
 - [ ] **M5.4** Build and deploy a private service with a small index; use Vertex AI/Gemini only for the measured M4 workflow. **Accept:** authenticated smoke queries and readiness check pass.
 - [x] **M5.5** Configure GitHub Actions for build/test and a manual cloud deployment path using short-lived credentials. **Accept:** workflow definitions validate; no public GitHub publication required now.
 - [ ] **M5.6** Measure cloud cold start, p50/p95 latency, errors and observed spend; compare to local results. **Accept:** report identifies environment and workload.

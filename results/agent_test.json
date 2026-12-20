@@ -1,0 +1,2406 @@
+{
+ "split": "test",
+ "model": "gemini-3.8-flash",
+ "limits": {
+  "model_calls": 1,
+  "rewrites": 3
+ },
+ "margin": 0.00531,
+ "original_weight": 0.0,
+ "control_weight": 10.0,
+ "mrr_by_original_weight": {},
+ "baseline": {
+  "all": {
+   "queries": 200,
+   "recall@1": {
+    "value": 0.21,
+    "ci95": [
+     0.15,
+     0.27
+    ]
+   },
+   "recall@10": {
+    "value": 0.66,
+    "ci95": [
+     0.595,
+     0.725
+    ]
+   },
+   "mrr@100": {
+    "value": 0.3738,
+    "ci95": [
+     0.3213,
+     0.4289
+    ]
+   }
+  },
+  "slices": {
+   "color_or_shape_variant": {
+    "queries": 9,
+    "recall@1": {
+     "value": 0.4444,
+     "ci95": [
+      0.1111,
+      0.7778
+     ]
+    },
+    "recall@10": {
+     "value": 0.8889,
+     "ci95": [
+      0.6667,
+      1.0
+     ]
+    },
+    "mrr@100": {
+     "value": 0.564,
+     "ci95": [
+      0.2967,
+      0.8151
+     ]
+    }
+   },
+   "lookalike": {
+    "queries": 146,
+    "recall@1": {
+     "value": 0.1986,
+     "ci95": [
+      0.137,
+      0.2604
+     ]
+    },
+    "recall@10": {
+     "value": 0.6849,
+     "ci95": [
+      0.6096,
+      0.7534
+     ]
+    },
+    "mrr@100": {
+     "value": 0.3673,
+     "ci95": [
+      0.312,
+      0.4265
+     ]
+    }
+   },
+   "near_identical_photo": {
+    "queries": 1,
+    "recall@1": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "recall@10": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "mrr@100": {
+     "value": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    }
+   },
+   "sparse_title": {
+    "queries": 1,
+    "recall@1": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "recall@10": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "mrr@100": {
+     "value": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    }
+   }
+  }
+ },
+ "control_without_model": {
+  "all": {
+   "queries": 200,
+   "recall@1": {
+    "value": 0.22,
+    "ci95": [
+     0.16,
+     0.28
+    ]
+   },
+   "recall@10": {
+    "value": 0.66,
+    "ci95": [
+     0.595,
+     0.725
+    ]
+   },
+   "mrr@100": {
+    "value": 0.3796,
+    "ci95": [
+     0.3274,
+     0.4344
+    ]
+   }
+  },
+  "slices": {
+   "color_or_shape_variant": {
+    "queries": 9,
+    "recall@1": {
+     "value": 0.4444,
+     "ci95": [
+      0.1111,
+      0.7778
+     ]
+    },
+    "recall@10": {
+     "value": 0.8889,
+     "ci95": [
+      0.6667,
+      1.0
+     ]
+    },
+    "mrr@100": {
+     "value": 0.564,
+     "ci95": [
+      0.2967,
+      0.8151
+     ]
+    }
+   },
+   "lookalike": {
+    "queries": 146,
+    "recall@1": {
+     "value": 0.2123,
+     "ci95": [
+      0.1507,
+      0.2808
+     ]
+    },
+    "recall@10": {
+     "value": 0.6849,
+     "ci95": [
+      0.6096,
+      0.7534
+     ]
+    },
+    "mrr@100": {
+     "value": 0.3754,
+     "ci95": [
+      0.3184,
+      0.4349
+     ]
+    }
+   },
+   "near_identical_photo": {
+    "queries": 1,
+    "recall@1": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "recall@10": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "mrr@100": {
+     "value": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    }
+   },
+   "sparse_title": {
+    "queries": 1,
+    "recall@1": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "recall@10": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "mrr@100": {
+     "value": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    }
+   }
+  }
+ },
+ "workflow": {
+  "all": {
+   "queries": 200,
+   "recall@1": {
+    "value": 0.305,
+    "ci95": [
+     0.24,
+     0.365
+    ]
+   },
+   "recall@10": {
+    "value": 0.715,
+    "ci95": [
+     0.65,
+     0.77
+    ]
+   },
+   "mrr@100": {
+    "value": 0.4537,
+    "ci95": [
+     0.3956,
+     0.5081
+    ]
+   }
+  },
+  "slices": {
+   "color_or_shape_variant": {
+    "queries": 9,
+    "recall@1": {
+     "value": 0.4444,
+     "ci95": [
+      0.1111,
+      0.7778
+     ]
+    },
+    "recall@10": {
+     "value": 0.8889,
+     "ci95": [
+      0.6667,
+      1.0
+     ]
+    },
+    "mrr@100": {
+     "value": 0.5944,
+     "ci95": [
+      0.3389,
+      0.8611
+     ]
+    }
+   },
+   "lookalike": {
+    "queries": 146,
+    "recall@1": {
+     "value": 0.2603,
+     "ci95": [
+      0.1918,
+      0.3356
+     ]
+    },
+    "recall@10": {
+     "value": 0.6986,
+     "ci95": [
+      0.6233,
+      0.7671
+     ]
+    },
+    "mrr@100": {
+     "value": 0.417,
+     "ci95": [
+      0.3571,
+      0.4809
+     ]
+    }
+   },
+   "near_identical_photo": {
+    "queries": 1,
+    "recall@1": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "recall@10": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "mrr@100": {
+     "value": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    }
+   },
+   "sparse_title": {
+    "queries": 1,
+    "recall@1": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "recall@10": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "mrr@100": {
+     "value": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    }
+   }
+  }
+ },
+ "by_query_set": {
+  "text": {
+   "queries": 117,
+   "baseline_mrr": 0.4292,
+   "control_mrr": 0.4341,
+   "workflow_mrr": 0.4875,
+   "workflow_minus_baseline": {
+    "mean": 0.0583,
+    "ci95": [
+     0.0208,
+     0.0965
+    ]
+   },
+   "workflow_minus_control": {
+    "mean": 0.0534,
+    "ci95": [
+     0.0153,
+     0.0921
+    ]
+   }
+  },
+  "text_multilingual": {
+   "queries": 83,
+   "baseline_mrr": 0.2957,
+   "control_mrr": 0.3029,
+   "workflow_mrr": 0.4061,
+   "workflow_minus_baseline": {
+    "mean": 0.1104,
+    "ci95": [
+     0.0499,
+     0.1755
+    ]
+   },
+   "workflow_minus_control": {
+    "mean": 0.1032,
+    "ci95": [
+     0.0462,
+     0.1694
+    ]
+   }
+  }
+ },
+ "workflow_minus_control_mrr": {
+  "mean": 0.074,
+  "ci95": [
+   0.0379,
+   0.1064
+  ]
+ },
+ "difference": {
+  "mrr@100": {
+   "mean": 0.0799,
+   "ci95": [
+    0.0448,
+    0.1118
+   ]
+  },
+  "recall@1": {
+   "mean": 0.095,
+   "ci95": [
+    0.05,
+    0.14
+   ]
+  },
+  "recall@10": {
+   "mean": 0.055,
+   "ci95": [
+    0.025,
+    0.085
+   ]
+  },
+  "queries_better": 49,
+  "queries_worse": 10
+ },
+ "latency": {
+  "baseline": {
+   "p50_ms": 6.209,
+   "p95_ms": 6.973
+  },
+  "workflow": {
+   "p50_ms": 9462.961,
+   "p95_ms": 15050.185
+  },
+  "workflow_concurrency": 4
+ },
+ "failures": {
+  "count": 118,
+  "rate": 0.59,
+  "types": [
+   "TimeoutError",
+   "_ResourceExhaustedError"
+  ]
+ },
+ "cost": {
+  "input_tokens": 21381,
+  "output_tokens_with_thinking": 3601,
+  "usd_per_million": [
+   0.825,
+   4.125
+  ],
+  "usd_total": 0.03249,
+  "usd_per_1000_calls": 0.1625
+ },
+ "queries": [
+  {
+   "query_id": "text:B000HBVNIU",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "outdoor chaise lounge chair with adjustable backrest",
+    "patio sun lounger chair",
+    "reclining outdoor chaise lounge"
+   ]
+  },
+  {
+   "query_id": "text:B00KQFO12W",
+   "rank_before": 3,
+   "rank_control": 3,
+   "rank_after": 2,
+   "outcome": "merged",
+   "rewrites": [
+    "black on-ear supra-aural headphones with padded earcups and headband",
+    "black wired on-ear headphones with cushioned ear pads"
+   ]
+  },
+  {
+   "query_id": "text:B00Q6EYT60",
+   "rank_before": 54,
+   "rank_control": 54,
+   "rank_after": 5,
+   "outcome": "merged",
+   "rewrites": [
+    "microfibre duvet set for bed",
+    "all season microfiber duvet comforter",
+    "white microfiber quilted duvet set"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B00XBC3BF0",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 2,
+   "outcome": "merged",
+   "rewrites": [
+    "black leather office desk chair with wheels",
+    "adjustable black leather swivel office chair with casters",
+    "black leather ergonomic executive computer desk chair"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B011J4BPWC",
+   "rank_before": 7,
+   "rank_control": 7,
+   "rank_after": 6,
+   "outcome": "merged",
+   "rewrites": [
+    "black laptop backpack Amazon Basics with zippered compartments and shoulder straps",
+    "black Amazon Basics computer backpack with pockets and padded straps"
+   ]
+  },
+  {
+   "query_id": "text:B01769TAYO",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "carton of white chicken eggs",
+    "cage free grade AA white eggs in carton",
+    "white eggs in paper carton packaging"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B01CNML420",
+   "rank_before": 33,
+   "rank_control": 29,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "Swarovski zirconia freshwater cultured pearl curved platinum plated sterling silver ring",
+    "Silver curved ring with freshwater cultured pearl and Swarovski cubic zirconia stones",
+    "Platinum plated sterling silver ring with pearl and zirconia accents"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B01MTEIBYL",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "silver dress sandals with block heel and studs for women",
+    "women silver studded block heel dress sandals"
+   ]
+  },
+  {
+   "query_id": "text:B01N3CNE7C",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "women navy slip on loafer shoes",
+    "navy blue slip on loafers for women"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B01N9TY3VB",
+   "rank_before": 6,
+   "rank_control": 6,
+   "rank_after": 3,
+   "outcome": "merged",
+   "rewrites": [
+    "modern short cabinet pull handle",
+    "cabinet drawer handle modern style hardware",
+    "short metal cabinet door handle"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B01NAVGRVY",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 2,
+   "outcome": "merged",
+   "rewrites": [
+    "antique brass single toggle wall plate",
+    "antique brass single light switch cover plate"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B01NAYN7WJ",
+   "rank_before": 3,
+   "rank_control": 3,
+   "rank_after": 3,
+   "outcome": "merged",
+   "rewrites": [
+    "women platform creeper fashion sneakers",
+    "women creeper style casual sneakers"
+   ]
+  },
+  {
+   "query_id": "text:B06VX1V9RZ",
+   "rank_before": 79,
+   "rank_control": 70,
+   "rank_after": 14,
+   "outcome": "merged",
+   "rewrites": [
+    "women black leather chelsea boots with block heel",
+    "black leather block heel ankle chelsea boots for women"
+   ]
+  },
+  {
+   "query_id": "text:B06X9WMJL2",
+   "rank_before": 11,
+   "rank_control": 11,
+   "rank_after": 68,
+   "outcome": "merged",
+   "rewrites": [
+    "women black pull on basic sneakers",
+    "women slip on black sneakers"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B06XBX1SLZ",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "round cut diamond pendant necklace in 14k white gold",
+    "14k white gold round diamond solitaire necklace",
+    "white gold pendant with round sparkling diamond"
+   ]
+  },
+  {
+   "query_id": "text:B06XG8Y9NC",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "dusty blue Egyptian cotton sateen bed sheets and pillowcases with hemstitch detail",
+    "dusty blue cotton sheet set with matching pillowcases",
+    "dusty blue sateen bed sheet set with hemstitched border"
+   ]
+  },
+  {
+   "query_id": "text:B06XGTKCRD",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "taupe Egyptian cotton sateen bed sheets and pillowcases with hemstitch detail",
+    "taupe cotton bedsheet set with matching pillowcases",
+    "taupe sateen hemstitch bed sheet set with pillowcases"
+   ]
+  },
+  {
+   "query_id": "text:B06XKN1LGC",
+   "rank_before": 4,
+   "rank_control": 4,
+   "rank_after": 2,
+   "outcome": "merged",
+   "rewrites": [
+    "women black espadrilles",
+    "women black espadrille shoes with jute sole",
+    "pair of women black slip on espadrilles"
+   ]
+  },
+  {
+   "query_id": "text:B0719STLSH",
+   "rank_before": 33,
+   "rank_control": 33,
+   "rank_after": 45,
+   "outcome": "merged",
+   "rewrites": [
+    "cream area rug",
+    "cream colored woven floor rug",
+    "cream nuLoom Stone and Beam rectangular rug"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B071D8C38K",
+   "rank_before": 3,
+   "rank_control": 3,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "red iPad Pro smart case with auto wake sleep folding cover",
+    "red smart folio case for iPad Pro tablet",
+    "red folding tablet cover for iPad Pro"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B071LQHVYN",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 4,
+   "outcome": "merged",
+   "rewrites": [
+    "Stone and Beam beige wool area rug with modern hourglass pattern",
+    "modern beige wool rug featuring geometric hourglass design",
+    "beige woven wool area rug with hourglass pattern"
+   ]
+  },
+  {
+   "query_id": "text:B0728FJ3PX",
+   "rank_before": 19,
+   "rank_control": 19,
+   "rank_after": 21,
+   "outcome": "merged",
+   "rewrites": [
+    "women black low top sneakers with lace up closure",
+    "women casual black lace up low top shoes"
+   ]
+  },
+  {
+   "query_id": "text:B072KZYY32",
+   "rank_before": 35,
+   "rank_control": 36,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "sterling silver diamond bridal ring",
+    "white sterling silver bridal ring set with diamonds",
+    "women diamond bridal engagement ring in sterling silver"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B072LVP6WB",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "pink smart cover case for iPad Pro",
+    "pink tablet case with auto wake sleep folding cover",
+    "Amazon Basics pink iPad Pro folio case"
+   ]
+  },
+  {
+   "query_id": "text:B0732HNJFH",
+   "rank_before": 3,
+   "rank_control": 3,
+   "rank_after": 2,
+   "outcome": "merged",
+   "rewrites": [
+    "Stone and Beam contemporary distressed vintage blue area rug",
+    "blue vintage distressed area rug"
+   ]
+  },
+  {
+   "query_id": "text:B0732HV63N",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "contemporary boho colorful fringe wool area rug tan multi",
+    "boho multi color wool area rug with fringe tassels",
+    "colorful patterned wool rug with fringe edges"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B0735W9DGZ",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 3,
+   "outcome": "merged",
+   "rewrites": [
+    "Stone and Beam crisscross wool rug",
+    "crisscross pattern wool area rug",
+    "geometric crisscross woven wool rug"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B073P1HYFV",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "abstract red and pink ombre canvas print wall art",
+    "red and pink ombre abstract painting on canvas"
+   ]
+  },
+  {
+   "query_id": "text:B073WF6JMB",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "white patio string lights with round bulbs",
+    "outdoor patio string lights white cord",
+    "hanging patio globe string lights white wire"
+   ]
+  },
+  {
+   "query_id": "text:B0746MJDDP",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "women gray shearling ankle boots with back zipper",
+    "gray suede shearling lined short boots with back zip",
+    "gray ankle boot with back zipper and shearling"
+   ]
+  },
+  {
+   "query_id": "text:B074H6R63R",
+   "rank_before": 3,
+   "rank_control": 3,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "365 Organic Whole Wheat bread package",
+    "loaf of whole wheat bread in plastic packaging",
+    "organic sliced whole wheat bread bag"
+   ]
+  },
+  {
+   "query_id": "text:B074V3VP6D",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 2,
+   "outcome": "merged",
+   "rewrites": [
+    "365 Everyday Value onion granules spice jar",
+    "glass spice bottle with dried onion granules",
+    "onion granules seasoning in bottle with label"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B074Y8LK62",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "Pinzon signature diamond matelasse shower curtain",
+    "diamond weave matelasse fabric shower curtain",
+    "textured diamond pattern bathroom shower curtain"
+   ]
+  },
+  {
+   "query_id": "text:B075MBSCGG",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "organic onion granules spice bottle",
+    "jar of dried granulated onion powder seasoning"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B075X2X4SV",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "Stone and Beam Leila smoke teal upholstered ottoman footstool",
+    "teal upholstered square ottoman living room footrest",
+    "smoke teal fabric ottoman bench"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B075X4N4W9",
+   "rank_before": 5,
+   "rank_control": 5,
+   "rank_after": 2,
+   "outcome": "merged",
+   "rewrites": [
+    "shadow gray velvet daybed convertible sofa with silver details",
+    "convertible daybed upholstered in shadow velvet fabric with silver accents"
+   ]
+  },
+  {
+   "query_id": "text:B0766VXFBQ",
+   "rank_before": 53,
+   "rank_control": 63,
+   "rank_after": 4,
+   "outcome": "merged",
+   "rewrites": [
+    "bed in a bag bedding set with comforter sheets and pillowcases",
+    "complete bedding set including comforter bed sheets and pillow shams",
+    "bed in a bag set"
+   ]
+  },
+  {
+   "query_id": "text:B076VGMFT4",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "bedroom wall sticker decal with Yours Lovingly design",
+    "decorative bedroom wall decal sticker",
+    "large bedroom wall sticker with text and romantic design"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B0775VF9ZL",
+   "rank_before": 0,
+   "rank_control": 0,
+   "rank_after": 6,
+   "outcome": "merged",
+   "rewrites": [
+    "AmazonBasics traditional bathroom hardware accessory",
+    "traditional bathroom accessory AmazonBasics"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B077Q1DF48",
+   "rank_before": 23,
+   "rank_control": 23,
+   "rank_after": 4,
+   "outcome": "merged",
+   "rewrites": [
+    "women shearling ankle boots",
+    "women sheepskin winter boots",
+    "women sheepskin ankle booties"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B077TS36ZT",
+   "rank_before": 60,
+   "rank_control": 59,
+   "rank_after": 0,
+   "outcome": "merged",
+   "rewrites": [
+    "men derby shoes",
+    "mens formal lace up derby shoes"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B077X5R9XP",
+   "rank_before": 76,
+   "rank_control": 86,
+   "rank_after": 33,
+   "outcome": "merged",
+   "rewrites": [
+    "white and gold mid century modern flower pots lavender planters",
+    "modern white and gold indoor plant pots flower planters"
+   ]
+  },
+  {
+   "query_id": "text:B0787D6SGT",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "compact ergonomic purple wireless mouse with scroll wheel",
+    "purple wireless optical computer mouse with fast scroll wheel",
+    "ergonomic purple PC mouse wireless"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B078J6W2VG",
+   "rank_before": 7,
+   "rank_control": 7,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "yellow leatherette bean bag cover",
+    "yellow faux leather bean bag chair cover",
+    "yellow bean bag cover without beans"
+   ]
+  },
+  {
+   "query_id": "text:B079149QX6",
+   "rank_before": 10,
+   "rank_control": 10,
+   "rank_after": 5,
+   "outcome": "merged",
+   "rewrites": [
+    "men black and white polyester sneakers",
+    "men black white casual sneakers footwear"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B079J8NX6X",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "men heather vapor grey flat brim cap",
+    "men grey heathered flat peak baseball hat",
+    "grey heather flat brim snapback cap for men"
+   ]
+  },
+  {
+   "query_id": "text:B079TS85NP",
+   "rank_before": 0,
+   "rank_control": 0,
+   "rank_after": 81,
+   "outcome": "merged",
+   "rewrites": [
+    "men black leather formal shoes",
+    "classic black formal dress shoes for men",
+    "men black leather formal oxfords"
+   ]
+  },
+  {
+   "query_id": "text:B07B4G5QD4",
+   "rank_before": 7,
+   "rank_control": 7,
+   "rank_after": 4,
+   "outcome": "merged",
+   "rewrites": [
+    "modern blue sofa with low back design",
+    "blue upholstered low back living room couch",
+    "modern low back blue fabric couch sofa"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07B4L9FHL",
+   "rank_before": 9,
+   "rank_control": 9,
+   "rank_after": 8,
+   "outcome": "merged",
+   "rewrites": [
+    "modern low back seating in grey linen upholstery",
+    "grey linen low back modern armchair or sofa",
+    "contemporary low back seating with grey fabric lining"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07B4M6BS1",
+   "rank_before": 0,
+   "rank_control": 0,
+   "rank_after": 51,
+   "outcome": "merged",
+   "rewrites": [
+    "Rivet Edgwest collection furniture"
+   ]
+  },
+  {
+   "query_id": "text:B07B4MN127",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "Stone and Beam Edmunds traditional recliner chair in sand fabric",
+    "traditional reclining armchair upholstered in sand colored fabric",
+    "sand fabric recliner chair with cushioned seat and armrests"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07B4MRPTG",
+   "rank_before": 0,
+   "rank_control": 0,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "Stone and Beam light blue farmhouse Charles of London living room seating set",
+    "light blue upholstered living room sofa seating set Charles of London style",
+    "farmhouse style light blue living room seating furniture set"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07B4SMRBS",
+   "rank_before": 0,
+   "rank_control": 0,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "Stone and Beam casual geometric cotton runner rug flatweave blue gray ivory",
+    "geometric pattern cotton runner rug in blue grey and ivory flat weave",
+    "blue grey and ivory cotton flatweave hallway runner rug with geometric design"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07B4ZX365",
+   "rank_before": 2,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "Stone Beam flat weave runner rug with casual plaid pattern in black grey and white",
+    "casual black grey and white plaid runner rug flatweave design",
+    "patterned runner rug flat weave plaid design in black grey white"
+   ]
+  },
+  {
+   "query_id": "text:B07B8NBQWM",
+   "rank_before": 11,
+   "rank_control": 11,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "modern clear glass mirror",
+    "contemporary glass wall mirror"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07C7Q1KH9",
+   "rank_before": 4,
+   "rank_control": 4,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "blue portable power bank with USB C and USB ports",
+    "Omars blue external battery pack power bank",
+    "blue USB C portable charger power bank"
+   ]
+  },
+  {
+   "query_id": "text:B07D7HTB14",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 10,
+   "outcome": "merged",
+   "rewrites": [
+    "silver kobarion rhinestone earrings",
+    "silver rhinestone dangle earrings",
+    "silver metallic rhinestone stud earrings"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07DHFXM2Y",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "black mobile phone stand holder",
+    "black phone desk stand mount",
+    "black desktop cell phone stand"
+   ]
+  },
+  {
+   "query_id": "text:B07F2C8MN6",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "traditional oil rubbed bronze bathroom faucet set with two handles and spout",
+    "bronze bathroom sink faucet with double handles traditional style",
+    "oil rubbed bronze 3 piece bathroom faucet set"
+   ]
+  },
+  {
+   "query_id": "text:B07FNJXDKT",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "red carry-on spinner suitcase with telescopic handle and wheels",
+    "red expandable rolling luggage suitcase with TSA combination lock",
+    "red hard or soft oxford travel suitcase with spinner wheels"
+   ]
+  },
+  {
+   "query_id": "text:B07GL9GNZP",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "bag of cashews",
+    "365 cashews package",
+    "whole cashews in pouch"
+   ]
+  },
+  {
+   "query_id": "text:B07GLDS6MP",
+   "rank_before": 26,
+   "rank_control": 25,
+   "rank_after": 2,
+   "outcome": "merged",
+   "rewrites": [
+    "plastic food storage container set with blue lids",
+    "clear plastic storage containers with blue covers"
+   ]
+  },
+  {
+   "query_id": "text:B07GXNRMNX",
+   "rank_before": 3,
+   "rank_control": 3,
+   "rank_after": 2,
+   "outcome": "merged",
+   "rewrites": [
+    "AmazonBasics compostable disposable plates",
+    "rectangular oval disposable compostable dinner plates"
+   ]
+  },
+  {
+   "query_id": "text:B07H2DGBX8",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 2,
+   "outcome": "merged",
+   "rewrites": [
+    "clear square glass storage containers with lids",
+    "transparent square glass food containers",
+    "square glass food storage jars transparent"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07H37HWNR",
+   "rank_before": 9,
+   "rank_control": 9,
+   "rank_after": 3,
+   "outcome": "merged",
+   "rewrites": [
+    "grey PU leather dining chairs Phoenix Home",
+    "gray faux leather dining chair with metal legs",
+    "Phoenix Home gray leatherette dining chairs"
+   ]
+  },
+  {
+   "query_id": "text:B07H4R3SRS",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "black and red knee support sleeve brace",
+    "elastic knee support band in black with red accents",
+    "black and red compression knee brace"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07HKGY4YZ",
+   "rank_before": 84,
+   "rank_control": 83,
+   "rank_after": 23,
+   "outcome": "merged",
+   "rewrites": [
+    "mid century modern rivet table lamp with light bulb",
+    "mid century desk lamp with exposed bulb"
+   ]
+  },
+  {
+   "query_id": "text:B07HKN2M3L",
+   "rank_before": 6,
+   "rank_control": 6,
+   "rank_after": 2,
+   "outcome": "merged",
+   "rewrites": [
+    "floral printed cotton comforter",
+    "cotton double comforter with floral spurt print",
+    "printed floral pattern cotton blanket comforter"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07J64PQSQ",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "Vedaka premium white sugar package",
+    "bag of granulated white sugar Vedaka",
+    "granulated refined sugar packet Vedaka brand"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07JQWN95V",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "square blue outdoor patio seat cushion",
+    "blue square chair cushion for patio furniture",
+    "outdoor square seat pad in blue"
+   ]
+  },
+  {
+   "query_id": "text:B07JVND32N",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "clear transparent glass coffee mugs with handles",
+    "transparent glass coffee mug set",
+    "clear glass mugs for coffee and tea"
+   ]
+  },
+  {
+   "query_id": "text:B07L5W783N",
+   "rank_before": 0,
+   "rank_control": 0,
+   "rank_after": 38,
+   "outcome": "merged",
+   "rewrites": [
+    "women brown pull on boots",
+    "brown pull on shoes for women",
+    "women casual brown pull on footwear"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07M6ZZGL2",
+   "rank_before": 3,
+   "rank_control": 3,
+   "rank_after": 6,
+   "outcome": "merged",
+   "rewrites": [
+    "cognac brown leather flat sandals for women",
+    "women flat cognac leather sandals",
+    "cognac leather flat summer sandals women"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07MNYG18D",
+   "rank_before": 30,
+   "rank_control": 30,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "brick red armless modern office task chair with swivel base and wheels",
+    "brick red adjustable desk chair aluminum base no arms casters",
+    "armless brick red swivel office chair with aluminum rolling base"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07MPFZPRG",
+   "rank_before": 7,
+   "rank_control": 7,
+   "rank_after": 2,
+   "outcome": "merged",
+   "rewrites": [
+    "Stone and Beam ceramic table lamp with LED bulb",
+    "ceramic table lamp with lampshade and LED bulb",
+    "ceramic bedside desk lamp with light bulb"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07ND2MCFX",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 2,
+   "outcome": "merged",
+   "rewrites": [
+    "platinum diamond pendant necklace six prong solitaire",
+    "single solitaire round diamond pendant on platinum chain",
+    "six prong diamond necklace in platinum"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07NYSJQZF",
+   "rank_before": 60,
+   "rank_control": 61,
+   "rank_after": 54,
+   "outcome": "merged",
+   "rewrites": [
+    "Ravenna Home Esquire rug with ogee pattern",
+    "area rug featuring ogee geometric design",
+    "ogee pattern woven floor rug"
+   ]
+  },
+  {
+   "query_id": "text:B07PHRTPQ7",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 2,
+   "outcome": "merged",
+   "rewrites": [
+    "Amazon Brand 206 Collective womens Hannah white leather shoes",
+    "white leather womens shoes 206 Collective Hannah"
+   ]
+  },
+  {
+   "query_id": "text:B07PKD2N2Q",
+   "rank_before": 11,
+   "rank_control": 11,
+   "rank_after": 11,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B07QB8JYXV",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "pale aqua and ivory tiled rug with floral medallion pattern",
+    "pale aqua floral medallion area rug with ivory accents",
+    "light blue aqua rectangular rug featuring floral medallions"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07QBPT8YB",
+   "rank_before": 18,
+   "rank_control": 18,
+   "rank_after": 12,
+   "outcome": "merged",
+   "rewrites": [
+    "Symbol men brown formal shoes",
+    "brown formal dress shoes for men",
+    "mens brown formal leather shoes"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B07QD6TXWS",
+   "rank_before": 0,
+   "rank_control": 0,
+   "rank_after": 0,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B07QDB9WPP",
+   "rank_before": 9,
+   "rank_control": 9,
+   "rank_after": 9,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B07QFFG3SL",
+   "rank_before": 12,
+   "rank_control": 12,
+   "rank_after": 12,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text_multilingual:B07QFFG3SL",
+   "rank_before": 0,
+   "rank_control": 0,
+   "rank_after": 0,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text_multilingual:B07QGG3PP7",
+   "rank_before": 43,
+   "rank_control": 50,
+   "rank_after": 43,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text_multilingual:B07QGG524V",
+   "rank_before": 46,
+   "rank_control": 46,
+   "rank_after": 46,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B07QH57NGZ",
+   "rank_before": 5,
+   "rank_control": 5,
+   "rank_after": 5,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B07QJZHG8N",
+   "rank_before": 11,
+   "rank_control": 11,
+   "rank_after": 11,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B07QK7H9HR",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text_multilingual:B07QKW6KWK",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 2,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text_multilingual:B07QLNNNXW",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text_multilingual:B07QMW8JGR",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text_multilingual:B07QQX5DXR",
+   "rank_before": 37,
+   "rank_control": 38,
+   "rank_after": 37,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B07QS8HJFH",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 2,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text_multilingual:B07QS8TBXT",
+   "rank_before": 4,
+   "rank_control": 4,
+   "rank_after": 4,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B07R48216W",
+   "rank_before": 11,
+   "rank_control": 11,
+   "rank_after": 11,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B07RFQY8P2",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B07RL2QYN4",
+   "rank_before": 21,
+   "rank_control": 21,
+   "rank_after": 21,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B07RMZVTVD",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B07RWS62V9",
+   "rank_before": 5,
+   "rank_control": 5,
+   "rank_after": 5,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text_multilingual:B07RY2CL3N",
+   "rank_before": 3,
+   "rank_control": 3,
+   "rank_after": 3,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text_multilingual:B07T8BR9RG",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text_multilingual:B07TPW1V8N",
+   "rank_before": 0,
+   "rank_control": 0,
+   "rank_after": 0,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text_multilingual:B07V1M5HGG",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 2,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B07VHVMJDQ",
+   "rank_before": 3,
+   "rank_control": 3,
+   "rank_after": 3,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B07VMR6WRK",
+   "rank_before": 3,
+   "rank_control": 3,
+   "rank_after": 3,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text_multilingual:B07VNR2FQD",
+   "rank_before": 4,
+   "rank_control": 4,
+   "rank_after": 4,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B07VP492N1",
+   "rank_before": 2,
+   "rank_control": 1,
+   "rank_after": 2,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B07VQ723TB",
+   "rank_before": 82,
+   "rank_control": 73,
+   "rank_after": 82,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B07VRBY1GV",
+   "rank_before": 10,
+   "rank_control": 10,
+   "rank_after": 10,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text_multilingual:B07VRBYH6Q",
+   "rank_before": 0,
+   "rank_control": 0,
+   "rank_after": 0,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B07VSFL77Q",
+   "rank_before": 20,
+   "rank_control": 20,
+   "rank_after": 20,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B07VT1DRV7",
+   "rank_before": 4,
+   "rank_control": 4,
+   "rank_after": 4,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B07W7TR3QK",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text_multilingual:B07WJWRY5B",
+   "rank_before": 0,
+   "rank_control": 0,
+   "rank_after": 0,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B07WN4Z1DQ",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B07WRK89XG",
+   "rank_before": 8,
+   "rank_control": 7,
+   "rank_after": 8,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text_multilingual:B07WRK89XG",
+   "rank_before": 17,
+   "rank_control": 17,
+   "rank_after": 17,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B07WTMZ917",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B07WVSMP6K",
+   "rank_before": 38,
+   "rank_control": 37,
+   "rank_after": 38,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text_multilingual:B07X164JG4",
+   "rank_before": 0,
+   "rank_control": 0,
+   "rank_after": 0,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B07X8MPN6Z",
+   "rank_before": 20,
+   "rank_control": 20,
+   "rank_after": 20,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B07X8MSXB4",
+   "rank_before": 26,
+   "rank_control": 25,
+   "rank_after": 26,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B07XBSFLXV",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B07XDHQPX6",
+   "rank_before": 4,
+   "rank_control": 4,
+   "rank_after": 4,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B07XF2S5KG",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 2,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B07XGKDJPT",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 2,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B07XGQ9RM3",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 2,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text_multilingual:B07XGQ9RM3",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 2,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B07XGTDSQ9",
+   "rank_before": 5,
+   "rank_control": 8,
+   "rank_after": 5,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B07XRYN638",
+   "rank_before": 3,
+   "rank_control": 3,
+   "rank_after": 3,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B07XRZ5VSY",
+   "rank_before": 9,
+   "rank_control": 6,
+   "rank_after": 9,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text_multilingual:B07XTM5PLN",
+   "rank_before": 3,
+   "rank_control": 3,
+   "rank_after": 3,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B07YF8GSF9",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text_multilingual:B07YF8VGZ1",
+   "rank_before": 31,
+   "rank_control": 30,
+   "rank_after": 31,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B07YNFQCWM",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 2,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B07YNR7J34",
+   "rank_before": 3,
+   "rank_control": 3,
+   "rank_after": 3,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B07YSPFGSW",
+   "rank_before": 7,
+   "rank_control": 7,
+   "rank_after": 7,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B07YSPHT6T",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text_multilingual:B07YSPHT6T",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text_multilingual:B07YSPZZZY",
+   "rank_before": 7,
+   "rank_control": 7,
+   "rank_after": 7,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B07YSQ4FTR",
+   "rank_before": 18,
+   "rank_control": 17,
+   "rank_after": 18,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B07Z876TR5",
+   "rank_before": 50,
+   "rank_control": 50,
+   "rank_after": 50,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B07Z8TRG3Q",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 2,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B07ZBJNTFG",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 2,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text_multilingual:B07ZDFP21T",
+   "rank_before": 7,
+   "rank_control": 9,
+   "rank_after": 7,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text_multilingual:B07ZFPPBKY",
+   "rank_before": 37,
+   "rank_control": 37,
+   "rank_after": 37,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text_multilingual:B07ZFQ8S76",
+   "rank_before": 0,
+   "rank_control": 0,
+   "rank_after": 0,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B07ZFRKDXS",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 2,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text_multilingual:B07ZFRXK9Q",
+   "rank_before": 14,
+   "rank_control": 14,
+   "rank_after": 14,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B07ZFSFG5X",
+   "rank_before": 25,
+   "rank_control": 26,
+   "rank_after": 25,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B0811XYLZN",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 2,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B081D73LW8",
+   "rank_before": 3,
+   "rank_control": 3,
+   "rank_after": 3,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B081HMYBDT",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 2,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B081HN7XLT",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "merged",
+   "rewrites": [
+    "orange womens wallet",
+    "orange wallet for women",
+    "ladies orange wallet"
+   ]
+  },
+  {
+   "query_id": "text:B081QKYHKR",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 2,
+   "outcome": "merged",
+   "rewrites": [
+    "Bourge navy blue walking shoes for women",
+    "women navy slip on athletic walking shoes"
+   ]
+  },
+  {
+   "query_id": "text_multilingual:B082B4W9XW",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text_multilingual:B082B7LSYK",
+   "rank_before": 28,
+   "rank_control": 28,
+   "rank_after": 28,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text_multilingual:B082DG1LSB",
+   "rank_before": 82,
+   "rank_control": 90,
+   "rank_after": 82,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text_multilingual:B082DVB1MF",
+   "rank_before": 4,
+   "rank_control": 4,
+   "rank_after": 4,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text_multilingual:B082LD3XKJ",
+   "rank_before": 7,
+   "rank_control": 7,
+   "rank_after": 7,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text_multilingual:B082N5NL6M",
+   "rank_before": 0,
+   "rank_control": 0,
+   "rank_after": 0,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text_multilingual:B082N5PF8D",
+   "rank_before": 90,
+   "rank_control": 68,
+   "rank_after": 90,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B082P8P9KG",
+   "rank_before": 11,
+   "rank_control": 11,
+   "rank_after": 11,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B082Q829YS",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B082VL6WKP",
+   "rank_before": 4,
+   "rank_control": 4,
+   "rank_after": 4,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B08378X4FY",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text_multilingual:B08378XR42",
+   "rank_before": 25,
+   "rank_control": 23,
+   "rank_after": 25,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B08383VY4J",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B083C2YCFM",
+   "rank_before": 4,
+   "rank_control": 4,
+   "rank_after": 4,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text_multilingual:B083C6JVRG",
+   "rank_before": 22,
+   "rank_control": 29,
+   "rank_after": 22,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text_multilingual:B083C6VV77",
+   "rank_before": 16,
+   "rank_control": 14,
+   "rank_after": 16,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B083C7CNMT",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B08436J2NC",
+   "rank_before": 4,
+   "rank_control": 4,
+   "rank_after": 4,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B08436JYMD",
+   "rank_before": 0,
+   "rank_control": 0,
+   "rank_after": 0,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text_multilingual:B084427FYH",
+   "rank_before": 3,
+   "rank_control": 3,
+   "rank_after": 3,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B08448KKC9",
+   "rank_before": 8,
+   "rank_control": 7,
+   "rank_after": 8,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B08448ZQYX",
+   "rank_before": 37,
+   "rank_control": 34,
+   "rank_after": 37,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B0845BYR92",
+   "rank_before": 10,
+   "rank_control": 10,
+   "rank_after": 10,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text_multilingual:B0845BYR92",
+   "rank_before": 14,
+   "rank_control": 14,
+   "rank_after": 14,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B0845C9KB8",
+   "rank_before": 5,
+   "rank_control": 4,
+   "rank_after": 5,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B0845CCKFP",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 2,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B0846BV1VL",
+   "rank_before": 90,
+   "rank_control": 74,
+   "rank_after": 90,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B084GQDPKF",
+   "rank_before": 38,
+   "rank_control": 38,
+   "rank_after": 38,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B084PJY56B",
+   "rank_before": 13,
+   "rank_control": 13,
+   "rank_after": 13,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B084Q6VSP1",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 2,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B0857JWWWS",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 2,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B085D5DXP1",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 2,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text_multilingual:B085FGXKG9",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B085GXS8JG",
+   "rank_before": 10,
+   "rank_control": 10,
+   "rank_after": 10,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B0869NJ5R7",
+   "rank_before": 5,
+   "rank_control": 5,
+   "rank_after": 5,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B086TDLCQR",
+   "rank_before": 13,
+   "rank_control": 13,
+   "rank_after": 13,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text_multilingual:B089DRK6CT",
+   "rank_before": 0,
+   "rank_control": 0,
+   "rank_after": 0,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B089DTY7YM",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text_multilingual:B089MX842B",
+   "rank_before": 5,
+   "rank_control": 3,
+   "rank_after": 5,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B089PVNN7P",
+   "rank_before": 1,
+   "rank_control": 1,
+   "rank_after": 1,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text_multilingual:B08CHWM281",
+   "rank_before": 13,
+   "rank_control": 13,
+   "rank_after": 13,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text_multilingual:B08CXBDRNC",
+   "rank_before": 18,
+   "rank_control": 19,
+   "rank_after": 18,
+   "outcome": "fallback",
+   "rewrites": []
+  },
+  {
+   "query_id": "text:B08F7Q5Z13",
+   "rank_before": 2,
+   "rank_control": 2,
+   "rank_after": 2,
+   "outcome": "fallback",
+   "rewrites": []
+  }
+ ],
+ "environment": {
+  "processor": "Apple M4 Pro",
+  "logical_cpus": 12,
+  "memory_gb": 24.0,
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "python": "3.12.12",
+  "packages": {
+   "google-adk": "2.17.1",
+   "google-genai": "3.12.0",
+   "faiss-cpu": "1.16.1"
+  },
+  "git_commit": "c5a83b018d5dd7a60e040dbf375a1391213a15a2",
+  "git_dirty": false
+ }
+}

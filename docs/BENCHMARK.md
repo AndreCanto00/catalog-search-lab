@@ -89,6 +89,12 @@ allocations may not be included. The index file is 33.4 MB and builds in under 2
 
 The baseline answers in under 1 ms, because it runs no neural model. Its time excludes HTTP.
 
+## Query rewriting with Gemini
+
+On 200 difficult text queries, the workflow raised MRR from 0.374 to 0.454, failures included. 59% of
+the calls failed and p50 latency was 9.5 s, so it stays offline. Details, the control without a model
+and the cost are in [ADR 0003](adr/0003-quality-workflow.md).
+
 ## Limitations
 
 - SigLIP 2 was trained on web data that may include these product photos. That could raise the scores.
