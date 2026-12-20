@@ -1,7 +1,7 @@
 .PHONY: setup format check test data demo
 
 setup:
-	uv sync --locked
+	uv sync --locked --group agent
 
 format:
 	uv run ruff format .
@@ -11,10 +11,10 @@ check:
 	uv lock --check
 	uv run ruff format --check .
 	uv run ruff check .
-	uv run mypy
+	uv run --group agent mypy
 
 test:
-	uv run pytest
+	uv run --group agent pytest
 
 # Download the ABO subset (280 MB) and the model (1.5 GB), then embed the catalog.
 data:
