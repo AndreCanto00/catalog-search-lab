@@ -19,6 +19,13 @@ class Settings(BaseSettings):
     max_image_bytes: int = Field(default=1_000_000, gt=0, le=10_000_000)
     max_image_pixels: int = Field(default=20_000_000, gt=0, le=50_000_000)
 
+    max_text_chars: int = Field(default=500, gt=0, le=5_000)
+    model_device: Literal["cpu", "mps"] | None = None  # None selects the best local device
+    model_timeout_seconds: float = Field(default=5.0, gt=0, le=60)
+    queue_timeout_seconds: float = Field(default=2.0, gt=0, le=60)
+    refresh_seconds: float = Field(default=5.0, gt=0, le=3600)
+    trace_console: bool = False
+
     @model_validator(mode="after")
     def check_environment(self) -> Self:
         if self.database_url is not None:
