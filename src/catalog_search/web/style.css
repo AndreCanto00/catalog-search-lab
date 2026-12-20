@@ -1,5 +1,5 @@
-/* A photographer's light table: neutral surface, photos at equal scale, one grease-pencil mark.
-   --mark means "selected or actionable" and is used for nothing else. */
+/* A cutting mat, where catalog pages are laid out by hand: prints on green, and a printed scale.
+   --now marks the match being compared, in the sheet and on the scale, and is used for nothing else. */
 @font-face {
   font-family: "Archivo Narrow";
   src: url("/static/archivo-narrow-600.woff2") format("woff2");
@@ -8,193 +8,154 @@
 }
 
 :root {
-  --table: #e6ebeb;
+  color-scheme: dark; /* the mat is dark in both appearances, so controls are too */
+  --mat: #0f5148;
+  --cut: #0a3b34; /* fields and empty places: cut into the mat */
+  --line: #ffffff12;
+  --edge: #86bdb2;
   --print: #ffffff;
-  --edge: #c3cccb;
-  --control-edge: #6c7977;
-  --ink: #182120;
-  --quiet: #465351;
-  --mark: #2c3ecb;
-  --on-mark: #ffffff;
-  --alert: #9c1c2e;
+  --ink: #0b2421;
+  --text: #ffffff;
+  --quiet: #c4e0da;
+  --now: #ffd43b;
+  --alert: #ffc2b8;
   --frame: "Archivo Narrow", "Arial Narrow", system-ui, sans-serif;
   --space: clamp(1rem, 2.5vw, 2rem);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --table: #151b1c;
+    --mat: #0a2c28;
+    --cut: #061d1a;
     --print: #dfe4e3; /* softened, so white photo backgrounds do not glow */
-    --edge: #374344;
-    --control-edge: #84918f;
-    --ink: #e9eeed;
-    --quiet: #aab6b4;
-    --mark: #a9b6ff;
-    --on-mark: #10163f;
-    --alert: #ff9ca6;
   }
 }
 
 @media (prefers-contrast: more) {
-  :root { --quiet: var(--ink); --edge: var(--control-edge); }
+  :root { --quiet: var(--text); --edge: var(--text); --line: transparent; }
 }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 
+html { background: var(--mat); }
 body {
   margin: 0 auto;
-  max-width: 72rem;
+  max-width: 68rem;
   padding: var(--space);
-  background: var(--table);
-  color: var(--ink);
+  color: var(--text);
   font: 1rem/1.5 system-ui, sans-serif;
 }
 
-h1, h2 { font-family: var(--frame); font-weight: 600; line-height: 1.1; text-wrap: balance; }
-h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.25rem); letter-spacing: -0.015em; }
-h2 { margin: 0 0 0.75rem; font-size: 1.375rem; }
+h1, h2 { margin: 0; font-family: var(--frame); font-weight: 600; line-height: 1.1; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 6vw, 3.25rem); letter-spacing: -0.015em; }
+h2 { font-size: 1.5rem; }
 h2:focus { outline: none; }
-header p { margin: 0.25rem 0 0; font-size: 1.125rem; color: var(--quiet); }
+p { margin: 0; }
+header p { margin-top: 0.25rem; font-size: 1.125rem; color: var(--quiet); }
 a { color: inherit; }
 
-:focus-visible { outline: 3px solid var(--mark); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
 
-#search {
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) auto;
-  gap: 1rem var(--space);
-  align-items: start;
-  margin-block: var(--space);
+/* Photos */
+.print {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--print);
+  color: var(--ink);
 }
+.print img { display: block; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.print > p { display: grid; place-content: center; height: 100%; padding: 8%; text-align: center; overflow-wrap: anywhere; }
+.print.empty { border: 2px dashed var(--edge); background: var(--cut); color: var(--quiet); }
 
-.field label { display: block; margin-bottom: 0.375rem; font-weight: 600; }
-.field p { margin: 0.375rem 0 0; font-size: 0.875rem; color: var(--quiet); }
+/* The bench: what you look for on the left, what was found on the right, the scale below. */
+#bench {
+  display: grid;
+  grid-template: "slot print" auto "fields match" auto "rail rail" auto / minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem var(--space);
+  margin-block: var(--space);
+  padding: var(--space);
+  border: 1px solid var(--edge);
+  background:
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 1.5rem 1.5rem,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 1.5rem 1.5rem;
+}
+/* Nothing to compare yet: lower places, so that the examples are on the first screen. */
+#bench:not(:has(.print:not(.empty))) .print { aspect-ratio: 8 / 5; }
+#search { display: contents; }
+#slot { grid-area: slot; }
+#match-print { grid-area: print; }
+#fields { grid-area: fields; }
+#match { grid-area: match; overflow-wrap: anywhere; }
+#rail { grid-area: rail; }
 
-input {
-  width: 100%;
+#slot input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+#slot label { display: grid; place-content: center; height: 100%; padding: 8%; text-align: center; pointer-events: none; }
+#slot strong { font: 600 1.5rem/1.2 var(--frame); color: var(--text); text-decoration: underline; text-underline-offset: 0.2em; }
+#slot:focus-within:has(:focus-visible) { outline: 3px solid var(--text); outline-offset: 3px; }
+#slot:not(.empty) label { display: none; }
+
+#fields label { display: block; margin-bottom: 0.375rem; font-weight: 600; }
+.line { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+#text {
+  flex: 1 1 8rem;
+  min-width: 0;
   min-height: 2.75rem;
   padding: 0.5rem 0.75rem;
-  border: 1px solid var(--control-edge);
-  border-radius: 0.5rem;
-  background: transparent;
+  border: 1px solid var(--edge);
+  border-radius: 0.375rem;
+  background: var(--cut);
   color: inherit;
   font: inherit;
 }
-#remove-photo { min-height: 2.75rem; padding: 0; border: 0; background: none; text-decoration: underline; }
-input::placeholder { color: var(--quiet); opacity: 1; }
-input[type="file"] { padding: 0.3rem; }
-input::file-selector-button {
-  min-height: 2rem;
-  margin-right: 0.75rem;
-  padding: 0 0.75rem;
-  border: 0;
-  border-radius: 0.3rem;
-  background: var(--edge);
-  color: var(--ink);
-  font: inherit;
-}
+#text::placeholder { color: var(--quiet); opacity: 1; }
 
 button { font: inherit; color: inherit; cursor: pointer; }
-#search [type="submit"], #problem button {
+[type="submit"], #problem button {
   min-height: 2.75rem;
   padding: 0 1.25rem;
   border: 0;
-  border-radius: 0.5rem;
-  background: var(--mark);
-  color: var(--on-mark);
+  border-radius: 0.375rem;
+  background: var(--text);
+  color: var(--ink);
   font-weight: 600;
 }
-#search [type="submit"] { margin-top: 1.875rem; }
+.plain { min-height: 2.75rem; padding: 0; border: 0; background: none; text-decoration: underline; }
 
-#status { min-height: 1.5rem; margin: 0 0 0.5rem; color: var(--quiet); }
-#problem { margin-bottom: var(--space); padding: 1rem; border: 2px solid var(--alert); border-radius: 0.5rem; }
-#problem p { margin: 0 0 0.75rem; }
-#degraded { padding: 0.75rem 1rem; border: 1px solid var(--control-edge); border-radius: 0.5rem; }
+#status { min-height: 1.5rem; margin-top: 0.5rem; color: var(--quiet); }
+#problem { padding: 1rem; border: 2px solid var(--alert); border-radius: 0.375rem; background: var(--cut); }
+#problem p { margin-bottom: 0.75rem; }
 
-#examples ul, #sheet {
-  display: grid;
-  gap: 1rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-#examples ul { grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); }
-#examples button {
-  display: grid;
-  grid-template-columns: 5rem 1fr;
-  gap: 0.75rem;
-  align-items: center;
-  width: 100%;
-  height: 100%;
-  padding: 0.5rem;
-  border: 1px solid var(--edge);
-  border-radius: 0.5rem;
-  background: transparent;
-  text-align: left;
-}
-#examples button:hover { border-color: var(--control-edge); }
-#examples button.words { grid-template-columns: 1fr; padding: 0.5rem 1rem; }
+#match .name { margin-top: 0.25rem; }
+#degraded { margin-top: 0.5rem; padding: 0.5rem 0.75rem; border: 1px solid var(--edge); border-radius: 0.375rem; }
+dl { display: grid; grid-template-columns: minmax(0, max-content) auto; justify-content: start; gap: 0 0.75rem; margin: 0.5rem 0 0; color: var(--quiet); }
+dd { margin: 0; font-variant-numeric: tabular-nums; }
 
-/* Photos */
-.print { aspect-ratio: 1; background: var(--print); border-radius: 2px; overflow: hidden; }
-.print img { display: block; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
-.print p {
-  display: grid;
-  place-content: center;
-  height: 100%;
-  margin: 0;
-  padding: 8%;
-  color: #182120;
-  font-size: clamp(1rem, 2.5vw, 1.5rem);
-  text-align: center;
-  overflow-wrap: anywhere;
+/* The scale. Each stroke is one match at its real similarity. */
+.scale { display: flex; flex-wrap: wrap; justify-content: space-between; font-size: 0.875rem; color: var(--quiet); font-variant-numeric: tabular-nums; }
+.ticks { position: relative; flex: 0 0 100%; height: 3.25rem; border-bottom: 2px solid var(--edge); margin-bottom: 0.25rem; }
+.ticks i { position: absolute; bottom: 0; width: 2px; height: 1rem; margin-left: -1px; background: var(--text); }
+.ticks i.now { width: 4px; height: 1.625rem; margin-left: -2px; background: var(--now); transition: left 180ms ease-out; }
+.ticks b { position: absolute; bottom: 1.625rem; translate: -50%; font: 600 1.125rem/1.4 var(--frame); color: var(--now); transition: left 180ms ease-out; }
+
+/* Examples and the contact sheet. The number is the rank. */
+#examples h2, #results h2 { margin-bottom: 0.75rem; }
+#examples ul, #sheet { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem 1rem; margin: 0; padding: 0; list-style: none; }
+#examples ul { grid-template-columns: repeat(auto-fit, minmax(min(9rem, 45%), 1fr)); }
+#examples button, #sheet button { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; }
+#examples .print > p { font: 600 1.375rem/1.2 var(--frame); }
+#examples button > span, #sheet .name { display: block; margin-top: 0.5rem; font-size: 0.9375rem; line-height: 1.35; overflow-wrap: anywhere; }
+#sheet .name { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+#sheet .rank { display: block; font: 600 1.125rem/1.6 var(--frame); }
+#sheet .shown { display: block; font-size: 0.9375rem; font-weight: 600; color: var(--now); }
+#sheet [aria-pressed="true"] .print { outline: 4px solid var(--now); outline-offset: 3px; }
+@media (hover: hover) {
+  #examples button:hover .print, #sheet [aria-pressed="false"]:hover .print { outline: 2px solid var(--edge); outline-offset: 3px; }
 }
 
-.bench {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space);
-  max-width: 52rem;
-  margin-bottom: calc(var(--space) * 1.5);
-}
-figure { margin: 0; }
-figcaption { margin-top: 0.75rem; overflow-wrap: anywhere; }
-figcaption strong, figcaption span { display: block; }
-figcaption span { color: var(--quiet); }
-dl { display: grid; grid-template-columns: minmax(0, max-content) auto; justify-content: start; gap: 0 0.75rem; margin: 0.5rem 0 0; }
-dd { margin: 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
-
-/* Contact sheet. The number is the rank. */
-#sheet { grid-template-columns: repeat(auto-fill, minmax(min(9rem, 45%), 1fr)); gap: 1.5rem 1rem; }
-#sheet button { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; }
-#sheet .rank { font-family: var(--frame); font-size: 1.125rem; }
-#sheet .name {
-  display: -webkit-box;
-  margin-top: 0.375rem;
-  overflow: hidden;
-  font-size: 0.875rem;
-  line-height: 1.35;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-}
-#sheet .shown { font-size: 0.875rem; font-weight: 600; color: var(--mark); }
-#sheet .ring {
-  position: absolute;
-  inset: 1rem -0.6rem auto;
-  width: calc(100% + 1.2rem);
-  aspect-ratio: 1;
-  fill: none;
-  stroke: var(--mark);
-  stroke-width: 3.5;
-  stroke-linecap: round;
-  pointer-events: none;
-  visibility: hidden;
-}
-#sheet [aria-pressed="true"] .ring { visibility: visible; stroke-dasharray: 1; animation: draw 320ms ease-out; }
-@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-
-[aria-busy="true"] .bench, [aria-busy="true"] #sheet { opacity: 0.45; }
+[aria-busy="true"] :is(#match-print, #match, #rail), [aria-busy="true"] #sheet { opacity: 0.45; }
 
 #timing { margin-top: var(--space); }
 #timing summary { min-height: 2.75rem; padding-block: 0.6rem; cursor: pointer; }
@@ -202,27 +163,25 @@ caption { text-align: left; color: var(--quiet); }
 table { border-collapse: collapse; }
 th, td { padding: 0.25rem 2rem 0.25rem 0; text-align: left; font-weight: 400; }
 td { text-align: right; font-variant-numeric: tabular-nums; }
-#versions { font-size: 0.875rem; color: var(--quiet); overflow-wrap: anywhere; }
+#versions, footer { font-size: 0.875rem; color: var(--quiet); overflow-wrap: anywhere; }
+footer { margin-top: calc(var(--space) * 2); }
 
-footer { margin-top: calc(var(--space) * 2); font-size: 0.875rem; color: var(--quiet); }
+body.dropping #slot { outline: 4px dashed var(--text); outline-offset: 3px; }
 
-body.dropping::after {
-  content: "Drop the photo to add it";
-  position: fixed;
-  inset: 0.75rem;
-  display: grid;
-  place-content: center;
-  border: 3px dashed var(--mark);
-  border-radius: 1rem;
-  background: color-mix(in srgb, var(--table) 88%, transparent);
-  font: 600 2rem var(--frame);
-}
-
-@media (max-width: 44rem) {
-  #search { grid-template-columns: 1fr; }
-  #search [type="submit"] { margin-top: 0; }
+/* The two photos stay side by side on a phone. Everything else takes the full width. */
+@media (max-width: 40rem) {
+  body { padding: 1rem; }
+  #bench {
+    grid-template: "slot print" auto "fields fields" auto "match match" auto "rail rail" auto / minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1rem 0.75rem;
+    margin-inline: -0.25rem;
+    padding: 0.75rem;
+  }
+  #sheet { grid-template-columns: repeat(auto-fill, minmax(min(8rem, 100%), 1fr)); }
+  #slot strong { font-size: 1.125rem; }
+  #slot span, .print.empty > p { font-size: 0.875rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #sheet [aria-pressed="true"] .ring { animation: none; }
+  .ticks * { transition: none !important; }
 }

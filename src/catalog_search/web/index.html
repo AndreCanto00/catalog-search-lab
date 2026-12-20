@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
 <title>Catalog Search Lab</title>
 <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/static/style.css">
@@ -16,47 +16,53 @@
 </header>
 
 <main>
-  <form id="search" role="search" aria-label="Product search">
-    <div class="field">
-      <label for="text">Description</label>
-      <input id="text" name="text" type="search" maxlength="500" autocomplete="off"
-             placeholder="Round oak side table">
+  <div id="bench">
+    <form id="search" role="search" aria-label="Product search">
+      <div id="slot" class="print empty">
+        <input id="photo" type="file" accept="image/*" aria-label="Photo" aria-describedby="photo-help">
+        <label for="photo">
+          <strong>Add a photo</strong>
+          <span id="photo-help">Choose, drop or paste one</span>
+        </label>
+      </div>
+      <div id="fields">
+        <button id="remove-photo" class="plain" type="button" hidden>Remove photo</button>
+        <label for="text">Description</label>
+        <div class="line">
+          <input id="text" name="text" type="search" maxlength="500" autocomplete="off"
+                 placeholder="Round oak side table">
+          <button type="submit">Find</button>
+        </div>
+        <p id="status" role="status"></p>
+        <div id="problem" role="alert" hidden>
+          <p></p>
+          <button type="button">Try again</button>
+        </div>
+      </div>
+    </form>
+
+    <div id="match-print" class="print empty"><p>The closest product appears here</p></div>
+    <div id="match" hidden>
+      <h2 tabindex="-1"></h2>
+      <p class="name"></p>
+      <p id="degraded" hidden>Product names are unavailable right now. The ranking is not affected.</p>
+      <dl></dl>
     </div>
-    <div class="field">
-      <label for="photo">Photo</label>
-      <input id="photo" type="file" accept="image/*" aria-describedby="photo-help">
-      <p id="photo-help">You can also drop or paste a photo anywhere on this page.</p>
-      <button id="remove-photo" type="button" hidden>Remove photo</button>
+
+    <div id="rail" hidden>
+      <p id="gap"></p>
+      <div class="scale" aria-hidden="true"><div class="ticks"></div><span class="low"></span><span>Similarity</span><span class="high"></span></div>
     </div>
-    <button type="submit">Find product</button>
-  </form>
+  </div>
 
   <section id="examples" aria-labelledby="examples-title">
     <h2 id="examples-title">Start with an example</h2>
     <ul></ul>
   </section>
 
-  <p id="status" role="status"></p>
-  <div id="problem" role="alert" hidden>
-    <p></p>
-    <button type="button">Try again</button>
-  </div>
-
-  <section id="results" aria-labelledby="results-title" hidden>
-    <h2 id="results-title" tabindex="-1">Compare</h2>
-    <p id="degraded" hidden>Product names are unavailable right now. The ranking is not affected.</p>
-    <div class="bench">
-      <figure id="query">
-        <div class="print"></div>
-        <figcaption><strong>Your search</strong><span></span></figcaption>
-      </figure>
-      <figure id="match" aria-live="polite">
-        <div class="print"></div>
-        <figcaption><strong></strong><span></span><dl></dl></figcaption>
-      </figure>
-    </div>
+  <section id="results" aria-labelledby="sheet-title" hidden>
     <h2 id="sheet-title">All matches, best first</h2>
-    <ol id="sheet" aria-labelledby="sheet-title"></ol>
+    <ol id="sheet"></ol>
     <details id="timing">
       <summary></summary>
       <table>
