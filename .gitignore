@@ -17,3 +17,4 @@ __pycache__/
 !*.example.tfvars
 infra/gcp/dev.env
 *.tfplan
+/experiments/**/*.png
