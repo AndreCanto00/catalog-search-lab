@@ -66,6 +66,19 @@ flowchart LR
 - **Decisions with numbers.** Vector search is 0.3 ms of 23 ms, so there is no C++ or TensorRT here.
   [ADR 0002](docs/adr/0002-encoder-index-and-fusion.md) shows when exact search would also do.
 
+## How this was built
+
+I set the goal, the constraints and the decisions; [Claude Code](https://claude.com/claude-code) wrote most of the
+code as an agent, and every commit names it as co-author. The rules it worked under:
+
+- A [task list](docs/MILESTONES.md) with an acceptance check per task, and a [log](docs/PROGRESS.md) with the check,
+  result and commit of each one.
+- No number without a result file. Rules for success were committed before each experiment, and each test split was
+  opened once; a new model choice needs a new split.
+- Design choices were mine: I kept SigLIP 2 alone, the single release of model, index and weights, and HNSW, and
+  postponed reranking and new encoders until they can be tested on fresh data.
+- Cloud work stayed in one private project, under 20 EUR per month, and was removed after the tests.
+
 ## Run it
 
 You need [uv](https://docs.astral.sh/uv/), about 5 GB of disk, and macOS or Linux. No cloud account
