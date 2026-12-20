@@ -7,29 +7,32 @@ aborts. A separate process also makes the model timeout real: a stuck call can b
 import multiprocessing
 import threading
 import time
-from collections.abc import Iterator, Mapping
+from collections.abc import Iterator, Mapping, Sequence
 from concurrent.futures import Future, ProcessPoolExecutor
 from concurrent.futures import TimeoutError as FutureTimeoutError
 from concurrent.futures.process import BrokenProcessPool
 from contextlib import contextmanager
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 import numpy.typing as npt
 
-from catalog_search.images import decode_image
-from catalog_search.model import MODEL_VERSION
+from catalog_search.images import InvalidImageError, decode_image
+from catalog_search.model import MODEL_VERSION, ExportedFiles
 
 if TYPE_CHECKING:
     from catalog_search.encoder import Encoder
+    from catalog_search.exported import ExportedEncoder
 
 Vectors = npt.NDArray[np.float32]
+# How to load a model: the base (None), an adapter for it, or a complete exported model.
+Source = bytes | ExportedFiles | None
 
-KEPT_ADAPTERS = 3  # the active one, the one before it and one spare
+KEPT_MODELS = 3  # the active one, the one before it and one spare
 LOAD_SECONDS = 110
 
-_encoder: "Encoder"
+_models: "Models"
 
 
 class EncoderUnavailableError(RuntimeError):
@@ -48,60 +51,133 @@ class Encoding:
     started_ns: dict[str, int] = field(default_factory=dict)  # wall clock, shared by processes
 
 
-def _start(device: str | None, adapters: Mapping[str, bytes]) -> None:
-    global _encoder
-    from catalog_search.encoder import Encoder
+@dataclass(frozen=True)
+class Query:
+    text: str | None
+    image: bytes | None
+    max_pixels: int
 
-    _encoder = Encoder(device)
-    _encoder.set_models(adapters)
-    _encoder.texts(["warm up"])
+
+class Models:
+    """The models that the child process holds. torch is loaded only if one of them needs it."""
+
+    def __init__(self, device: str | None) -> None:
+        self._device = device
+        self._torch: Encoder | None = None
+        self._exported: dict[str, ExportedEncoder] = {}
+
+    def set(self, sources: Mapping[str, Source]) -> None:
+        files = {v: s for v, s in sources.items() if isinstance(s, ExportedFiles)}
+        if len(files) < len(sources):
+            adapters = {v: s for v, s in sources.items() if isinstance(s, bytes)}
+            self._base().set_models(adapters)
+        kept = {v: e for v, e in self._exported.items() if v in files}
+        for version, source in files.items():
+            if version not in kept:
+                from catalog_search.exported import ExportedEncoder
+
+                kept[version] = ExportedEncoder(source)
+        self._exported = kept
+
+    def use(self, version: str) -> "Encoder | ExportedEncoder":
+        if version in self._exported:
+            return self._exported[version]
+        encoder = self._base()
+        encoder.use(version)
+        return encoder
+
+    def _base(self) -> "Encoder":
+        if self._torch is None:
+            from catalog_search.encoder import Encoder
+
+            self._torch = Encoder(self._device)
+        return self._torch
+
+
+def _start(device: str | None, sources: Mapping[str, Source]) -> None:
+    global _models
+    _models = Models(device)
+    _models.set(sources)
 
 
 def _ping() -> None:
-    """Completes once the initializer has loaded the model."""
+    """Completes once the initializer has loaded the models."""
 
 
-def _set_models(adapters: Mapping[str, bytes]) -> None:
-    _encoder.set_models(adapters)
+def _set_models(sources: Mapping[str, Source]) -> None:
+    _models.set(sources)
 
 
-def _encode(text: str | None, image: bytes | None, max_pixels: int, model: str) -> Encoding:
-    result = Encoding()
-    _encoder.use(model)
+def _encode(queries: Sequence[Query], model: str) -> list[Encoding | InvalidImageError]:
+    """Embed all photos in one step, then all texts. A bad photo fails only its own query."""
+    encoder: Any = _models.use(model)
+    found: list[Encoding | InvalidImageError] = [Encoding() for _ in queries]
 
     @contextmanager
-    def stage(name: str) -> Iterator[None]:
-        result.started_ns[name] = time.time_ns()
-        start = time.perf_counter()
+    def stage(name: str, rows: Sequence[int]) -> Iterator[None]:
+        started, start = time.time_ns(), time.perf_counter()
         yield
-        result.seconds[name] = time.perf_counter() - start
+        seconds = time.perf_counter() - start
+        for row in rows:  # each query waited for the whole step
+            if isinstance(result := found[row], Encoding):
+                result.started_ns[name], result.seconds[name] = started, seconds
 
-    if image is not None:
-        with stage("image_decode"):
-            decoded = decode_image(image, max_pixels)
-        with stage("image_preprocess"):
-            inputs = _encoder.image_inputs([decoded])
-        with stage("image_inference"):
-            result.image = _encoder.run_image(inputs)[0]
-    if text is not None:
-        with stage("text_preprocess"):
-            inputs = _encoder.text_inputs([text])
-        with stage("text_inference"):
-            result.text = _encoder.run_text(inputs)[0]
-    return result
+    photos = {}
+    for row, query in enumerate(queries):
+        if query.image is not None:
+            try:
+                with stage("image_decode", [row]):
+                    photos[row] = decode_image(query.image, query.max_pixels)
+            except InvalidImageError as error:
+                found[row] = error
+    texts = {
+        row: query.text
+        for row, query in enumerate(queries)
+        if query.text is not None and isinstance(found[row], Encoding)
+    }
+
+    def embed(kind: str, items: Mapping[int, Any]) -> None:
+        if not items:
+            return
+        rows = list(items)
+        with stage(f"{kind}_preprocess", rows):
+            inputs = getattr(encoder, f"{kind}_inputs")(list(items.values()))
+        with stage(f"{kind}_inference", rows):
+            vectors = getattr(encoder, f"run_{kind}")(inputs)
+        for row, vector in zip(rows, vectors, strict=True):
+            setattr(found[row], kind, vector)
+
+    embed("image", photos)
+    embed("text", texts)
+    return found
+
+
+@dataclass(eq=False)
+class _Job:
+    query: Query
+    model: str
+    started: bool = False
+    outcome: Encoding | Exception | None = None
 
 
 class EncoderProcess:
-    """One request at a time. Queueing and model time have separate limits.
+    """One batch at a time. Queueing and model time have separate limits.
 
     A long queue must not look like a stuck model, because a stuck model gets its process killed.
+
+    While a batch runs, new requests wait. When it ends, the oldest one takes the next ones along,
+    up to `max_batch`. Nobody waits for a batch to fill, so a single client sees no delay.
     """
 
-    def __init__(self, device: str | None = None) -> None:
+    def __init__(self, device: str | None = None, max_batch: int = 1) -> None:
         self._device = device
-        # Bytes and not paths: a replacement process must start even if an artifact is gone.
-        self._adapters: dict[str, bytes] = {}
-        self._slot = threading.Semaphore(1)
+        self._max_batch = max_batch
+        # Adapters are bytes and not paths, so a replacement process does not need the artifact.
+        # Exported models are too large for that and are read from the artifact again.
+        self._sources: dict[str, Source] = {}
+        self._turn = threading.Condition()
+        self._busy = False
+        self._waiting: list[_Job] = []
         self._ready = threading.Event()
         self._closed = False
         self._pool = self._start_pool()
@@ -118,7 +194,7 @@ class EncoderProcess:
             max_workers=1,
             mp_context=multiprocessing.get_context("spawn"),
             initializer=_start,
-            initargs=(self._device, self._adapters),
+            initargs=(self._device, self._sources),
         )
 
         def loaded(future: Future[None]) -> None:
@@ -128,27 +204,32 @@ class EncoderProcess:
         pool.submit(_ping).add_done_callback(loaded)
         return pool
 
-    def add_model(self, version: str, adapter: bytes | None) -> None:
+    def add_model(self, version: str, source: Source) -> None:
         """Load a model beside the current ones. Requests keep using the model they name."""
-        if adapter is None:
+        others = [item for item in self._sources.items() if item[0] != version]
+        sources = {**dict(others[1 - KEPT_MODELS :]), version: source}  # most recent last
+        if version in self._sources:
+            self._sources = sources
             return
-        others = [item for item in self._adapters.items() if item[0] != version]
-        adapters = {**dict(others[1 - KEPT_ADAPTERS :]), version: adapter}  # most recent last
-        if version in self._adapters:
-            self._adapters = adapters
-            return
-        if not self._slot.acquire(timeout=LOAD_SECONDS):
-            raise EncoderBusyError("The model is busy")
+        with self._turn:
+            if not self._turn.wait_for(lambda: not self._busy, LOAD_SECONDS):
+                raise EncoderBusyError("The model is busy")
+            self._busy = True
         try:
-            self._pool.submit(_set_models, adapters).result(LOAD_SECONDS)
-            self._adapters = adapters
+            self._pool.submit(_set_models, sources).result(LOAD_SECONDS)
+            self._sources = sources
         except BrokenProcessPool as error:
             self._restart()
             raise EncoderUnavailableError("The model process stopped") from error
         except Exception as error:
-            raise EncoderUnavailableError("The adapter could not be loaded") from error
+            raise EncoderUnavailableError("The model could not be loaded") from error
         finally:
-            self._slot.release()
+            self._release()
+
+    def _release(self) -> None:
+        with self._turn:
+            self._busy = False
+            self._turn.notify_all()
 
     def _restart(self) -> None:
         self._ready.clear()
@@ -168,17 +249,48 @@ class EncoderProcess:
     ) -> Encoding:
         if not self.ready:
             raise EncoderUnavailableError("The model is loading")
-        if not self._slot.acquire(timeout=queue_timeout):
-            raise EncoderBusyError("The model is busy")
+        job = _Job(Query(text, image, max_pixels), model)
+        with self._turn:
+            self._waiting.append(job)
+            in_time = self._turn.wait_for(
+                lambda: job.started or (not self._busy and self._waiting[0] is job), queue_timeout
+            )
+            if not in_time:
+                self._waiting.remove(job)
+                self._turn.notify_all()  # the next one may be first now
+                raise EncoderBusyError("The model is busy")
+            if job.started:  # another request took this one along
+                self._turn.wait_for(lambda: job.outcome is not None)
+                batch = []
+            else:
+                same = [other for other in self._waiting if other.model == model and other != job]
+                batch = [job, *same[: self._max_batch - 1]]
+                for member in batch:
+                    member.started = True
+                    self._waiting.remove(member)
+                self._busy = True
+        if batch:
+            self._run(batch, timeout)
+        if isinstance(job.outcome, Encoding):
+            return job.outcome
+        raise job.outcome or EncoderUnavailableError("The model call failed")
+
+    def _run(self, batch: list[_Job], timeout: float) -> None:
+        outcomes: Sequence[Encoding | Exception]
         try:
             if not self.ready:
                 raise EncoderUnavailableError("The model is loading")
-            return self._pool.submit(_encode, text, image, max_pixels, model).result(timeout)
-        except (FutureTimeoutError, BrokenProcessPool) as error:
+            queries = [job.query for job in batch]
+            outcomes = self._pool.submit(_encode, queries, batch[0].model).result(timeout)
+        except (FutureTimeoutError, BrokenProcessPool):
             self._restart()
-            raise EncoderUnavailableError("The model did not answer in time") from error
-        finally:
-            self._slot.release()
+            outcomes = [EncoderUnavailableError("The model did not answer in time") for _ in batch]
+        except Exception as error:
+            outcomes = [error] * len(batch)
+        with self._turn:
+            for job, outcome in zip(batch, outcomes, strict=True):
+                job.outcome = outcome
+        self._release()
 
     def close(self) -> None:
         self._closed = True

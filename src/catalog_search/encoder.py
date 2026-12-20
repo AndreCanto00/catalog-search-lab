@@ -11,9 +11,13 @@ from PIL import Image
 from safetensors.torch import load
 from transformers import AutoModel, AutoProcessor
 
-from catalog_search.model import DIMENSION, MODEL_ID, MODEL_REVISION, MODEL_VERSION
-
-TEXT_TOKENS = 64  # SigLIP was trained with fixed-length padding; other lengths lower quality
+from catalog_search.model import (
+    DIMENSION,
+    MODEL_ID,
+    MODEL_REVISION,
+    MODEL_VERSION,
+    TEXT_TOKENS,
+)
 
 Vectors = npt.NDArray[np.float32]
 

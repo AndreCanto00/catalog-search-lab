@@ -6,6 +6,24 @@ from conftest import make_artifact, unit
 
 from catalog_search.artifacts import InvalidArtifactError, artifact_path, load_artifact
 from catalog_search.engine import Engine, check_probes
+from catalog_search.model import ExportedFiles, model_version
+
+
+@pytest.fixture
+def exported(tmp_path_factory):
+    files = ExportedFiles.inside(tmp_path_factory.mktemp("exported"))
+    files.photo.write_bytes(b"photo model")
+    files.title.write_bytes(b"title model")
+    return files
+
+
+def test_exported_model_is_part_of_the_release_and_of_its_name(tmp_path, exported):
+    plain = load_artifact(tmp_path, make_artifact(tmp_path, adapter=b"adapter"))
+    full = load_artifact(tmp_path, make_artifact(tmp_path, adapter=b"adapter", exported=exported))
+    assert plain.exported is None
+    assert full.exported.title.read_bytes() == b"title model"
+    assert full.metadata.model_version.startswith(model_version(b"adapter") + "+int8.")
+    assert full.version != plain.version
 
 
 def test_build_is_reproducible_and_leaves_no_partial_files(tmp_path):
@@ -31,12 +49,14 @@ def test_failed_build_publishes_nothing(tmp_path, monkeypatch):
         "probes.npz",
         "evaluation.npz",
         "adapter.safetensors",
+        "photo.onnx",
+        "title.onnx",
         "metadata.json",
     ],
 )
 @pytest.mark.parametrize("damage", ["modify", "delete"])
-def test_damaged_files_are_rejected(tmp_path, name, damage):
-    version = make_artifact(tmp_path, adapter=b"adapter")
+def test_damaged_files_are_rejected(tmp_path, exported, name, damage):
+    version = make_artifact(tmp_path, adapter=b"adapter", exported=exported)
     path = artifact_path(tmp_path, version) / name
     if damage == "delete":
         path.unlink()
@@ -50,7 +70,7 @@ def test_damaged_files_are_rejected(tmp_path, name, damage):
 
 def test_other_model_version_is_rejected(tmp_path, monkeypatch):
     version = make_artifact(tmp_path)
-    monkeypatch.setattr("catalog_search.artifacts.model_version", lambda adapter: "other@1")
+    monkeypatch.setattr("catalog_search.artifacts.model_version", lambda *parts: "other@1")
     with pytest.raises(InvalidArtifactError, match="was built for model"):
         load_artifact(tmp_path, version)
 

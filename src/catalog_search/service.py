@@ -26,6 +26,9 @@ from catalog_search.telemetry import SearchRecord, log_event
 DATABASE_ERRORS = (psycopg.Error, PoolTimeout)
 DATABASE_RETRY_SECONDS = 5.0
 SAME_VECTOR = 0.99999  # cosine; CPU and GPU agree to 0.9999999, two models at most to 0.9998
+# An exported model is identified by its checksum, so this only has to find a broken runtime. Its
+# rounding may differ between processors.
+SAME_EXPORTED_VECTOR = 0.995
 
 
 class IndexUnavailableError(RuntimeError):
@@ -89,7 +92,8 @@ class SearchService:
         """Load the release's model and prove that it makes the vectors stored in the release."""
         model = artifact.metadata.model_version
         self.encoder.wait_ready(LOAD_SECONDS)
-        self.encoder.add_model(model, artifact.adapter)
+        self.encoder.add_model(model, artifact.exported or artifact.adapter)
+        limit = SAME_EXPORTED_VECTOR if artifact.exported else SAME_VECTOR
         known = artifact.evaluation
         if known is None:
             return
@@ -101,12 +105,11 @@ class SearchService:
             queue_timeout=LOAD_SECONDS,
             model=model,
         )
-        for vector, stored in (
-            (made.text, known.title_vectors[0]),
-            (made.image, known.photo_vectors[0]),
-        ):
-            if vector is None or float(np.dot(vector, stored)) < SAME_VECTOR:
-                raise InvalidArtifactError("The model does not reproduce the vectors of this index")
+        pairs = ((made.text, known.title_vectors[0]), (made.image, known.photo_vectors[0]))
+        cosines = [float(np.dot(a, b)) if a is not None else 0.0 for a, b in pairs]
+        log_event("model_checked", model_version=model, cosines=cosines)
+        if min(cosines) < limit:
+            raise InvalidArtifactError("The model does not reproduce the vectors of this index")
 
     def _fail(self, reason: str) -> None:
         if reason != self.refresh_error:
