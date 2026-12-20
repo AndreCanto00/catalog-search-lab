@@ -2,7 +2,8 @@
 
 Find the same product in a catalog from a photo, a description, or both. This is a complete retrieval
 system: a reproducible benchmark, a learned multimodal ranker, and a service that can change its index
-under load and roll it back.
+under load and roll it back. The task is record reconciliation: decide which catalog entry a new photo or
+description refers to, with embeddings, a fine-tuned encoder and a measured quality gate.
 
 **On 4,990 held-out products, it ranks the right product first for 84% of combined photo and text
 queries. The TF-IDF and color-histogram baseline reaches 40%.**
@@ -16,7 +17,7 @@ queries. The TF-IDF and color-histogram baseline reaches 40%.**
 
 **Fine-tuning raises this further.** A LoRA adapter trained in 12 minutes on a laptop improved every query type on
 5,000 new test products, at the same model size and speed. The local demo now uses it. The
-table above and the cloud measurements are from the original model.
+table above and the first cloud measurements are from the original model.
 
 | Queries, second test split | Original recall@1 | Fine-tuned recall@1 |
 | --- | --- | --- |
@@ -92,7 +93,7 @@ Checks: `make check test`.
 | Fine-tuned encoder | Trained, tested, [documented](docs/TRAINING.md) and served locally. On Cloud Run its 8-bit export cut a text search from 292 to 149 ms and ranked the same. [Results](experiments/batching/README.md) |
 | Private Google Cloud deployment | Deployed, measured, rolled back under traffic and removed. A combined query took 710 ms at p50 on 4 vCPUs without a GPU; a cold start took 31 s. [Results](docs/BENCHMARK.md#cloud-service-performance) |
 | OpenTelemetry | Traces and metrics reach Cloud Trace and Cloud Monitoring, with one span per stage. Checked on Cloud Run: 183 searches, 183 traces. [Design](docs/SYSTEM_DESIGN.md#telemetry) |
-| CI and deployment workflows | Written and linted. **They have never run**, because the repository is not on GitHub yet. |
+| CI and deployment workflows | CI runs `make check test` on every push; its first run on GitHub passed. The deployment workflow is manual and has not run from GitHub. |
 
 ## Documents
 

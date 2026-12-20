@@ -92,4 +92,4 @@ Approved by the owner on 2026-12-20. The order of work is in `docs/SESSION_HANDO
 - [x] **M8.3** Index several photos per product, never the query photo. **Accept:** new protocol version, leakage test, comparison on validation, index size and latency.
 - [x] **M8.4** Measure small batches in the encoder. **Accept:** latency and throughput at 1, 4 and 8 clients; a bad request does not fail its batch; adopt only if it helps.
 - [x] **M8.5** Redesign the demo UI with the Apple and Anthropic design skills. **Accept:** keyboard, contrast, small screen and error states checked.
-- [ ] **M8.6** Prepare publication: planning documents, secret scan, first run of the GitHub workflows. **Accept:** owner approves before any repository or push.
+- [x] **M8.6** Prepare publication: planning documents, secret scan, first run of the GitHub workflows. **Accept:** owner approves before any repository or push.

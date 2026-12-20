@@ -32,5 +32,6 @@ errors and limitations.
   59% of the calls failed. The workflow is not part of the service.
 - Laptop latency as cloud latency: on Cloud Run a combined query took 710 ms at p50, not 23 ms. The
   service ran privately for about an hour and was then removed.
-- The fine-tuned model in the cloud. It runs in the local service; the cloud deployment used the original model.
+- Cloud quality or scale for the fine-tuned model. It ran on Cloud Run only in its 8-bit form, on one instance, for
+  speed tests.
 - Production traffic or scale beyond 10,000 products.
