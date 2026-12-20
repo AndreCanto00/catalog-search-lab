@@ -120,6 +120,12 @@ operator job activated a 5,000-product index and then rolled back. All returned 
 response came from one version. One request was held up on the client side for more than 26 seconds;
 the server received it after the rollback.
 
+**Telemetry** (`results/telemetry.json`): on Cloud Run, all 183 logged searches had a stored trace. With
+export on, p50 rose by 0.2 to 0.35 ms on the laptop, measured with 300 requests per type.
+
+That second deployment, with 50 requests per type, had a combined p50 of 554 ms against 710 ms in the
+first. The code for search was the same, so treat cloud latency as varying by at least this much.
+
 ## Query rewriting with Gemini
 
 On 200 difficult text queries, the workflow raised MRR from 0.374 to 0.454, failures included. 59% of
