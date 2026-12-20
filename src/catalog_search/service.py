@@ -5,18 +5,26 @@ import time
 from collections.abc import Sequence
 from pathlib import Path
 
+import numpy as np
 import psycopg
 from psycopg_pool import PoolTimeout
 
-from catalog_search.artifacts import InvalidArtifactError, load_artifact
+from catalog_search.artifacts import Artifact, InvalidArtifactError, load_artifact
 from catalog_search.config import Settings
-from catalog_search.encoder_process import EncoderProcess
+from catalog_search.encoder_process import (
+    LOAD_SECONDS,
+    EncoderBusyError,
+    EncoderProcess,
+    EncoderUnavailableError,
+)
 from catalog_search.engine import Engine, Hit, check_probes
+from catalog_search.images import MAX_PIXELS, InvalidImageError
 from catalog_search.registry import Registry
 from catalog_search.telemetry import SearchRecord, log_event
 
 DATABASE_ERRORS = (psycopg.Error, PoolTimeout)
 DATABASE_RETRY_SECONDS = 5.0
+SAME_VECTOR = 0.99999  # cosine; CPU and GPU agree to 0.9999999, two models at most to 0.9998
 
 
 class IndexUnavailableError(RuntimeError):
@@ -28,7 +36,8 @@ class SearchService:
         self.settings = settings
         self.registry = registry
         self.encoder = encoder
-        # Requests read this reference once, so each uses one coherent model and index pair.
+        # Requests read this reference once. It names the index and the model that made it, and the
+        # encoder uses the model that each request names, so the two can never be mixed.
         self.engine: Engine | None = None
         self.refresh_error: str | None = None
         self._database_down_until = 0.0
@@ -56,13 +65,45 @@ class SearchService:
             if version is not None and (current is None or current.version != version):
                 artifact = load_artifact(Path(self.settings.artifact_dir), version)
                 check_probes(artifact)
-                self.engine = Engine(artifact)
-                log_event("index_activated", index_version=version)
+                engine = Engine(artifact)
+                self._load_model(artifact)
+                self.engine = engine
+                log_event(
+                    "index_activated", index_version=version, model_version=engine.model_version
+                )
             self.refresh_error = None
         except DATABASE_ERRORS:
             self._fail("database unavailable")
-        except InvalidArtifactError as error:
+        except (
+            InvalidArtifactError,
+            InvalidImageError,
+            EncoderUnavailableError,
+            EncoderBusyError,
+        ) as error:
             self._fail(str(error))
+
+    def _load_model(self, artifact: Artifact) -> None:
+        """Load the release's model and prove that it makes the vectors stored in the release."""
+        model = artifact.metadata.model_version
+        self.encoder.wait_ready(LOAD_SECONDS)
+        self.encoder.add_model(model, artifact.adapter)
+        known = artifact.evaluation
+        if known is None:
+            return
+        made = self.encoder.encode(
+            str(known.titles[0]),
+            known.first_photo.tobytes(),
+            max_pixels=MAX_PIXELS,
+            timeout=LOAD_SECONDS,
+            queue_timeout=LOAD_SECONDS,
+            model=model,
+        )
+        for vector, stored in (
+            (made.text, known.title_vectors[0]),
+            (made.image, known.photo_vectors[0]),
+        ):
+            if vector is None or float(np.dot(vector, stored)) < SAME_VECTOR:
+                raise InvalidArtifactError("The model does not reproduce the vectors of this index")
 
     def _fail(self, reason: str) -> None:
         if reason != self.refresh_error:
@@ -84,6 +125,7 @@ class SearchService:
             max_pixels=self.settings.max_image_pixels,
             timeout=self.settings.model_timeout_seconds,
             queue_timeout=self.settings.queue_timeout_seconds,
+            model=engine.model_version,
         )
         elapsed = time.perf_counter() - start
         for name, seconds in encoding.seconds.items():

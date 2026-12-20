@@ -27,9 +27,9 @@ ALLOWED_LOSS = 0.005
 PACKAGES = ("numpy", "torch", "transformers", "peft")
 
 
-def tuned_encoder(adapter: Path) -> Encoder:
+def tuned_encoder(adapter: Path, device: str | None = None) -> Encoder:
     """The original model with the learned change added to its weights."""
-    encoder = Encoder()
+    encoder = Encoder(device)
     encoder.model = PeftModel.from_pretrained(encoder.model, str(adapter)).merge_and_unload().eval()
     return encoder
 

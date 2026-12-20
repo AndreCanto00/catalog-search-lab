@@ -23,10 +23,20 @@ def test_failed_build_publishes_nothing(tmp_path, monkeypatch):
     assert list(tmp_path.iterdir()) == []
 
 
-@pytest.mark.parametrize("name", ["index.faiss", "products.jsonl", "probes.npz", "metadata.json"])
+@pytest.mark.parametrize(
+    "name",
+    [
+        "index.faiss",
+        "products.jsonl",
+        "probes.npz",
+        "evaluation.npz",
+        "adapter.safetensors",
+        "metadata.json",
+    ],
+)
 @pytest.mark.parametrize("damage", ["modify", "delete"])
 def test_damaged_files_are_rejected(tmp_path, name, damage):
-    version = make_artifact(tmp_path)
+    version = make_artifact(tmp_path, adapter=b"adapter")
     path = artifact_path(tmp_path, version) / name
     if damage == "delete":
         path.unlink()
@@ -40,7 +50,7 @@ def test_damaged_files_are_rejected(tmp_path, name, damage):
 
 def test_other_model_version_is_rejected(tmp_path, monkeypatch):
     version = make_artifact(tmp_path)
-    monkeypatch.setattr("catalog_search.artifacts.MODEL_VERSION", "other@1")
+    monkeypatch.setattr("catalog_search.artifacts.model_version", lambda adapter: "other@1")
     with pytest.raises(InvalidArtifactError, match="was built for model"):
         load_artifact(tmp_path, version)
 

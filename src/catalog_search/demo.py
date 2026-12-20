@@ -33,7 +33,12 @@ def main() -> None:
         with psycopg.connect(url) as connection:
             migrate(connection)
         registry = Registry(url)
-        version = build(settings, Path("benchmark"), Path("results/learned_validation.json"), None)
+        version = build(
+            settings,
+            Path("benchmark"),
+            Path("results/training/selection.json"),
+            adapter_folder=Path("models/random/epoch-3"),
+        )
         if registry.active_version() != version:
             promote(settings, registry, version)
         registry.close()

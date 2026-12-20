@@ -1,18 +1,16 @@
 import base64
-import io
 import json
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 
 import pytest
-from conftest import make_artifact, unit
+from conftest import make_artifact, png, unit
 from fastapi.testclient import TestClient
 from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.trace.export import SimpleSpanProcessor
 from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
 from opentelemetry.sdk.trace.sampling import ALWAYS_ON
-from PIL import Image
 
 from catalog_search import telemetry
 from catalog_search.app import create_app
@@ -21,37 +19,47 @@ from catalog_search.cli import promote
 from catalog_search.config import Settings
 from catalog_search.encoder_process import EncoderBusyError, EncoderUnavailableError, Encoding
 from catalog_search.images import decode_image
-from catalog_search.model import MODEL_VERSION
+from catalog_search.model import MODEL_VERSION, model_version
 from catalog_search.registry import Registry
 from catalog_search.service import SearchService
 
-VECTORS = unit(50)
+ADAPTER = b"a tuned model"
+# Each model has its own vectors, so a query embedded with the wrong model finds wrong products.
+VECTORS = {MODEL_VERSION: unit(50), model_version(ADAPTER): unit(50, seed=1)}
 SECRET = "zanzibar"
 
 
 class FakeEncoder:
-    """Maps the text 'N ...' to the gallery vector of product N, and any photo to product 3."""
+    """Maps the text 'N ...', or a photo with red value N, to the model's vector of product N."""
 
     ready = True
     failure = None
 
-    def encode(self, text, image, *, max_pixels, timeout, queue_timeout):
+    def __init__(self):
+        self.models = {MODEL_VERSION}
+
+    def wait_ready(self, timeout):
+        return True
+
+    def add_model(self, version, adapter):
+        self.models.add(version)
+
+    def encode(self, text, image, *, max_pixels, timeout, queue_timeout, model):
         if self.failure:
             raise self.failure
-        if image is not None:
-            decode_image(image, max_pixels)
+        assert model in self.models
+        vectors = VECTORS[model]
+        red = decode_image(image, max_pixels).getpixel((0, 0))[0] if image is not None else None
         return Encoding(
-            VECTORS[int(text.split()[0])] if text else None,
-            VECTORS[3] if image is not None else None,
+            vectors[int(text.split()[0])] if text else None,
+            vectors[red] if red is not None else None,
             {"text_inference": 1e-6},
             {"text_inference": time.time_ns()},
         )
 
 
 def photo(size=(8, 8)):
-    buffer = io.BytesIO()
-    Image.new("RGB", size).save(buffer, "PNG")
-    return base64.b64encode(buffer.getvalue()).decode()
+    return base64.b64encode(png(3, size)).decode()
 
 
 @pytest.fixture
@@ -215,11 +223,14 @@ def test_database_outage_degrades_and_recovers(live, database, monkeypatch):
     wait_for(recovered, 15)
 
 
-def test_activation_and_rollback_under_concurrent_reads(live):
-    """Each response must come from exactly one artifact while versions change."""
+def test_model_and_index_switch_together_under_concurrent_reads(live):
+    """Each response must use one release: its model, its index and its metadata."""
     artifact_dir = live.settings.artifact_dir
-    second = make_artifact(artifact_dir, prefix="Q")
-    prefix = {live.version: "P", second: "Q"}
+    tuned = make_artifact(artifact_dir, seed=1, name="Tuned", adapter=ADAPTER)
+    expected = {
+        live.version: (MODEL_VERSION, "Item 7"),
+        tuned: (model_version(ADAPTER), "Tuned 7"),
+    }
     stop = threading.Event()
     seen = set()
 
@@ -229,19 +240,19 @@ def test_activation_and_rollback_under_concurrent_reads(live):
             response = live.post("/v1/search", json={"text": "7", "top_k": 5})
             assert response.status_code == 200
             data = response.json()
-            version = data["index_version"]
-            seen.add(version)
-            for row in data["results"]:
-                assert row["product_id"].startswith(prefix[version])
-                assert row["title"] is not None
+            first = data["results"][0]
+            seen.add(data["index_version"])
+            assert (data["model_version"], first["title"]) == expected[data["index_version"]]
+            assert first["product_id"] == "P0007"
+            assert first["components"]["vector"] == pytest.approx(1, abs=1e-5)
             count += 1
         return count
 
     with ThreadPoolExecutor(4) as pool:
         readers = [pool.submit(read) for _ in range(4)]
         try:
-            promote(live.settings, live.registry, second)
-            wait_for(lambda: live.service.engine.version == second)
+            promote(live.settings, live.registry, tuned)
+            wait_for(lambda: live.service.engine.version == tuned)
             time.sleep(0.1)
             assert live.registry.rollback() == live.version
             wait_for(lambda: live.service.engine.version == live.version)
@@ -249,7 +260,32 @@ def test_activation_and_rollback_under_concurrent_reads(live):
         finally:
             stop.set()
         assert sum(reader.result() for reader in readers) > 20
-    assert seen == set(prefix)
+    assert seen == set(expected)
+
+
+def test_release_that_ranks_worse_is_never_activated(live):
+    """Its index is intact and its known queries pass; only the comparison can stop it."""
+    worse = make_artifact(live.settings.artifact_dir, seed=1, adapter=ADAPTER, queries=unit(50, 2))
+    with pytest.raises(ValueError, match="worse than the active version for: photo, title"):
+        promote(live.settings, live.registry, worse)
+    assert live.registry.active_version() == live.version
+
+
+def test_damaged_active_release_can_be_replaced(live):
+    artifact_dir = live.settings.artifact_dir
+    (artifact_path(artifact_dir, live.version) / "index.faiss").write_bytes(b"damaged")
+    tuned = make_artifact(artifact_dir, seed=1, adapter=ADAPTER)
+    promote(live.settings, live.registry, tuned)
+    assert live.registry.active_version() == tuned
+
+
+def test_model_that_does_not_match_its_index_keeps_the_old_engine(live):
+    wrong = make_artifact(live.settings.artifact_dir, seed=2, adapter=ADAPTER)
+    live.registry.register(load_artifact(live.settings.artifact_dir, wrong))
+    live.registry.activate(wrong)
+    wait_for(lambda: live.service.refresh_error)
+    assert "does not reproduce" in live.service.refresh_error
+    assert live.post("/v1/search", json={"text": "7"}).json()["index_version"] == live.version
 
 
 def test_traces_and_logs_have_versions_and_stages_but_no_payload(live, monkeypatch, caplog):

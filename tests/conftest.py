@@ -1,3 +1,4 @@
+import io
 import shutil
 import subprocess
 import tempfile
@@ -7,8 +8,9 @@ import numpy as np
 import pgserver
 import psycopg
 import pytest
+from PIL import Image
 
-from catalog_search.artifacts import CatalogItem, build_artifact
+from catalog_search.artifacts import CatalogItem, Evaluation, build_artifact
 from catalog_search.model import DIMENSION
 from catalog_search.ranking import Weights
 from catalog_search.registry import migrate
@@ -22,11 +24,19 @@ def unit(rows, seed=0):
     return values / np.linalg.norm(values, axis=1, keepdims=True)
 
 
-def make_artifact(root, count=50, seed=0, prefix="P", lexical=0.2):
+def png(product, size=(8, 8)):
+    """A photo of one color; the fake encoder reads the product number from its red value."""
+    buffer = io.BytesIO()
+    Image.new("RGB", size, (product, 0, 0)).save(buffer, "PNG")
+    return buffer.getvalue()
+
+
+def make_artifact(root, count=50, seed=0, name="Item", lexical=0.2, adapter=None, queries=None):
+    """`queries` are the evaluation vectors; by default each query equals its product's vector."""
     items = [
         CatalogItem(
-            product_id=f"{prefix}{row:04d}",
-            title=f"Item {row}",
+            product_id=f"P{row:04d}",
+            title=f"{name} {row}",
             product_type="LAMP",
             description=f"word{row} lamp",
             image_path=f"00/{row:08x}.jpg",
@@ -34,6 +44,7 @@ def make_artifact(root, count=50, seed=0, prefix="P", lexical=0.2):
         for row in range(count)
     ]
     vectors = unit(count, seed)
+    queries = vectors if queries is None else queries
     return build_artifact(
         root,
         items,
@@ -42,6 +53,16 @@ def make_artifact(root, count=50, seed=0, prefix="P", lexical=0.2):
         "0" * 64,
         vectors[:20],
         [item.product_id for item in items[:20]],
+        Evaluation(
+            product_ids=np.array([item.product_id for item in items]),
+            titles=np.array([f"{row} lamp" for row in range(count)]),
+            titles_other=np.array(["" if row % 2 else f"{row} lampada" for row in range(count)]),
+            title_vectors=queries,
+            title_other_vectors=queries,
+            photo_vectors=queries,
+            first_photo=np.frombuffer(png(0), np.uint8),
+        ),
+        adapter,
     )
 
 
