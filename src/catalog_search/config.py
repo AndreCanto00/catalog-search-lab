@@ -1,0 +1,33 @@
+"""Runtime settings. Values come from CATALOG_* environment variables, never from Git."""
+
+from pathlib import Path
+from typing import Literal, Self
+
+from pydantic import Field, PostgresDsn, SecretStr, TypeAdapter, model_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_prefix="CATALOG_", frozen=True, hide_input_in_errors=True)
+
+    environment: Literal["local", "test", "cloud"] = "local"
+    data_dir: Path = Path("data")
+    artifact_dir: Path = Path("artifacts")
+    # SecretStr keeps the password out of logs and error messages.
+    database_url: SecretStr | None = None
+    gcp_project: str | None = None
+    max_image_bytes: int = Field(default=1_000_000, gt=0, le=10_000_000)
+    max_image_pixels: int = Field(default=20_000_000, gt=0, le=50_000_000)
+
+    @model_validator(mode="after")
+    def check_environment(self) -> Self:
+        if self.database_url is not None:
+            try:
+                TypeAdapter(PostgresDsn).validate_python(self.database_url.get_secret_value())
+            except ValueError:
+                raise ValueError("database_url must be a PostgreSQL URL") from None
+        if self.environment == "cloud":
+            missing = [n for n in ("database_url", "gcp_project") if getattr(self, n) is None]
+            if missing:
+                raise ValueError(f"cloud environment requires: {', '.join(missing)}")
+        return self

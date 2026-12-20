@@ -7,6 +7,7 @@ import json
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+
 from .core import SearchIndex, build_snapshot
 
 MAX_BODY = 2_000_000
@@ -14,6 +15,7 @@ MAX_BODY = 2_000_000
 
 def handler_for(index: SearchIndex):
     lock = threading.RLock()
+
     class Handler(BaseHTTPRequestHandler):
         def respond(self, status: int, payload: dict):
             data = json.dumps(payload).encode()
@@ -37,7 +39,11 @@ def handler_for(index: SearchIndex):
                 if length < 1 or length > MAX_BODY:
                     return self.respond(413, {"error": "Body must be 1..2000000 bytes"})
                 body = json.loads(self.rfile.read(length))
-                raw = base64.b64decode(body["image_base64"], validate=True) if "image_base64" in body else None
+                raw = (
+                    base64.b64decode(body["image_base64"], validate=True)
+                    if "image_base64" in body
+                    else None
+                )
                 if raw is not None and len(raw) > 1_000_000:
                     return self.respond(413, {"error": "Image too large"})
                 with lock:
