@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from itertools import batched
 from pathlib import Path
 
 import numpy as np
@@ -17,7 +18,8 @@ from catalog_search.artifacts import (
 from catalog_search.config import Settings
 from catalog_search.data.abo import load_manifest, stable_hash
 from catalog_search.engine import check_probes
-from catalog_search.model import embedding_dir, read_adapter
+from catalog_search.images import decode_image
+from catalog_search.model import ExportedFiles, embedding_dir, read_adapter
 from catalog_search.ranking import Weights, fuse
 from catalog_search.registry import Registry, migrate
 from catalog_search.release import check_quality, compare
@@ -33,6 +35,7 @@ def build(
     weights_file: Path,
     limit: int | None = None,
     adapter_folder: Path | None = None,
+    exported_folder: Path | None = None,
 ) -> str:
     """Build an artifact from the benchmark manifest and the embeddings of one model."""
     products = load_manifest(benchmark)[:limit]
@@ -51,15 +54,40 @@ def build(
     validation = [row for row, p in enumerate(products) if p.split == "validation"]
     validation.sort(key=lambda row: stable_hash("release", products[row].product_id))
     rows = validation[:EVALUATION_PRODUCTS]
-    first = settings.data_dir / "abo/images/small" / products[rows[0]].query_image.path
+    photos = [settings.data_dir / "abo/images/small" / products[r].query_image.path for r in rows]
+    titles = [products[row].title for row in rows]
+    titles_other = [products[row].title_other or "" for row in rows]
+    vectors = {"title": title[rows], "title_other": other[rows], "photo": photo[rows]}
+    exported = ExportedFiles.inside(exported_folder) if exported_folder else None
+    if exported:
+        # The gate must judge the model that will answer. The gallery keeps full precision.
+        from catalog_search.exported import ExportedEncoder
+
+        encoder = ExportedEncoder(exported)
+        vectors = {
+            "title": np.concatenate(
+                [encoder.run_text(encoder.text_inputs(g)) for g in batched(titles, 16)]
+            ),
+            "title_other": np.concatenate(
+                [encoder.run_text(encoder.text_inputs(g)) for g in batched(titles_other, 16)]
+            ),
+            "photo": np.concatenate(
+                [
+                    encoder.run_image(
+                        encoder.image_inputs([decode_image(path.read_bytes()) for path in group])
+                    )
+                    for group in batched(photos, 16)
+                ]
+            ),
+        }
     evaluation = Evaluation(
         product_ids=np.array([products[row].product_id for row in rows]),
-        titles=np.array([products[row].title for row in rows]),
-        titles_other=np.array([products[row].title_other or "" for row in rows]),
-        title_vectors=title[rows],
-        title_other_vectors=other[rows],
-        photo_vectors=photo[rows],
-        first_photo=np.frombuffer(first.read_bytes(), np.uint8),
+        titles=np.array(titles),
+        titles_other=np.array(titles_other),
+        title_vectors=vectors["title"],
+        title_other_vectors=vectors["title_other"],
+        photo_vectors=vectors["photo"],
+        first_photo=np.frombuffer(photos[0].read_bytes(), np.uint8),
     )
     return build_artifact(
         settings.artifact_dir,
@@ -80,6 +108,7 @@ def build(
         [products[row].product_id for row in train[usable]],
         evaluation,
         adapter,
+        exported,
     )
 
 
@@ -120,6 +149,9 @@ def main() -> None:
         "--weights", type=Path, default=Path("results/learned_validation.json")
     )
     build_command.add_argument("--adapter", type=Path, help="folder of a LoRA adapter")
+    build_command.add_argument(
+        "--exported", type=Path, help="folder with photo.onnx and title.onnx, made from the adapter"
+    )
     build_command.add_argument("--limit", type=int, help="index only the first N products")
     commands.add_parser("migrate", help="create or update the database schema")
     commands.add_parser("promote", help="validate and activate").add_argument("version")
@@ -132,7 +164,18 @@ def main() -> None:
     settings = Settings()
 
     if options.command == "build":
-        print(build(settings, options.benchmark, options.weights, options.limit, options.adapter))
+        if options.exported and not options.adapter:
+            parser.error("--exported needs the --adapter that it was made from")
+        print(
+            build(
+                settings,
+                options.benchmark,
+                options.weights,
+                options.limit,
+                options.adapter,
+                options.exported,
+            )
+        )
         return
     if settings.database_url is None:
         parser.error("set CATALOG_DATABASE_URL")

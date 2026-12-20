@@ -3,6 +3,8 @@
 import io
 import subprocess
 import sys
+import time
+from concurrent.futures import Future, ThreadPoolExecutor
 from importlib.util import find_spec
 from pathlib import Path
 
@@ -11,12 +13,19 @@ import pytest
 from huggingface_hub import try_to_load_from_cache
 from PIL import Image
 
-from catalog_search.encoder_process import EncoderProcess, EncoderUnavailableError
+from catalog_search.encoder_process import (
+    EncoderBusyError,
+    EncoderProcess,
+    EncoderUnavailableError,
+    Encoding,
+)
 from catalog_search.images import InvalidImageError
 from catalog_search.model import (
     DIMENSION,
     MODEL_ID,
     MODEL_REVISION,
+    MODEL_VERSION,
+    ExportedFiles,
     model_version,
     read_adapter,
 )
@@ -145,6 +154,114 @@ def test_models_live_side_by_side_and_survive_a_restart():
         process.encode("lamp", None, max_pixels=1, timeout=0.0001)
     assert process.wait_ready(60)
     np.testing.assert_allclose(text(model=tuned), changed, atol=1e-5)
+    process.close()
+
+
+@needs_model
+def test_a_bad_photo_does_not_fail_its_batch():
+    process = EncoderProcess("cpu", max_batch=8)
+    assert process.wait_ready(60)
+    process.add_model(MODEL_VERSION, None)
+    queries = [(f"a {c} square", png(c)) for c in ("red", "blue", "green")]
+    queries += [("a lamp", None), (None, png("red")), ("a red square", b"broken")]
+
+    def ask(query):
+        try:
+            return process.encode(*query, max_pixels=10_000, timeout=60)
+        except InvalidImageError as error:
+            return error
+
+    alone = [ask(query) for query in queries]
+    with ThreadPoolExecutor(len(queries)) as pool:
+        together = list(pool.map(ask, queries))
+    process.close()
+    assert isinstance(together[-1], InvalidImageError)
+    for one, other in zip(alone[:-1], together[:-1], strict=True):
+        for kind in ("text", "image"):
+            a, b = getattr(one, kind), getattr(other, kind)
+            assert (a is None) == (b is None)
+            if a is not None:
+                np.testing.assert_allclose(a, b, atol=1e-4)
+
+
+class HeldPool:
+    """Stands in for the child process. It answers when the test says so."""
+
+    def __init__(self):
+        self.calls = []
+
+    def submit(self, function, queries, model):
+        self.calls.append((queries, model, Future()))
+        return self.calls[-1][2]
+
+    def answer(self, call):
+        queries, _, future = self.calls[call]
+        future.set_result([Encoding(text=query.text) for query in queries])
+
+
+def wait_for(condition):
+    deadline = time.monotonic() + 5
+    while not condition():
+        assert time.monotonic() < deadline, "condition not reached"
+        time.sleep(0.005)
+
+
+def test_waiting_requests_share_the_next_batch_of_their_model(monkeypatch):
+    held = HeldPool()
+    monkeypatch.setattr(EncoderProcess, "_start_pool", lambda self: held)
+    process = EncoderProcess(max_batch=3)
+    process._ready.set()
+
+    def ask(text, model="m", queue_timeout=5):
+        return process.encode(
+            text, None, max_pixels=1, timeout=5, queue_timeout=queue_timeout, model=model
+        ).text
+
+    with ThreadPoolExecutor(8) as pool:
+        first = pool.submit(ask, "first")
+        wait_for(lambda: held.calls)  # a single request starts at once
+        late = []
+        for n in range(4):
+            late.append(pool.submit(ask, f"m{n}"))
+            wait_for(lambda n=n: len(process._waiting) == n + 1)
+        other = pool.submit(ask, "other", "another model")
+        wait_for(lambda: len(process._waiting) == 5)
+        with pytest.raises(EncoderBusyError):
+            ask("impatient", queue_timeout=0.01)
+        for call in range(4):
+            wait_for(lambda call=call: len(held.calls) > call)
+            assert len(held.calls) == call + 1  # never two batches at once
+            held.answer(call)
+        assert first.result() == "first"
+        assert [f.result() for f in late] == ["m0", "m1", "m2", "m3"]
+        assert other.result() == "other"
+    batches = [[query.text for query in queries] for queries, _, _ in held.calls]
+    assert batches == [["first"], ["m0", "m1", "m2"], ["m3"], ["other"]]  # oldest first
+    assert not process._waiting
+
+
+EXPORTED = Path(__file__).parents[1] / "artifacts/exported-int8"
+
+
+@needs_model
+@pytest.mark.skipif(not EXPORTED.exists(), reason="run python -m catalog_search.export first")
+def test_exported_model_is_close_to_the_original_and_survives_a_restart():
+    adapter = read_adapter(ADAPTER)
+    process = EncoderProcess("cpu")
+    assert process.wait_ready(60)
+    process.add_model("tuned", adapter)
+    process.add_model("exported", ExportedFiles.inside(EXPORTED))
+
+    def both(model):
+        return process.encode("a red lamp", png("red"), max_pixels=10_000, timeout=60, model=model)
+
+    reference, exported = both("tuned"), both("exported")
+    assert exported.text @ reference.text > 0.998
+    assert exported.image @ reference.image > 0.998
+    with pytest.raises(EncoderUnavailableError, match="in time"):
+        process.encode("lamp", None, max_pixels=1, timeout=0.0001)
+    assert process.wait_ready(60)
+    np.testing.assert_allclose(both("exported").text, exported.text, atol=1e-5)
     process.close()
 
 

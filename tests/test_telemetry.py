@@ -7,7 +7,7 @@ from pydantic import ValidationError
 
 from catalog_search import telemetry
 from catalog_search.config import Settings
-from catalog_search.encoder_process import _encode
+from catalog_search.encoder_process import Models, Query, _encode
 from catalog_search.evaluation.run_monitoring import alerts
 
 
@@ -32,17 +32,15 @@ def test_histogram_buckets_separate_fast_from_slow_requests():
 
 def test_encoder_reports_when_each_stage_started(monkeypatch):
     class Fake:
-        def use(self, version):
-            pass
-
         def text_inputs(self, texts):
             return texts
 
         def run_text(self, inputs):
             return [[1.0]]
 
-    monkeypatch.setattr("catalog_search.encoder_process._encoder", Fake(), raising=False)
-    result = _encode("lamp", None, 1, "any")
+    monkeypatch.setattr("catalog_search.encoder_process._models", Models(None), raising=False)
+    monkeypatch.setattr(Models, "use", lambda self, version: Fake())
+    (result,) = _encode([Query("lamp", None, 1)], "any")
     assert result.started_ns["text_preprocess"] <= result.started_ns["text_inference"]
     assert set(result.started_ns) == set(result.seconds)
 

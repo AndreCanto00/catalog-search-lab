@@ -56,6 +56,7 @@ def main() -> None:
     ready = client.get("/readyz").raise_for_status().json()
     queries = [q for q in load_queries(Path("benchmark")) if q.split == "validation"]
     runs, stages = [], {}
+    rank_lists: dict[str, list[int]] = {}
     for name in ("text", "image", "fusion"):
         bodies: list[dict[str, Any]] = []
         for query in [q for q in queries if q.query_set == name][: options.requests]:
@@ -66,7 +67,10 @@ def main() -> None:
                 data = (options.images / query.image_path).read_bytes()
                 body["image_base64"] = base64.b64encode(data).decode()
             bodies.append(body)
+        expected = [q.product_id for q in queries if q.query_set == name][: options.requests]
+        right = {id(body): product for body, product in zip(bodies, expected, strict=True)}
         for concurrency in options.concurrency:
+            ranks: dict[int, int] = {}
             timings: defaultdict[str, list[float]] = defaultdict(list)
             statuses: defaultdict[int, int] = defaultdict(int)
             lock = threading.Lock()
@@ -76,8 +80,13 @@ def main() -> None:
                 timings: dict[str, list[float]] = timings,
                 statuses: dict[int, int] = statuses,
                 lock: threading.Lock = lock,
+                right: dict[int, str] = right,
+                ranks: dict[int, int] = ranks,
             ) -> None:
                 response = client.post("/v1/search", json=body)
+                found = [r["product_id"] for r in response.json().get("results", [])]
+                product = right[id(body)]
+                ranks[id(body)] = found.index(product) + 1 if product in found else 0
                 with lock:
                     statuses[response.status_code] += 1
                     for part in response.headers.get("server-timing", "").split(", "):
@@ -88,6 +97,8 @@ def main() -> None:
 
             result = load_test(call, bodies, concurrency)
             runs.append({"modality": name, **result, "statuses": dict(statuses)})
+            if concurrency == 1:
+                rank_lists[name] = [ranks[id(body)] for body in bodies]  # 0: not in the top 10
             print(runs[-1], flush=True)
             if concurrency == 1:
                 stages[name] = {
@@ -101,6 +112,11 @@ def main() -> None:
         "measured_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "load": runs,
         "stages_at_concurrency_1": stages,
+        "mrr@10": {
+            name: round(float(np.mean([1 / r if r else 0 for r in ranks])), 4)
+            for name, ranks in rank_lists.items()
+        },
+        "ranks": rank_lists,
         "resident_memory_mb": resident_mb(port) if port else None,
         "client_environment": environment(("httpx",)),
     }

@@ -31,7 +31,9 @@ def png(product, size=(8, 8)):
     return buffer.getvalue()
 
 
-def make_artifact(root, count=50, seed=0, name="Item", lexical=0.2, adapter=None, queries=None):
+def make_artifact(
+    root, count=50, seed=0, name="Item", lexical=0.2, adapter=None, queries=None, exported=None
+):
     """`queries` are the evaluation vectors; by default each query equals its product's vector."""
     items = [
         CatalogItem(
@@ -63,6 +65,7 @@ def make_artifact(root, count=50, seed=0, name="Item", lexical=0.2, adapter=None
             first_photo=np.frombuffer(png(0), np.uint8),
         ),
         adapter,
+        exported,
     )
 
 
