@@ -70,7 +70,8 @@ Checks: `make check test`.
 | --- | --- |
 | Benchmark, retrieval, service, demo | Done, measured locally |
 | Gemini and ADK query rewriting | Measured and kept offline. It raised MRR from 0.374 to 0.454 on 200 difficult queries, but 59% of calls failed and p50 was 9.5 s. [ADR 0003](docs/adr/0003-quality-workflow.md) |
-| Private Google Cloud deployment | Terraform, container and scripts are ready. **Not deployed yet.** |
+| Private Google Cloud deployment | Deployed, measured, rolled back under traffic and removed. A combined query took 710 ms at p50 on 4 vCPUs without a GPU; a cold start took 31 s. [Results](docs/BENCHMARK.md#cloud-service-performance) |
+| CI and deployment workflows | Written and linted. **They have never run**, because the repository is not on GitHub yet. |
 
 ## Documents
 
