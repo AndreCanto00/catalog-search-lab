@@ -259,6 +259,7 @@ locals {
     CATALOG_TELEMETRY_EXPORT = "true"
     CATALOG_ARTIFACT_DIR     = "/artifacts"
     CATALOG_MODEL_DEVICE     = "cpu"
+    CATALOG_MODEL_THREADS    = "4" # the container sees more cores than its limit of 4
   }
 }
 

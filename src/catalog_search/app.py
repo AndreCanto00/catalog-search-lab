@@ -71,7 +71,7 @@ def create_app(settings: Settings, service: SearchService | None = None) -> Fast
         if settings.database_url is None:
             raise RuntimeError("CATALOG_DATABASE_URL is required to serve")
         registry = Registry(settings.database_url.get_secret_value())
-        encoder = EncoderProcess(settings.model_device, settings.max_batch)
+        encoder = EncoderProcess(settings.model_device, settings.max_batch, settings.model_threads)
         app.state.service = SearchService(settings, registry, encoder)
         app.state.service.start()
         # A cold instance takes no requests until the model is loaded.

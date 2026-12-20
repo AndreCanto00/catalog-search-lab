@@ -1,3 +1,6 @@
+import subprocess
+import sys
+
 import pytest
 from pydantic import ValidationError
 
@@ -35,3 +38,11 @@ def test_cloud_accepts_complete_settings_and_hides_password(monkeypatch):
     monkeypatch.setenv("CATALOG_GCP_PROJECT", "example")
     monkeypatch.setenv("CATALOG_DATABASE_URL", "postgresql://u:hunter2@host/db")
     assert "hunter2" not in repr(Settings())
+
+
+def test_onnx_runtime_does_not_report_usage():
+    code = "import os, catalog_search.exported; print(os.environ['ORT_DISABLE_TELEMETRY'])"
+    result = subprocess.run(
+        [sys.executable, "-c", code], capture_output=True, text=True, check=True
+    )
+    assert result.stdout == "1\n"

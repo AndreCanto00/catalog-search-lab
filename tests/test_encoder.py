@@ -247,7 +247,7 @@ EXPORTED = Path(__file__).parents[1] / "artifacts/exported-int8"
 @pytest.mark.skipif(not EXPORTED.exists(), reason="run python -m catalog_search.export first")
 def test_exported_model_is_close_to_the_original_and_survives_a_restart():
     adapter = read_adapter(ADAPTER)
-    process = EncoderProcess("cpu")
+    process = EncoderProcess("cpu", threads=2)
     assert process.wait_ready(60)
     process.add_model("tuned", adapter)
     process.add_model("exported", ExportedFiles.inside(EXPORTED))
