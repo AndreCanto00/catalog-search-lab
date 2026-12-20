@@ -15,7 +15,8 @@ queries. The TF-IDF and color-histogram baseline reaches 40%.**
 | Title in another language | 0.078 | **0.362** | 0.717 |
 
 **Fine-tuning raises this further.** A LoRA adapter trained in 12 minutes on a laptop improved every query type on
-5,000 new test products, at the same model size and speed. It is evaluated but not in the service yet.
+5,000 new test products, at the same model size and speed. The local demo now uses it. The
+table above and the cloud measurements are from the original model.
 
 | Queries, second test split | Original recall@1 | Fine-tuned recall@1 |
 | --- | --- | --- |
@@ -53,9 +54,9 @@ flowchart LR
 - **Model choices with evidence.** Perception Encoder and DINOv2 were compared with SigLIP 2 and rejected. Training
   had its success rule committed before the first full run, and a fresh test split that was opened once.
   [All 11 experiments](docs/EXPERIMENTS.md), including the ones that failed, are in one table.
-- **Safe index changes.** Artifacts are immutable and addressed by content. Activation and rollback are
-  one database insert. Tests run both while other threads search, and each response comes from exactly
-  one version.
+- **Safe model changes.** Model, index and weights are one immutable release. The service switched to the fine-tuned
+  model and back during 1,796 searches: none failed and none mixed two versions. A gate compares ranking
+  with the active version and refuses a worse one. [ADR 0005](docs/adr/0005-model-and-index-release.md)
 - **Defined failure behavior.** Tests stop the real database, kill the model process, and damage index
   files. [The table](docs/SYSTEM_DESIGN.md#failure-behavior) lists what the client sees.
 - **Decisions with numbers.** Vector search is 0.3 ms of 23 ms, so there is no C++ or TensorRT here.
@@ -85,7 +86,7 @@ Checks: `make check test`.
 | --- | --- |
 | Benchmark, retrieval, service, demo | Done, measured locally |
 | Gemini and ADK query rewriting | Measured and kept offline. It raised MRR from 0.374 to 0.454 on 200 difficult queries, but 59% of calls failed and p50 was 9.5 s. [ADR 0003](docs/adr/0003-quality-workflow.md) |
-| Fine-tuned encoder | Trained, tested and [documented](docs/TRAINING.md). Not served yet: model and index must first become one release. [ADR 0004](docs/adr/0004-fine-tuned-encoder.md) |
+| Fine-tuned encoder | Trained, tested, [documented](docs/TRAINING.md) and served locally. Not deployed to the cloud |
 | Private Google Cloud deployment | Deployed, measured, rolled back under traffic and removed. A combined query took 710 ms at p50 on 4 vCPUs without a GPU; a cold start took 31 s. [Results](docs/BENCHMARK.md#cloud-service-performance) |
 | OpenTelemetry | Traces and metrics reach Cloud Trace and Cloud Monitoring, with one span per stage. Checked on Cloud Run: 183 searches, 183 traces. [Design](docs/SYSTEM_DESIGN.md#telemetry) |
 | CI and deployment workflows | Written and linted. **They have never run**, because the repository is not on GitHub yet. |
@@ -105,7 +106,8 @@ Checks: `make check test`.
 Decisions [0001](docs/adr/0001-prototype-audit.md),
 [0002](docs/adr/0002-encoder-index-and-fusion.md),
 [0003](docs/adr/0003-quality-workflow.md),
-[0004](docs/adr/0004-fine-tuned-encoder.md)
+[0004](docs/adr/0004-fine-tuned-encoder.md),
+[0005](docs/adr/0005-model-and-index-release.md)
 
 Product data and photos: [Amazon Berkeley Objects](https://registry.opendata.aws/amazon-berkeley-objects/),
 credit Amazon.com, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Full credits are in

@@ -2,7 +2,8 @@
 
 **Result.** Fine-tuning raised recall@1 for photo and title from 0.835 to 0.876 on 5,000 products that no earlier
 experiment had used. It also improved the three other query types, with no change in model size or speed. Training
-took 12 minutes on a laptop. The service does not use the tuned model yet: see [what is left](#what-is-left).
+took 12 minutes on a laptop. The service can now switch to the tuned model without
+a stop: see [in service](#in-service).
 
 The plan below was committed before the runs (`3730482`), the choice of model before the test (`abed05f`).
 
@@ -108,11 +109,11 @@ Merging did not change the output: the lowest cosine between both forms was 1.00
 - Exact search was used here. The service adds approximate search, which matched exact search within 0.001 in the
   [benchmark](BENCHMARK.md).
 
-## What is left
+## In service
 
-The service accepts only indexes made with the model that is fixed in its code. Putting the tuned model in service
-needs a release that carries model, index and weights as one unit, and a gate that compares its quality with the
-active version. [ADR 0004](adr/0004-fine-tuned-encoder.md) has the decision.
+The adapter, its index and its weights form one release. The release gate compared it with the original model, and the
+local demo serves it. [ADR 0005](adr/0005-model-and-index-release.md) has the design and the switch under load. It has
+not been deployed to the cloud.
 
 ## Reproduce
 

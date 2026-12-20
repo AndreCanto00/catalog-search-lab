@@ -15,6 +15,9 @@ Every number comes from the file in brackets. Remove the brackets before use.
   to 68.3% for photo queries and from 83.5% to 87.6% for photo and text on 5,000 unseen products, at unchanged
   latency; fixed the success rule before training and opened the test split once. [`results/training/test.json`,
   `docs/TRAINING.md`]
+- Built releases that carry model, index and ranking weights together, with a gate that refuses a candidate ranking
+  worse than the active version; switched models and rolled back during 1,796 searches with no failed or mixed
+  answer. [`results/release.json`, `docs/adr/0005-model-and-index-release.md`]
 
 ## Short description
 
@@ -29,5 +32,5 @@ errors and limitations.
   59% of the calls failed. The workflow is not part of the service.
 - Laptop latency as cloud latency: on Cloud Run a combined query took 710 ms at p50, not 23 ms. The
   service ran privately for about an hour and was then removed.
-- The fine-tuned model as deployed. It was evaluated offline; the service uses the original model.
+- The fine-tuned model in the cloud. It runs in the local service; the cloud deployment used the original model.
 - Production traffic or scale beyond 10,000 products.

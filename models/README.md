@@ -11,7 +11,7 @@
 | Result on 5,000 unseen products | Recall@1 for photo and title 0.835 to 0.876; photo 0.618 to 0.683 |
 | Speed | Same as the original once merged |
 | License of the base model | Apache 2.0 |
-| State | Evaluated offline. The search service still uses the original model. |
+| State | Served by the local demo. Not deployed to the cloud. |
 
 Do not assume it helps elsewhere. It was trained and tested on studio and listing photos of one marketplace, not
 on photos taken by customers, and its effect on tasks other than this search was not measured.

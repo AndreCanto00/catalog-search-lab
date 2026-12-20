@@ -13,7 +13,7 @@ MRR is the mean of 1 divided by the rank of the right product; higher is better.
 | 6 | Do inner layers of the model help? | Alone, no. To rerank the top 20, yes: +0.012 on photos | Open, needs compression and a latency test | [Photo errors](../experiments/photo_errors/README.md) |
 | 7 | Is Perception Encoder better? | **No.** Equal in English, much worse in other languages | Keep SigLIP 2 | [Encoders](../experiments/encoder_comparison/README.md) |
 | 8 | Does DINOv2 help with photos? | **No.** Far behind alone, almost nothing when added | Dropped | [Encoders](../experiments/encoder_comparison/README.md) |
-| 9 | Does training on the catalog help? | **Yes.** Recall@1 0.835 to 0.876 on new test products, same speed | Next model to release | [Training](TRAINING.md) |
+| 9 | Does training on the catalog help? | **Yes.** Recall@1 0.835 to 0.876 on new test products, same speed | Released, [ADR 0005](adr/0005-model-and-index-release.md) | [Training](TRAINING.md) |
 | 10 | Do batches of similar products train it better? | **No**, slightly worse overall | Keep random batches | [Training](TRAINING.md) |
 | 11 | Can it learn from two encoders at once? | **No**, it was already better than that teacher on photos | Dropped | [Training](TRAINING.md) |
 

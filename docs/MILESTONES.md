@@ -79,5 +79,5 @@ This is the authoritative task list for Claude. Execute in order unless a task i
 - [x] **M7.3** Compare once on the new test split. **Accept:** intervals on paired changes, slices, rule evaluated.
 - [x] **M7.4** Check speed and size of the tuned model.
 - [x] **M7.5** Document for reviewers: training report, experiment log, model card, ADR 0004.
-- [ ] **M7.6** Release model, index and weights as one unit, with a gate that compares quality with the active version. **Accept:** switch and rollback between two models under concurrent reads.
+- [x] **M7.6** Release model, index and weights as one unit, with a gate that compares quality with the active version. **Accept:** switch and rollback between two models under concurrent reads.
 - [ ] **M7.7** Measure faster CPU inference for the tuned model. **Accept:** latency, cold start and quality in one deployment.

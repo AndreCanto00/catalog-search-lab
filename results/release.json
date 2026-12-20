@@ -1,0 +1,70 @@
+{
+ "original": "9abf166595958543",
+ "tuned": "c255989271ecefdf",
+ "clients": 2,
+ "requests": 1796,
+ "failed_requests": 0,
+ "answers_that_match_neither_release": 0,
+ "answers_by_release": {
+  "9abf166595958543": 1072,
+  "c255989271ecefdf": 724
+ },
+ "queries_with_different_answers": 38,
+ "latency": {
+  "p50_ms": 40.178,
+  "p95_ms": 41.536,
+  "max_ms": 368.7
+ },
+ "events": {
+  "gate_and_activation_seconds": 4.33,
+  "activation_to_served_seconds": 2.19,
+  "promote_original_again": "Ranks worse than the active version for: photo, title, both, other_language",
+  "rollback_to_served_seconds": 3.11
+ },
+ "gate": {
+  "photo": {
+   "queries": 1000,
+   "active": 0.6194417013202217,
+   "candidate": 0.6910494232231685
+  },
+  "title": {
+   "queries": 1000,
+   "active": 0.7114772936026689,
+   "candidate": 0.7410936858899538
+  },
+  "both": {
+   "queries": 1000,
+   "active": 0.8502579478423216,
+   "candidate": 0.891272071739535
+  },
+  "other_language": {
+   "queries": 465,
+   "active": 0.42686802105933286,
+   "candidate": 0.47121468474809747
+  }
+ },
+ "resident_memory_mb": {
+  "original": {
+   "server": 330.0,
+   "children": 903.9
+  },
+  "both_models": {
+   "server": 497.0,
+   "children": 911.2
+  }
+ },
+ "environment": {
+  "processor": "Apple M4 Pro",
+  "logical_cpus": 12,
+  "memory_gb": 24.0,
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "python": "3.12.12",
+  "packages": {
+   "torch": "2.16.0",
+   "faiss-cpu": "1.16.1",
+   "uvicorn": "0.58.0"
+  },
+  "git_commit": "404da412e8affbdcb9fc67109479a821dd85a4e8",
+  "git_dirty": false
+ }
+}

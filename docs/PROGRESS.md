@@ -53,6 +53,7 @@ Claude: append one entry per completed task with task ID, commit, command/check,
 | M7.3 One test on v2 | see log | `results/training/test.json` | Photo and title recall@1 0.835 to 0.876. Both conditions of the rule hold. The small `title_in_description` slice lost 0.023 MRR. |
 | M7.4 Speed | see log | `experiments/encoder_comparison/tuned_speed.json` | Same number of parameters, same CPU time. |
 | M7.5 Documents | see log | Every number compared with its result file | `docs/TRAINING.md`, `docs/EXPERIMENTS.md`, ADR 0004, model card, README, application texts. |
+| M7.6 Model and index as one release | 404da41 | `tests/test_release.py`, `tests/test_service.py`, `results/release.json`, Linux container check | 1,796 searches during a switch and a rollback with real models: 0 failed, 0 mixed. The gate refused the original model over the tuned one. First threshold for the model check, 0.999, was too loose for some titles; measured and set to 0.99999. |
 
 ## Commit identifiers
 
