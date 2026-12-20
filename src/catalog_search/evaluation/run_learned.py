@@ -20,7 +20,13 @@ from catalog_search.data.queries import freeze_queries, load_queries
 from catalog_search.data.schema import Query
 from catalog_search.engine import Engine
 from catalog_search.evaluation.harness import environment, percentiles
-from catalog_search.evaluation.metrics import DEPTH, rank_of, report, summarize
+from catalog_search.evaluation.metrics import (
+    DEPTH,
+    rank_of,
+    ranks_from_scores,
+    report,
+    summarize,
+)
 from catalog_search.model import MODEL_VERSION, embedding_dir
 from catalog_search.ranking import Weights, fuse
 from catalog_search.vectors import build_hnsw, exact_search, overlap
@@ -28,15 +34,6 @@ from catalog_search.vectors import build_hnsw, exact_search, overlap
 IMAGE_WEIGHTS = [round(w, 1) for w in np.arange(0.1, 1.0, 0.1)]
 LEXICAL_WEIGHTS = [0.0, 0.05, 0.1, 0.2, 0.3, 0.5, 1.0]
 EF_SEARCH = [16, 32, 64, 128, 256]
-
-
-def ranks_from_scores(scores: np.ndarray, relevant: np.ndarray) -> np.ndarray:
-    """Rank of the relevant column per row; ties go to the lower column, as in exact_search."""
-    target = np.take_along_axis(scores, relevant[:, None], axis=1)
-    columns = np.arange(scores.shape[1])
-    ahead = (scores > target) | ((scores == target) & (columns < relevant[:, None]))
-    ranks = ahead.sum(axis=1) + 1
-    return np.where(ranks <= DEPTH, ranks, 0)
 
 
 def mrr(ranks: np.ndarray) -> float:
