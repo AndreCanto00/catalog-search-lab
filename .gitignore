@@ -1,0 +1,17 @@
+.index/
+.venv/
+__pycache__/
+*.egg-info/
+.DS_Store
+.env
+.env.*
+!.env.example
+data/
+artifacts/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.terraform/
+*.tfstate*
+*.tfvars
+!*.example.tfvars
