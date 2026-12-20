@@ -1,6 +1,8 @@
 """Run the full service locally with one command: private PostgreSQL, index build, API."""
 
 import argparse
+import signal
+import sys
 from pathlib import Path
 
 import pgserver
@@ -19,6 +21,8 @@ def main() -> None:
     parser.add_argument("--port", type=int, default=8000)
     options = parser.parse_args()
     settings = Settings()
+    # uvicorn re-raises SIGTERM after its shutdown; exit normally so that PostgreSQL stops too.
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
     server = pgserver.get_server(  # type: ignore[attr-defined]
         settings.artifact_dir.resolve() / "demo-postgres"
     )
