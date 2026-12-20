@@ -1,0 +1,70 @@
+{
+ "base_model": "google/siglip2-base-patch16-224@75de2d55ec2d",
+ "config": {
+  "name": "same_type_teacher",
+  "same_type": true,
+  "teacher_weight": 1.0,
+  "epochs": 3,
+  "batch": 64,
+  "learning_rate": 0.0001,
+  "rank": 16,
+  "layers": 6,
+  "seed": 0
+ },
+ "training_products": 8246,
+ "learned_parameters": 589824,
+ "adapter_sha256": "928e1f764d8914bf2810db37e04f4f54d42376c659bb1aca399fd898bc93805e",
+ "history": [
+  {
+   "epoch": 1,
+   "loss": 1.2708,
+   "train_seconds": 248,
+   "validation_mrr": {
+    "image": 0.7728,
+    "text": 0.8468,
+    "text_multilingual": 0.6168,
+    "fusion": 0.9426,
+    "mean": 0.7948
+   }
+  },
+  {
+   "epoch": 2,
+   "loss": 0.8308,
+   "train_seconds": 253,
+   "validation_mrr": {
+    "image": 0.7776,
+    "text": 0.8527,
+    "text_multilingual": 0.6342,
+    "fusion": 0.9421,
+    "mean": 0.8016
+   }
+  },
+  {
+   "epoch": 3,
+   "loss": 0.7637,
+   "train_seconds": 253,
+   "validation_mrr": {
+    "image": 0.7793,
+    "text": 0.8533,
+    "text_multilingual": 0.6357,
+    "fusion": 0.9412,
+    "mean": 0.8024
+   }
+  }
+ ],
+ "environment": {
+  "processor": "Apple M4 Pro",
+  "logical_cpus": 12,
+  "memory_gb": 24.0,
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "python": "3.12.12",
+  "packages": {
+   "numpy": "2.5.5",
+   "torch": "2.16.0",
+   "transformers": "5.27.1",
+   "peft": "0.22.0"
+  },
+  "git_commit": "5c6d1c2caf3104d42bd1fca7159fc96bd9135c68",
+  "git_dirty": false
+ }
+}

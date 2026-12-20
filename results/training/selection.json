@@ -1,0 +1,44 @@
+{
+ "run": "random",
+ "epoch": 3,
+ "validation_mrr": {
+  "image": 0.7979,
+  "text": 0.8491,
+  "text_multilingual": 0.6324,
+  "fusion": 0.942,
+  "mean": 0.8054
+ },
+ "weights": {
+  "image": 0.4,
+  "lexical": 0.05
+ },
+ "served_model_validation_mrr": {
+  "image": 0.7297,
+  "text": 0.8121,
+  "text_multilingual": 0.5432,
+  "fusion": 0.9282,
+  "mean": 0.7533
+ },
+ "validation_mrr_with_new_weights": {
+  "image": 0.7979,
+  "text": 0.8422,
+  "text_multilingual": 0.6223,
+  "fusion": 0.9551,
+  "mean": 0.8044
+ },
+ "environment": {
+  "processor": "Apple M4 Pro",
+  "logical_cpus": 12,
+  "memory_gb": 24.0,
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "python": "3.12.12",
+  "packages": {
+   "numpy": "2.5.5",
+   "torch": "2.16.0",
+   "transformers": "5.27.1",
+   "peft": "0.22.0"
+  },
+  "git_commit": "5c6d1c2caf3104d42bd1fca7159fc96bd9135c68",
+  "git_dirty": false
+ }
+}
