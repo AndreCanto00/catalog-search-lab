@@ -3,23 +3,22 @@
 Ceiling: 20 EUR per month. Budget alerts are set on 15 EUR, at 25, 50, 90 and 100 percent. Alerts do
 not stop spending, so the plan below keeps billable resources alive only during tests.
 
-Prices were read on 2026-12-20 and are in USD. Those marked *unconfirmed* come from search results or
-third-party lists, because the official page did not show the regional value. Check them in the
-pricing calculator before leaving anything running.
+Prices are in USD, read on 2026-12-20 from the Cloud Billing catalog API for europe-west1. The Gemini
+price comes from its pricing page.
 
 | Resource | Assumed price | One test day | Left running for a month |
 | --- | --- | --- | --- |
-| Cloud SQL `db-f1-micro`, europe-west1 | $0.018 per hour (*unconfirmed*; another list says about $8 per month) | $0.14 for 8 hours | $13 |
-| Cloud SQL disk, 10 GB HDD | About $0.10 per GB-month (*assumption*) | $0.03 | $1 |
-| Cloud Run, 4 vCPU and 4 GiB, billed per request, at most 1 instance | $0.000024 per vCPU-second, $0.0000025 per GiB-second (*unconfirmed for this region*) | $0.38 for 1 busy hour, before the free tier | $0 when idle |
-| Artifact Registry, about 3 GB | $0.10 per GB-month (*assumption*) | $0.01 | $0.30 |
+| Cloud SQL `db-f1-micro` | $0.0105 per hour, plus up to $0.01 per hour for its IP address | $0.16 for 8 hours | $15 |
+| Cloud SQL disk, 10 GB HDD | $0.09 per GiB-month | $0.03 | $1 |
+| Cloud Run, 4 vCPU and 4 GiB, billed per request, at most 1 instance | $0.000024 per vCPU-second, $0.0000025 per GiB-second | $0.38 for 1 busy hour | $0 when idle |
+| Artifact Registry, about 3 GB | $0.10 per GiB-month after 0.5 GiB | $0.01 | $0.25 |
 | Cloud Storage, under 0.1 GB | Under $0.01 | $0 | $0.01 |
-| Secret Manager, 1 version | Under $0.10 | $0 | $0.10 |
-| Cloud Build, about 15 minutes per image | Free tier expected (*assumption*) | $0 | $0 |
-| Gemini 3.8 Flash, 300 calls | $0.825 input and $4.125 output per million tokens, outside the global endpoint, until 2026-12-31 | Under $1 at 400 input and 500 output tokens per call | $0 |
+| Secret Manager, 1 version | 6 versions free, then $0.06 each per month | $0 | $0 |
+| Cloud Build, 6 minutes per image on 2 vCPUs | 2,500 minutes free per month, then $0.006 | $0 | $0 |
+| Gemini 3.8 Flash | $0.825 input and $4.125 output per million tokens, outside the global endpoint, until 2026-12-31 | $0.11 for all runs, from reported tokens | $0 |
 
 Estimate for one test day: under $2. Estimate if everything stays up and idle for a month: about
-$15, most of it Cloud SQL. The worst case for Cloud Run is one instance busy all month, about $275.
+$17, most of it Cloud SQL. That is close to the ceiling, so remove it after the tests. The worst case for Cloud Run is one instance busy all month, about $275.
 IAM keeps the service private, but this case shows why it must be removed after the tests.
 
 ## Cleanup
