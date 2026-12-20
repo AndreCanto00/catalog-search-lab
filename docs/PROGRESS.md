@@ -27,7 +27,6 @@ Claude: append one entry per completed task with task ID, commit, command/check,
 | Correction | 6a604f2 | `make data` in a fresh clone failed | The ignore rule `data/` also excluded `src/catalog_search/data/`, so commits from the benchmark up to `6a604f2` did not contain that package, and `git_dirty: false` in the first result files was wrong. All result files were then generated again from a clean clone of `6a604f2`. Quality numbers were identical and the index artifact had the same version, `2b29d2c4539a1061`. The commits named above for M1 and M2 need `6a604f2` to run. |
 | M4.1, M4.3 | see log | `docs/QUALITY_WORKFLOW.md`, `benchmark/hard_queries.json` | Contract documented. Holdout has 200 test queries; recall@1 is 0.218 for flagged and 0.715 for other test text queries. |
 | M4.2 | see log | `pytest tests/test_quality_agent.py` | 10 pass with a simulated model: valid, malformed, failing and slow output. |
-| M4.4, M4.5 | - | Not run | Blocked: no Google credentials in the isolated configuration. |
 | M5.1 | - | `gcloud projects describe ml-1-518312`, read only | Owner created the project on 2026-12-20; it is active and billing is enabled. Open: log in to the isolated configuration so that `guard.sh` passes. No resource created. |
 | M5.2 | - | `docs/COSTS.md` | Worksheet and cleanup plan written. Open: budget alerts, and some prices are unconfirmed. |
 | M5.3 | see log | `terraform fmt`, `terraform validate` | Valid. Open: a reviewed plan against the project. |
@@ -36,3 +35,8 @@ Claude: append one entry per completed task with task ID, commit, command/check,
 | M6.1, M6.5 | see log | Numbers compared with `results/` | README and application texts use only measured values and name what is not measured. |
 | M6.2 | see log | Clone, `make setup check test data`, then the demo command | 94 tests pass; data preparation took 7 min 11 s with the model already cached. |
 | M6.2a | see log | `docs/DEMO_DESIGN.md`, checks in headless Chrome | Pass. Screen reader, Safari and Firefox were not checked. |
+| M4.4 | c5a83b0, then see log | `run_agent` on validation, weights committed, then test once | MRR 0.374 to 0.454 on 200 queries; 118 calls failed (quota and time limit); p95 15.1 s. The test was not repeated. |
+| M4.5 | see log | `docs/adr/0003-quality-workflow.md` | Workflow stays offline. |
+| M5.1 | see log | `infra/gcp/guard.sh` | Pass: personal account, project `ml-1-518312`. The project had no buckets before. |
+| M5.2 | see log | `gcloud billing budgets list` | Budget of 15 EUR active, alerts at 25, 50, 90 and 100 percent, and on a forecast of 100 percent. |
+| M5.3 | see log | Two plans read and applied: 15 resources, then 4 | The first apply failed because the IAM API was not in the list. Added, applied again. |

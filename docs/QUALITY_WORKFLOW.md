@@ -1,7 +1,7 @@
 # Gemini and ADK quality workflow
 
-State: implemented and tested with a simulated model. Not yet run with Gemini, so its effect is
-unknown. It runs offline and is not connected to the search service.
+State: measured once on the test holdout. [ADR 0003](adr/0003-quality-workflow.md) has the results and
+the decision to keep it offline. It is not connected to the search service.
 
 ## Contract
 
@@ -29,6 +29,8 @@ but it does find hard queries: recall@1 on test is 0.218 for flagged queries and
 chosen by a seeded hash. Validation is for the prompt and the merge weight. Test is for one final run.
 
 ## Run the measurement
+
+The test holdout has been used. Running it again reproduces the method; it is not new evidence.
 
 This sends product titles to Vertex AI in the dedicated project and costs under $1.
 

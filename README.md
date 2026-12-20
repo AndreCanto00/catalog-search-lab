@@ -69,7 +69,7 @@ Checks: `make check test`.
 | Part | State |
 | --- | --- |
 | Benchmark, retrieval, service, demo | Done, measured locally |
-| Gemini and ADK query rewriting | Built and tested with a simulated model. **Not measured yet**, so there is no quality claim. |
+| Gemini and ADK query rewriting | Measured and kept offline. It raised MRR from 0.374 to 0.454 on 200 difficult queries, but 59% of calls failed and p50 was 9.5 s. [ADR 0003](docs/adr/0003-quality-workflow.md) |
 | Private Google Cloud deployment | Terraform, container and scripts are ready. **Not deployed yet.** |
 
 ## Documents
@@ -82,7 +82,8 @@ Checks: `make check test`.
 [Demo design](docs/DEMO_DESIGN.md) ·
 [Walkthrough](docs/WALKTHROUGH.md) ·
 Decisions [0001](docs/adr/0001-prototype-audit.md),
-[0002](docs/adr/0002-encoder-index-and-fusion.md)
+[0002](docs/adr/0002-encoder-index-and-fusion.md),
+[0003](docs/adr/0003-quality-workflow.md)
 
 Product data and photos: [Amazon Berkeley Objects](https://registry.opendata.aws/amazon-berkeley-objects/),
 credit Amazon.com, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Full credits are in
