@@ -200,7 +200,11 @@ def test_server_with_a_damaged_active_release_takes_no_traffic(stack):
     assert stack.get("/startupz").status_code == 503
 
 
-def test_first_deployment_starts_without_a_release_but_is_not_ready(stack):
+@pytest.mark.parametrize("migrated", [True, False])
+def test_first_deployment_starts_without_a_release_but_is_not_ready(stack, migrated):
+    if not migrated:  # the operator job creates the tables, and it can run after the service starts
+        with stack.registry.pool.connection() as connection:
+            connection.execute("DROP SCHEMA public CASCADE; CREATE SCHEMA public")
     stack.service.start()
     assert stack.get("/startupz").status_code == 200
     assert stack.get("/healthz").status_code == 200
