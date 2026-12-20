@@ -17,7 +17,7 @@ snapshot_download(MODEL_ID, revision=MODEL_REVISION)"
 FROM python:3.12-slim-bookworm
 RUN useradd --system --uid 10001 app
 ENV HF_HOME=/models HF_HUB_OFFLINE=1 PYTHONUNBUFFERED=1 PATH=/app/.venv/bin:$PATH
-COPY --from=model /models /models
+COPY --from=model --chown=app /models /models
 COPY --from=build /app/.venv /app/.venv
 USER app
 WORKDIR /tmp
