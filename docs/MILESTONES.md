@@ -4,11 +4,11 @@ This is the authoritative task list for Claude. Execute in order unless a task i
 
 ## M0 — Audit and establish engineering baseline
 
-- [ ] **M0.1** Inventory current files and run existing tests and CLI smoke command. **Accept:** actual outputs and limitations recorded.
-- [ ] **M0.2** Review the prototype for correctness, concurrency, error handling and security. **Accept:** issues ranked with keep/refactor/replace decisions in ADR 0001.
-- [ ] **M0.3** Establish package layout, dependency lock, format/lint/type-check commands and a single local setup command. **Accept:** clean checkout setup works.
-- [ ] **M0.4** Add CI that runs deterministic unit tests and static checks without cloud secrets. **Accept:** workflow and local equivalents pass.
-- [ ] **M0.5** Define configuration schema and separate local, test and cloud settings. **Accept:** invalid settings fail early; no secrets in Git.
+- [x] **M0.1** Inventory current files and run existing tests and CLI smoke command. **Accept:** actual outputs and limitations recorded.
+- [x] **M0.2** Review the prototype for correctness, concurrency, error handling and security. **Accept:** issues ranked with keep/refactor/replace decisions in ADR 0001.
+- [x] **M0.3** Establish package layout, dependency lock, format/lint/type-check commands and a single local setup command. **Accept:** clean checkout setup works.
+- [x] **M0.4** Add CI that runs deterministic unit tests and static checks without cloud secrets. **Accept:** workflow and local equivalents pass.
+- [x] **M0.5** Define configuration schema and separate local, test and cloud settings. **Accept:** invalid settings fail early; no secrets in Git.
 
 ## M1 — Data contract and reproducible benchmark
 
