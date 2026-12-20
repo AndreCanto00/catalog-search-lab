@@ -6,6 +6,9 @@ const photo = $("#photo");
 const status = $("#status");
 const problem = $("#problem");
 const results = $("#results");
+const slot = $("#slot");
+const bench = $("#bench");
+const match = $("#match");
 
 const STEPS = {
   image_decode: "Open photo",
@@ -38,7 +41,29 @@ function setPhoto(file) {
   const transfer = new DataTransfer();
   if (file) transfer.items.add(file);
   photo.files = transfer.files;
+  showPhoto();
+}
+
+function showPhoto() {
+  const file = photo.files[0];
+  if (photoUrl) URL.revokeObjectURL(photoUrl);
+  photoUrl = file ? URL.createObjectURL(file) : null;
+  $("img, p", slot)?.remove();
+  if (file) slot.prepend(picture(photoUrl, "Your photo", "This photo can't be shown"));
+  slot.classList.toggle("empty", !file);
   $("#remove-photo").hidden = !file;
+}
+
+/** Back to the first screen: no match, examples again. */
+function clearResults() {
+  $("#match-print").className = "print empty";
+  $("#match-print").replaceChildren(element("p", { textContent: "The closest product appears here" }));
+  match.hidden = $("#rail").hidden = results.hidden = true;
+  $("#examples").hidden = false;
+}
+
+function setBusy(busy) {
+  for (const part of [bench, results]) part.setAttribute("aria-busy", busy);
 }
 
 /** Return the photo as JPEG at 512 px. The model reads 224 px, so nothing useful is lost. */
@@ -83,7 +108,7 @@ async function search() {
   pending?.abort();
   const controller = (pending = new AbortController());
   problem.hidden = true;
-  results.setAttribute("aria-busy", "true");
+  setBusy(true);
   status.textContent = "Searching…";
   try {
     const body = { top_k: 10 };
@@ -108,33 +133,30 @@ async function search() {
   } catch (error) {
     if (error.name === "AbortError") return;
     status.textContent = "";
-    results.hidden = true;
+    clearResults();
     $("p", problem).textContent = error.message;
     problem.hidden = false;
   } finally {
     if (pending === controller) {
       pending = null;
-      results.removeAttribute("aria-busy");
+      setBusy(false);
     }
   }
 }
 
 function show(data, words, file, elapsed, timing) {
-  $("#examples").hidden = true;
   if (!data.results.length) {
-    results.hidden = true;
+    clearResults();
     status.textContent = "No products match. Try fewer words or add a photo.";
     return;
   }
-  if (photoUrl) URL.revokeObjectURL(photoUrl);
-  photoUrl = file ? URL.createObjectURL(file) : null;
-  $("#query .print").replaceChildren(
-    photoUrl ? picture(photoUrl, "Your photo", "Photo") : element("p", { textContent: words }),
-  );
-  $("#query span").textContent = photoUrl && words ? words : "";
+  const fromExample = $("#examples").contains(document.activeElement);
+  $("#examples").hidden = true;
   $("#degraded").hidden = !data.degraded.length;
+  match.hidden = $("#rail").hidden = false;
 
-  const frames = data.results.map((product, index) => frame(product, index + 1, Boolean(words)));
+  const scores = data.results.map((product) => product.score);
+  const frames = data.results.map((product, index) => frame(product, index + 1, scores, Boolean(words)));
   $("#sheet").replaceChildren(...frames.map((item) => item.node));
   frames[0].select();
 
@@ -150,11 +172,34 @@ function show(data, words, file, elapsed, timing) {
   $("#versions").textContent = `Index ${data.index_version}. Model ${data.model_version}.`;
   status.textContent = `${data.results.length} matches found.`;
   results.hidden = false;
-  $("#results-title").focus({ preventScroll: true });
-  results.scrollIntoView({ block: "start" });
+  if (fromExample) $("h2", match).focus({ preventScroll: true }); // its button is gone
+  bench.scrollIntoView({ block: "nearest" });
 }
 
-function frame(product, rank, hasWords) {
+/** Draw every match at its similarity, with the compared one marked, and say the gap in words. */
+function drawScale(scores, rank) {
+  const [high, low] = [scores[0], scores.at(-1)];
+  const place = (score) => `${high > low ? 2 + (96 * (score - low)) / (high - low) : 50}%`;
+  const strokes = scores.map((score, index) => {
+    const stroke = element("i", { className: index + 1 === rank ? "now" : "" });
+    stroke.style.left = place(score);
+    return stroke;
+  });
+  const number = element("b", { textContent: rank });
+  number.style.left = place(scores[rank - 1]);
+  $("#rail .ticks").replaceChildren(...strokes, number);
+  $("#rail .low").textContent = low.toFixed(2);
+  $("#rail .high").textContent = high.toFixed(2);
+  const gap = (a, b) => {
+    const size = scores[a] - scores[b];
+    return size < 0.005 ? "less than 0.01" : size.toFixed(2);
+  };
+  $("#gap").textContent =
+    rank > 1 ? `Match ${rank} is ${gap(0, rank - 1)} behind the best match.`
+    : scores.length > 1 ? `The best match is ${gap(0, 1)} ahead of the next one.` : "";
+}
+
+function frame(product, rank, scores, hasWords) {
   const name = product.title ?? `Product ${product.product_id}`;
   const print = () => {
     const box = element("div", { className: "print" });
@@ -163,18 +208,9 @@ function frame(product, rank, hasWords) {
       : element("p", { textContent: name }));
     return box;
   };
-  const ring = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  ring.setAttribute("viewBox", "0 0 100 100");
-  ring.setAttribute("class", "ring");
-  ring.setAttribute("aria-hidden", "true");
-  const stroke = document.createElementNS(ring.namespaceURI, "path");
-  stroke.setAttribute("pathLength", "1");
-  stroke.setAttribute("d", "M78 12C55-2 18 3 6 34c-12 32 8 60 42 62 33 2 52-25 47-54C91 18 70 5 44 6");
-  ring.append(stroke);
-
   const shown = element("span", { className: "shown" });
   const button = element("button", { type: "button" },
-    element("span", { className: "rank", textContent: rank }), print(), ring,
+    element("span", { className: "rank", textContent: rank }), print(),
     element("span", { className: "name", textContent: name }), shown);
 
   function select() {
@@ -184,10 +220,13 @@ function frame(product, rank, hasWords) {
     }
     button.setAttribute("aria-pressed", "true");
     shown.textContent = "Comparing";
-    $("#match .print").replaceWith(print());
-    $("#match strong").textContent = rank === 1 ? "Best match" : `Match ${rank}`;
-    $("#match span").textContent = name;
-    $("#match dl").replaceChildren(
+    const large = print();
+    large.id = "match-print";
+    $("#match-print").replaceWith(large);
+    $("h2", match).textContent = rank === 1 ? "Best match" : `Match ${rank}`;
+    $(".name", match).textContent = name;
+    drawScale(scores, rank);
+    $("dl", match).replaceChildren(
       ...[["Looks and meaning", product.components.vector], ["Shared words", product.components.lexical]]
         .slice(0, hasWords ? 2 : 1)
         .flatMap(([term, value]) => [
@@ -196,14 +235,25 @@ function frame(product, rank, hasWords) {
         ]),
     );
   }
-  button.addEventListener("click", select);
+  button.addEventListener("click", () => {
+    select();
+    status.textContent = `Comparing match ${rank}: ${name}`;
+    bench.scrollIntoView({ block: "nearest" });
+  });
   return { node: element("li", {}, button), select };
 }
 
-photo.addEventListener("change", () => ($("#remove-photo").hidden = !photo.files.length));
+photo.addEventListener("change", () => {
+  showPhoto();
+  if (photo.files.length) search();
+});
 $("#remove-photo").addEventListener("click", () => {
   setPhoto(null);
   photo.focus();
+  if (text.value.trim()) return search();
+  pending?.abort();
+  clearResults();
+  status.textContent = "Photo removed.";
 });
 form.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -254,13 +304,12 @@ async function example({ words = "", image }) {
 const examples = await fetch("/static/examples.json").then((response) => response.json());
 $("#examples ul").replaceChildren(
   ...examples.map((item) => {
-    const button = element("button", { type: "button", className: item.image ? "" : "words" });
-    if (item.image) {
-      const box = element("div", { className: "print" });
-      box.append(picture(`/images/${item.image}`, "", "Photo"));
-      button.append(box);
-    }
-    button.append(element("span", { textContent: item.label }));
+    const button = element("button", { type: "button" });
+    const box = element("div", { className: "print" });
+    box.append(item.image
+      ? picture(`/images/${item.image}`, "", "Photo")
+      : element("p", { textContent: item.words }));
+    button.append(box, element("span", { textContent: item.label }));
     button.addEventListener("click", () => example(item));
     return element("li", {}, button);
   }),

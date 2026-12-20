@@ -58,6 +58,7 @@ Claude: append one entry per completed task with task ID, commit, command/check,
 | M8.1 Startup readiness | see log | `tests/test_service.py`; three starts with the real model and index; `terraform fmt` | 122 tests pass. Normal start: admitted after 8.6 s, first search 200. First deployment: admitted after 7.6 s, not ready, search 503. Database outage: refused until the database returned, then admitted and first search 200. The new probe has not run on Cloud Run. |
 | M8.2 Model monitoring | d6b4ea1 | `results/monitoring.json`, `results/language.json`, `tests/test_service.py`, `tests/test_language.py`, `tests/test_telemetry.py` | 137 tests pass. Three simulated changes raise an alert, normal traffic does not. A test checks that metrics hold no query text. The alert queries for Google Cloud have not run there. |
 | M8.3 Several photos per product | see log | `benchmark/v3`, `tests/test_benchmark.py`, `experiments/gallery_photos/` | Rule committed before the results. No variant passes: photo MRR 0.798 to 0.704 with all photos. Cause checked: the model matches the kind of shot. The index keeps one photo. |
+| M8.5 New demo design | see log | `docs/DEMO_DESIGN.md`; scripted checks and screenshots in headless Chrome; `make check` tests | Pass: keyboard, contrast, four screen widths, 200% text and nine error or empty states. 148 tests pass. Screen reader, Safari and Firefox were not checked. |
 
 ## Commit identifiers
 
