@@ -4,9 +4,12 @@ Layout of artifacts/index-<version>/:
   metadata.json   schema, model and dataset identity, parameters and SHA-256 of each file
   index.faiss     HNSW graph with the gallery vectors
   products.jsonl  one product per index row
-  probes.npz      query vectors with the product each must return, used as a release gate
+  probes.npz      query vectors with the product each must return, to find a damaged index
+  evaluation.npz  labeled queries embedded with this model, to compare quality between releases
+  adapter.safetensors  change to the base model; absent when the index uses the base model
 
-The version is the SHA-256 prefix of metadata.json, so it covers the content of every file.
+The version is the SHA-256 prefix of metadata.json, so it covers the content of every file. It
+therefore names the model, the index and the fusion weights together.
 """
 
 import hashlib
@@ -22,7 +25,7 @@ import numpy as np
 import numpy.typing as npt
 from pydantic import BaseModel, ConfigDict, ValidationError
 
-from catalog_search.model import DIMENSION, MODEL_VERSION
+from catalog_search.model import DIMENSION, model_version
 from catalog_search.ranking import Weights
 from catalog_search.vectors import (
     HNSW_EF_CONSTRUCTION,
@@ -32,7 +35,8 @@ from catalog_search.vectors import (
 )
 
 SCHEMA_VERSION = 1
-FILES = ("index.faiss", "products.jsonl", "probes.npz")
+FILES = {"index.faiss", "products.jsonl", "probes.npz"}
+OPTIONAL_FILES = {"evaluation.npz", "adapter.safetensors"}
 
 Vectors = npt.NDArray[np.float32]
 
@@ -65,6 +69,19 @@ class Metadata(BaseModel):
 
 
 @dataclass(frozen=True)
+class Evaluation:
+    """Labeled queries of some catalog products. Rows of all fields belong together."""
+
+    product_ids: npt.NDArray[np.str_]
+    titles: npt.NDArray[np.str_]
+    titles_other: npt.NDArray[np.str_]  # empty when the product has no other title
+    title_vectors: Vectors
+    title_other_vectors: Vectors
+    photo_vectors: Vectors
+    first_photo: npt.NDArray[np.uint8]  # bytes of the photo in row 0, to check the model itself
+
+
+@dataclass(frozen=True)
 class Artifact:
     version: str
     metadata: Metadata
@@ -72,6 +89,8 @@ class Artifact:
     index: Any
     probe_vectors: Vectors
     probe_ids: list[str]
+    evaluation: Evaluation | None = None
+    adapter: bytes | None = None
 
 
 def file_sha256(path: Path) -> str:
@@ -93,6 +112,8 @@ def build_artifact(
     dataset_sha256: str,
     probe_vectors: Vectors,
     probe_ids: list[str],
+    evaluation: Evaluation | None = None,
+    adapter: bytes | None = None,
 ) -> str:
     """Write a complete artifact, then publish it with one directory rename."""
     if len(items) != len(gallery) or not items:
@@ -107,9 +128,13 @@ def build_artifact(
         faiss.write_index(build_hnsw(gallery), str(staging / "index.faiss"))
         (staging / "products.jsonl").write_text("".join(i.model_dump_json() + "\n" for i in items))
         np.savez(staging / "probes.npz", vectors=probe_vectors, ids=np.array(probe_ids))
+        if evaluation is not None:
+            np.savez(staging / "evaluation.npz", **vars(evaluation))
+        if adapter is not None:
+            (staging / "adapter.safetensors").write_bytes(adapter)
         metadata = Metadata(
             schema_version=SCHEMA_VERSION,
-            model_version=MODEL_VERSION,
+            model_version=model_version(adapter),
             dimension=gallery.shape[1],
             dataset_sha256=dataset_sha256,
             records=len(items),
@@ -121,7 +146,7 @@ def build_artifact(
                 "ef_search": HNSW_EF_SEARCH,
             },
             weights={"image": weights.image, "lexical": weights.lexical},
-            files={name: file_sha256(staging / name) for name in FILES},
+            files={path.name: file_sha256(path) for path in sorted(staging.iterdir())},
         )
         data = metadata.model_dump_json(indent=1).encode()
         (staging / "metadata.json").write_bytes(data)
@@ -145,20 +170,29 @@ def load_artifact(root: Path, version: str) -> Artifact:
         metadata = Metadata.model_validate_json(data)
         if metadata.schema_version != SCHEMA_VERSION:
             raise InvalidArtifactError(f"Unsupported schema version {metadata.schema_version}")
-        if metadata.model_version != MODEL_VERSION or metadata.dimension != DIMENSION:
-            raise InvalidArtifactError(f"Index was built for model {metadata.model_version}")
-        if set(metadata.files) != set(FILES):
+        if not set(metadata.files) >= FILES or set(metadata.files) - FILES - OPTIONAL_FILES:
             raise InvalidArtifactError("Unexpected file list")
         for name, digest in metadata.files.items():
             if file_sha256(path / name) != digest:
                 raise InvalidArtifactError(f"{name} does not match its checksum")
+        adapter = None
+        if "adapter.safetensors" in metadata.files:
+            adapter = (path / "adapter.safetensors").read_bytes()
+        if metadata.model_version != model_version(adapter) or metadata.dimension != DIMENSION:
+            raise InvalidArtifactError(f"Index was built for model {metadata.model_version}")
+        evaluation = None
+        if "evaluation.npz" in metadata.files:
+            with np.load(path / "evaluation.npz", allow_pickle=False) as saved:
+                evaluation = Evaluation(**saved)
+        elif adapter is not None:
+            raise InvalidArtifactError("An adapted model needs evaluation queries")
         index = faiss.read_index(str(path / "index.faiss"))
         with (path / "products.jsonl").open() as lines:
             items = [CatalogItem.model_validate_json(line) for line in lines]
         with np.load(path / "probes.npz", allow_pickle=False) as probes:
             probe_vectors, probe_ids = probes["vectors"], probes["ids"].tolist()
-    except (OSError, ValidationError, RuntimeError) as error:
+    except (OSError, ValidationError, RuntimeError, TypeError) as error:
         raise InvalidArtifactError(f"Cannot read artifact {version}") from error
     if not index.ntotal == len(items) == metadata.records or index.d != metadata.dimension:
         raise InvalidArtifactError("Record counts or dimensions disagree")
-    return Artifact(version, metadata, items, index, probe_vectors, probe_ids)
+    return Artifact(version, metadata, items, index, probe_vectors, probe_ids, evaluation, adapter)

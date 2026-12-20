@@ -1,6 +1,6 @@
-"""SigLIP 2 text and image embeddings with a pinned checkpoint."""
+"""SigLIP 2 text and image embeddings with a pinned checkpoint and optional LoRA adapters."""
 
-from collections.abc import Iterable, Iterator, Sequence
+from collections.abc import Iterable, Iterator, Mapping, Sequence
 from itertools import batched
 from typing import Any
 
@@ -8,9 +8,10 @@ import numpy as np
 import numpy.typing as npt
 import torch
 from PIL import Image
+from safetensors.torch import load
 from transformers import AutoModel, AutoProcessor
 
-from catalog_search.model import DIMENSION, MODEL_ID, MODEL_REVISION
+from catalog_search.model import DIMENSION, MODEL_ID, MODEL_REVISION, MODEL_VERSION
 
 TEXT_TOKENS = 64  # SigLIP was trained with fixed-length padding; other lengths lower quality
 
@@ -34,6 +35,39 @@ class Encoder:
             .to(self.device)
             .eval()
         )
+        self._parameters = dict(self.model.named_parameters())
+        self._original: dict[str, torch.Tensor] = {}  # base weights that some adapter changes
+        self._models: dict[str, dict[str, torch.Tensor]] = {MODEL_VERSION: {}}
+        self._active = MODEL_VERSION
+
+    def set_models(self, adapters: Mapping[str, bytes]) -> None:
+        """Hold the base model and exactly these adapters. Only changed weights are stored twice."""
+        models = {
+            version: self._models[version] if version in self._models else self._changed(adapter)
+            for version, adapter in adapters.items()
+        }
+        self._models = {MODEL_VERSION: {}, **models}
+        if self._active not in self._models:
+            self.use(MODEL_VERSION)
+
+    def use(self, version: str) -> None:
+        """Point the network at one model's weights. Nothing is copied."""
+        if version != self._active:
+            changed = self._models[version]
+            for name, original in self._original.items():
+                self._parameters[name].data = changed.get(name, original)
+            self._active = version
+
+    def _changed(self, adapter: bytes) -> dict[str, torch.Tensor]:
+        tensors, changed = load(adapter), {}
+        for key, down in tensors.items():
+            if not key.endswith(".lora_A.weight"):
+                continue
+            name = key.removeprefix("base_model.model.").replace(".lora_A.weight", ".weight")
+            original = self._original.setdefault(name, self._parameters[name].data)
+            up = tensors[key.replace(".lora_A.", ".lora_B.")]
+            changed[name] = original + (up @ down).to(original)
+        return changed
 
     def text_inputs(self, texts: Sequence[str]) -> Any:
         return self.processor(

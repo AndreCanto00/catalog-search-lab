@@ -68,7 +68,8 @@ case "$command" in
     # metadata.json goes last, so a partial upload is never a loadable artifact.
     source_dir="$ROOT/artifacts/index-$version"
     target="gs://$GCP_PROJECT_ID-artifacts/index-$version"
-    gcloud storage cp "$source_dir"/{index.faiss,products.jsonl,probes.npz} "$target/"
+    find "$source_dir" -type f ! -name metadata.json -print0 |
+      xargs -0 -I{} gcloud storage cp {} "$target/"
     gcloud storage cp "$source_dir/metadata.json" "$target/"
     operate migrate
     operate promote "$version"

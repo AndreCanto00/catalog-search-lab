@@ -12,7 +12,7 @@ from catalog_search.data.abo import load_manifest
 from catalog_search.encoder import Encoder
 from catalog_search.evaluation.harness import environment, peak_memory_mb
 from catalog_search.images import decode_image
-from catalog_search.model import MODEL_VERSION, embedding_dir
+from catalog_search.model import embedding_dir, model_version, read_adapter
 
 
 def main() -> None:
@@ -21,11 +21,17 @@ def main() -> None:
     parser.add_argument("--images", type=Path, default=Path("data/abo/images/small"))
     parser.add_argument("--artifacts", type=Path, default=Path("artifacts"))
     parser.add_argument("--output", type=Path, default=Path("results/embedding.json"))
+    parser.add_argument("--adapter", type=Path, help="folder of a LoRA adapter")
     options = parser.parse_args()
+    adapter = read_adapter(options.adapter) if options.adapter else None
+    version = model_version(adapter)
     products = load_manifest(options.benchmark)
-    target = embedding_dir(options.artifacts, options.benchmark)
+    target = embedding_dir(options.artifacts, options.benchmark, adapter)
     target.mkdir(parents=True, exist_ok=True)
     encoder = Encoder()
+    if adapter is not None:
+        encoder.set_models({version: adapter})
+        encoder.use(version)
     timing = {}
 
     def save(name: str, vectors: np.ndarray, start: float) -> None:
@@ -52,7 +58,7 @@ def main() -> None:
         start = time.perf_counter()
         save(name, encoder.texts(texts), start)
     report = {
-        "model": MODEL_VERSION,
+        "model": version,
         "device": encoder.device,
         "batch_size": 64,
         "timing": timing,

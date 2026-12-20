@@ -1,4 +1,4 @@
-"""Operator commands: build, validate, activate, roll back and serve."""
+"""Operator commands: build, compare, activate, roll back and serve."""
 
 import argparse
 import json
@@ -7,30 +7,60 @@ from pathlib import Path
 import numpy as np
 import psycopg
 
-from catalog_search.artifacts import CatalogItem, build_artifact, load_artifact
+from catalog_search.artifacts import (
+    CatalogItem,
+    Evaluation,
+    InvalidArtifactError,
+    build_artifact,
+    load_artifact,
+)
 from catalog_search.config import Settings
-from catalog_search.data.abo import load_manifest
+from catalog_search.data.abo import load_manifest, stable_hash
 from catalog_search.engine import check_probes
-from catalog_search.model import embedding_dir
+from catalog_search.model import embedding_dir, read_adapter
 from catalog_search.ranking import Weights, fuse
 from catalog_search.registry import Registry, migrate
+from catalog_search.release import check_quality, compare
 from catalog_search.vectors import exact_search
 
 PROBES = 200
+EVALUATION_PRODUCTS = 1_000
 
 
-def build(settings: Settings, benchmark: Path, weights_file: Path, limit: int | None) -> str:
-    """Build an artifact from the benchmark manifest and its embeddings."""
+def build(
+    settings: Settings,
+    benchmark: Path,
+    weights_file: Path,
+    limit: int | None = None,
+    adapter_folder: Path | None = None,
+) -> str:
+    """Build an artifact from the benchmark manifest and the embeddings of one model."""
     products = load_manifest(benchmark)[:limit]
-    folder = embedding_dir(settings.artifact_dir, benchmark)
-    names = ("gallery_image", "query_image", "title")
-    gallery, photo, title = (np.load(folder / f"{name}.npy")[:limit] for name in names)
-    weights = Weights(**json.loads(weights_file.read_text())["weights"]["hybrid"])
+    adapter = read_adapter(adapter_folder) if adapter_folder else None
+    folder = embedding_dir(settings.artifact_dir, benchmark, adapter)
+    names = ("gallery_image", "query_image", "title", "title_other")
+    gallery, photo, title, other = (np.load(folder / f"{name}.npy")[:limit] for name in names)
+    chosen = json.loads(weights_file.read_text())["weights"]
+    weights = Weights(**chosen.get("hybrid", chosen))
     # Probes come from the train split only: queries that exact search answers in the top 10.
     train = np.array([row for row, p in enumerate(products) if p.split == "train"])
     queries = fuse(title[train], photo[train], weights.image)
     _, found = exact_search(gallery, queries, 10)
     usable = np.flatnonzero((found == train[:, None]).any(axis=1))[:PROBES]
+    # Validation products in an order that does not depend on the catalog, so releases share them.
+    validation = [row for row, p in enumerate(products) if p.split == "validation"]
+    validation.sort(key=lambda row: stable_hash("release", products[row].product_id))
+    rows = validation[:EVALUATION_PRODUCTS]
+    first = settings.data_dir / "abo/images/small" / products[rows[0]].query_image.path
+    evaluation = Evaluation(
+        product_ids=np.array([products[row].product_id for row in rows]),
+        titles=np.array([products[row].title for row in rows]),
+        titles_other=np.array([products[row].title_other or "" for row in rows]),
+        title_vectors=title[rows],
+        title_other_vectors=other[rows],
+        photo_vectors=photo[rows],
+        first_photo=np.frombuffer(first.read_bytes(), np.uint8),
+    )
     return build_artifact(
         settings.artifact_dir,
         [
@@ -48,13 +78,34 @@ def build(settings: Settings, benchmark: Path, weights_file: Path, limit: int | 
         json.loads((benchmark / "protocol.json").read_text())["manifest_sha256"],
         queries[usable],
         [products[row].product_id for row in train[usable]],
+        evaluation,
+        adapter,
     )
 
 
 def promote(settings: Settings, registry: Registry, version: str) -> None:
-    """Validate a built artifact, then activate it. Invalid artifacts raise before any change."""
+    """Compare an artifact with the active version, then activate it. Failures change nothing."""
     artifact = load_artifact(settings.artifact_dir, version)
     recall = check_probes(artifact)
+    if artifact.evaluation is None:
+        raise InvalidArtifactError("The artifact has no evaluation queries")
+    active = registry.active_version()
+    if active is not None and active != version:
+        try:
+            current = load_artifact(settings.artifact_dir, active)
+        except InvalidArtifactError as error:
+            current = None  # a damaged active version must not block its replacement
+            print(f"no quality comparison, the active version is unusable: {error}")
+        if current is not None and current.evaluation is None:
+            print("no quality comparison, the active version has no evaluation queries")
+        elif current is not None:
+            changes = compare(artifact, current)
+            for name, change in changes.items():
+                print(
+                    f"{name}: MRR {change.active:.3f} -> {change.candidate:.3f} "
+                    f"({change.queries} queries)"
+                )
+            check_quality(changes)
     registry.register(artifact)
     registry.activate(version)
     print(f"active {version} (known-query recall {recall:.1%})")
@@ -68,6 +119,7 @@ def main() -> None:
     build_command.add_argument(
         "--weights", type=Path, default=Path("results/learned_validation.json")
     )
+    build_command.add_argument("--adapter", type=Path, help="folder of a LoRA adapter")
     build_command.add_argument("--limit", type=int, help="index only the first N products")
     commands.add_parser("migrate", help="create or update the database schema")
     commands.add_parser("promote", help="validate and activate").add_argument("version")
@@ -80,7 +132,7 @@ def main() -> None:
     settings = Settings()
 
     if options.command == "build":
-        print(build(settings, options.benchmark, options.weights, options.limit))
+        print(build(settings, options.benchmark, options.weights, options.limit, options.adapter))
         return
     if settings.database_url is None:
         parser.error("set CATALOG_DATABASE_URL")

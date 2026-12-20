@@ -29,6 +29,9 @@ def test_histogram_buckets_separate_fast_from_slow_requests():
 
 def test_encoder_reports_when_each_stage_started(monkeypatch):
     class Fake:
+        def use(self, version):
+            pass
+
         def text_inputs(self, texts):
             return texts
 
@@ -36,6 +39,6 @@ def test_encoder_reports_when_each_stage_started(monkeypatch):
             return [[1.0]]
 
     monkeypatch.setattr("catalog_search.encoder_process._encoder", Fake(), raising=False)
-    result = _encode("lamp", None, 1)
+    result = _encode("lamp", None, 1, "any")
     assert result.started_ns["text_preprocess"] <= result.started_ns["text_inference"]
     assert set(result.started_ns) == set(result.seconds)
