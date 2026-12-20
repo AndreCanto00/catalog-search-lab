@@ -128,3 +128,15 @@ def test_load_test_counts_errors():
     result = load_test(call, list(range(5)), concurrency=2, warmup=0)
     assert result["errors"] == 1
     assert result["requests"] == 5
+
+
+def test_v2_shares_no_product_photo_or_title_with_v1(products):
+    v2 = load_manifest(BENCHMARK / "v2")
+    freeze_queries(BENCHMARK / "v2", v2, version="2")
+    assert Counter(p.split for p in v2)["test"] == 5_000
+
+    def keys(items):
+        photos = {ref.sha256 for p in items for ref in (p.query_image, p.gallery_image)}
+        return photos | {p.product_id for p in items} | {p.title.casefold() for p in items}
+
+    assert not keys(products) & keys(v2)

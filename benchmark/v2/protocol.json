@@ -1,0 +1,39 @@
+{
+ "protocol_version": "2",
+ "manifest_sha256": "11d5c8ec671d064ae2f3e9bf0afb57a93a5a9f947500f8aac50f3913d85bbef1",
+ "queries_sha256": "7ccb3d59b7ae6a2ddd08fce6c2d9ead2c2478566b00fed0896aa83629c980ce8",
+ "queries": {
+  "train": {
+   "fusion": 6237,
+   "fusion_incomplete": 648,
+   "image": 6237,
+   "text": 6237,
+   "text_multilingual": 3048
+  },
+  "validation": {},
+  "test": {
+   "fusion": 5000,
+   "fusion_incomplete": 486,
+   "image": 5000,
+   "text": 5000,
+   "text_multilingual": 2439
+  }
+ },
+ "slices_per_split": {
+  "train": {
+   "color_or_shape_variant": 174,
+   "lookalike": 3386,
+   "near_identical_photo": 78,
+   "sparse_title": 63,
+   "title_in_description": 53
+  },
+  "validation": {},
+  "test": {
+   "color_or_shape_variant": 136,
+   "lookalike": 2554,
+   "near_identical_photo": 66,
+   "sparse_title": 52,
+   "title_in_description": 54
+  }
+ }
+}
