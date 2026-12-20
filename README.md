@@ -114,4 +114,5 @@ Decisions [0001](docs/adr/0001-prototype-audit.md),
 
 Product data and photos: [Amazon Berkeley Objects](https://registry.opendata.aws/amazon-berkeley-objects/),
 credit Amazon.com, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Full credits are in
-[DATASET.md](docs/DATASET.md). This project is independent of Amazon, Google, Apple and Anthropic.
+[DATASET.md](docs/DATASET.md). Code: [MIT](LICENSE). This project is independent of Amazon, Google,
+Apple and Anthropic.
