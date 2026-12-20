@@ -27,6 +27,9 @@ dependencies = [
 catalog-search = "catalog_search.cli:main"
 
 [dependency-groups]
+agent = [
+    "google-adk>=1.15",
+]
 dev = [
     "mypy>=1.16",
     "pgserver>=0.1.4",
