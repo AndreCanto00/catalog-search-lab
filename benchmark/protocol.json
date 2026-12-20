@@ -1,0 +1,51 @@
+{
+ "protocol_version": "1",
+ "manifest_sha256": "2d97efb881eaafd84e0434e00aae1dee189784cb71d2feeffd3031e273d476e6",
+ "queries_sha256": "66d91e70606514b8ba3b7876560822d57d221cefe26d2e381ccdb2e3448cff59",
+ "queries": {
+  "train": {
+   "fusion": 2009,
+   "fusion_incomplete": 198,
+   "image": 2009,
+   "text": 2009,
+   "text_multilingual": 983
+  },
+  "validation": {
+   "fusion": 3001,
+   "fusion_incomplete": 318,
+   "image": 3001,
+   "text": 3001,
+   "text_multilingual": 1417
+  },
+  "test": {
+   "fusion": 4990,
+   "fusion_incomplete": 494,
+   "image": 4990,
+   "text": 4990,
+   "text_multilingual": 2430
+  }
+ },
+ "slices_per_split": {
+  "train": {
+   "color_or_shape_variant": 38,
+   "lookalike": 737,
+   "near_identical_photo": 27,
+   "sparse_title": 25,
+   "title_in_description": 18
+  },
+  "validation": {
+   "color_or_shape_variant": 47,
+   "lookalike": 1247,
+   "near_identical_photo": 35,
+   "sparse_title": 53,
+   "title_in_description": 25
+  },
+  "test": {
+   "color_or_shape_variant": 137,
+   "lookalike": 2549,
+   "near_identical_photo": 61,
+   "sparse_title": 52,
+   "title_in_description": 42
+  }
+ }
+}

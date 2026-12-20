@@ -1,0 +1,19 @@
+{
+ "seed": "catalog-search-lab-v1",
+ "manifest_sha256": "2d97efb881eaafd84e0434e00aae1dee189784cb71d2feeffd3031e273d476e6",
+ "products": 10000,
+ "splits": {
+  "test": 4990,
+  "train": 2009,
+  "validation": 3001
+ },
+ "rejected": {
+  "duplicate_marketplace_listing": 439,
+  "excluded_product_type": 64853,
+  "missing_english_description": 6769,
+  "missing_english_title": 24872,
+  "missing_main_image": 432,
+  "missing_second_image": 5017,
+  "variant_of_selected_product": 24081
+ }
+}
