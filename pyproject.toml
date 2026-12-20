@@ -7,6 +7,8 @@ name = "catalog-search-lab"
 version = "0.1.0"
 description = "Versioned multimodal retrieval system design lab"
 requires-python = ">=3.12,<3.13"
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = [
     "faiss-cpu>=1.12",
     "fastapi>=0.168",
