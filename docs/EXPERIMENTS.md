@@ -18,6 +18,7 @@ MRR is the mean of 1 divided by the rank of the right product; higher is better.
 | 11 | Can it learn from two encoders at once? | **No**, it was already better than that teacher on photos | Dropped | [Training](TRAINING.md) |
 | 12 | Does another CPU runtime make the model faster? | Little: 3% to 21% with ONNX Runtime or OpenVINO | Not enough alone | [CPU runtimes](../experiments/cpu_runtime/README.md) |
 | 13 | Can the model run in 8 bits? | In blocks, yes: about twice as fast, MRR within 0.002. The usual conversion, **no**: photo MRR falls from 0.691 to 0.213 | Candidate; measure on Cloud Run first | [CPU runtimes](../experiments/cpu_runtime/README.md) |
+| 14 | Can the service notice a change of the queries without labels? | Large changes, yes: 94% to 100% of windows of 200 searches, with 1% false alerts. If a quarter of the photos turn bad, only 11%. Simulated | In the service | [Monitoring](SYSTEM_DESIGN.md#monitoring-the-model) |
 
 ## Rules used
 

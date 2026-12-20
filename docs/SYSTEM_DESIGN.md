@@ -118,13 +118,14 @@ On Cloud Run with 4 vCPUs and no GPU, a combined request takes 710 ms at p50, an
 
 ## Telemetry
 
-Each search creates one trace, two kinds of metrics and one JSON log line.
+Each search creates one trace, metrics and one JSON log line.
 
 | Signal | Content | In the cloud |
 | --- | --- | --- |
 | Trace | A `search` span with a child span for each stage, at its real start time | Cloud Trace |
 | Metrics | Histograms `catalog_search.request.duration` and `catalog_search.stage.duration`, in seconds, by outcome, modality, index version or stage | Cloud Monitoring, queried with PromQL |
-| Log | Request ID, trace ID, outcome, versions and stage times | Cloud Logging, linked to the trace |
+| Log | Request ID, trace ID, outcome, versions, stage times, best similarity and language | Cloud Logging, linked to the trace |
+| Model metrics | Histogram `catalog_search.result.score` and counter `catalog_search.result.count`, see below | Cloud Monitoring |
 
 The encoder runs in another process, so it returns the wall-clock start of each of its stages with the
 vectors. Time spent waiting for it has no span, because it is a sum of gaps. It is the attribute
@@ -147,6 +148,40 @@ Design choices:
 
 Cloud Trace stores the spans in a bucket in the `us` location. `Server-Timing` returns the stage times to
 the client.
+
+## Monitoring the model
+
+A search always returns products, so a model that fails does not cause errors. Three signals show it, without labels
+and without the query:
+
+| Signal | Meaning |
+| --- | --- |
+| Best similarity | The highest cosine between the query and a returned product, by input type and index version |
+| Weak result | The best similarity is below the release's own limit. There are no empty results: vector search always finds a nearest product, so this takes their place |
+| Query language | A guess, from the writing system or from letter sequences |
+
+**The limit comes from the release.** Cosines of text, photos and different models have different ranges. When a server
+loads a release, it takes the 1,000 labeled queries inside it and sets each limit at the 5th percentile of their best
+similarity. On validation, the 5% of queries below the limit found their product first less often than the rest:
+0.31 against 0.58 for titles and 0.21 against 0.64 for photos, with vector scores only.
+
+**Simulated changes.** There is no real traffic. `results/monitoring.json` has 600 searches for each case, on the real
+model and index, read back from the metrics. An alert means more than 10% weak results, or a change of more than 15
+points in the share of one language. The rates are for windows of 200 searches, resampled from those 600.
+
+| Simulated change | Weak results | Alert, all traffic changed | Half changed | A quarter changed |
+| --- | --- | --- | --- | --- |
+| None | 6.0% | 1% false alerts | - | - |
+| Titles in other languages | 13.7% | 100%, by language | 100% | 100% |
+| Products that are not in the catalog | 22.3% | 100% | 96% | 45% |
+| Dark, blurred photos | 13.8% | 94% | 43% | 11% |
+
+So the score rule finds large changes and misses small ones. Larger windows help only when the change is strong enough
+to pass 10%. The language guess is right for 92% to 99% of whole validation titles, depending on the language, but only
+55% to 100% for their first three words. Its errors stay the same from day to day, so the rule looks at changes and not
+at the share itself. Languages without training titles, such as Italian, get the label of a similar one.
+
+The language is guessed inside the process. Only its code leaves, never the text.
 
 ## Known weak points
 
