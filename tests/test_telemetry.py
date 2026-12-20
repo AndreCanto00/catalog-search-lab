@@ -1,3 +1,5 @@
+from collections import Counter
+
 import pytest
 from opentelemetry.sdk.metrics import MeterProvider
 from opentelemetry.sdk.metrics.export import InMemoryMetricReader
@@ -6,6 +8,7 @@ from pydantic import ValidationError
 from catalog_search import telemetry
 from catalog_search.config import Settings
 from catalog_search.encoder_process import _encode
+from catalog_search.evaluation.run_monitoring import alerts
 
 
 def test_export_needs_a_project_and_a_region():
@@ -42,3 +45,11 @@ def test_encoder_reports_when_each_stage_started(monkeypatch):
     result = _encode("lamp", None, 1, "any")
     assert result.started_ns["text_preprocess"] <= result.started_ns["text_inference"]
     assert set(result.started_ns) == set(result.seconds)
+
+
+def test_alert_rules_need_a_large_change():
+    normal = Counter({("text", "en", False): 95, ("text", "en", True): 5})
+    assert alerts(normal, normal) == []
+    assert alerts(Counter({**normal, ("image", "none", True): 15}), normal) == ["weak_results"]
+    other = Counter({("text", "en", False): 80, ("text", "hi", False): 20})
+    assert alerts(other, normal) == ["language"]

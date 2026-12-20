@@ -7,6 +7,8 @@ from concurrent.futures import ThreadPoolExecutor
 import pytest
 from conftest import make_artifact, png, unit
 from fastapi.testclient import TestClient
+from opentelemetry.sdk.metrics import MeterProvider
+from opentelemetry.sdk.metrics.export import InMemoryMetricReader
 from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.trace.export import SimpleSpanProcessor
 from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
@@ -360,6 +362,39 @@ def test_traces_and_logs_have_versions_and_stages_but_no_payload(live, monkeypat
     assert live.version in caplog.text
     assert SECRET not in exported
     assert image[:40] not in exported
+
+
+def test_weak_results_and_language_are_counted_without_the_query(live, monkeypatch):
+    reader = InMemoryMetricReader()
+    meter = MeterProvider([reader]).get_meter("test")
+    monkeypatch.setattr(telemetry, "best_scores", meter.create_histogram("score"))
+    monkeypatch.setattr(telemetry, "result_count", meter.create_counter("count"))
+    live.post("/v1/search", json={"text": "7 lamp"})
+    live.post(
+        "/v1/search",
+        json={"text": f"7 {SECRET} \u0644\u0645\u0628\u0629 \u062d\u0645\u0631\u0627\u0621"},
+    )
+    live.post("/v1/search", json={"image_base64": photo()})
+    # A query far from every product, as after a change of the model input.
+    monkeypatch.setitem(VECTORS, MODEL_VERSION, unit(50, seed=3))
+    live.post("/v1/search", json={"text": "7 lamp"})
+    live.post("/v1/search", json={"text": " "})  # invalid requests are not results
+    data = reader.get_metrics_data()
+    metrics = {
+        m.name: m.data.data_points for m in data.resource_metrics[0].scope_metrics[0].metrics
+    }
+    counts = {
+        tuple(p.attributes[k] for k in ("modality", "language", "weak")): p.value
+        for p in metrics["count"]
+    }
+    assert counts == {
+        ("text", "en", "false"): 1,
+        ("text", "ar", "false"): 1,
+        ("image", "none", "false"): 1,
+        ("text", "en", "true"): 1,
+    }
+    assert sum(p.count for p in metrics["score"]) == 4
+    assert SECRET not in data.to_json()
 
 
 def test_openapi_documents_examples_and_errors(stack):

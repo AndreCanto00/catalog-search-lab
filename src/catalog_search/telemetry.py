@@ -37,6 +37,12 @@ METRIC_SECONDS = 60
 # The SDK's default buckets suit milliseconds and would put every request in the first one.
 BUCKETS = [0.001, 0.0025, 0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5, 10]
 
+# Best similarity: text finds its product near 0.18, text and photo near 0.6, a photo near 0.9.
+SCORE_BUCKETS = [
+    *(0.08, 0.1, 0.12, 0.14, 0.16, 0.18, 0.2, 0.22, 0.25, 0.3, 0.4, 0.5, 0.52, 0.54, 0.56, 0.58),
+    *(0.6, 0.62, 0.64, 0.66, 0.7, 0.75, 0.8, 0.82, 0.84, 0.86, 0.88, 0.9, 0.92, 0.94, 0.96, 0.98),
+]
+
 tracer = trace.get_tracer("catalog_search")
 meter = metrics.get_meter("catalog_search")
 request_seconds = meter.create_histogram(
@@ -45,6 +51,10 @@ request_seconds = meter.create_histogram(
 stage_seconds = meter.create_histogram(
     "catalog_search.stage.duration", unit="s", explicit_bucket_boundaries_advisory=BUCKETS
 )
+best_scores = meter.create_histogram(
+    "catalog_search.result.score", explicit_bucket_boundaries_advisory=SCORE_BUCKETS
+)
+result_count = meter.create_counter("catalog_search.result.count")
 logger = logging.getLogger("catalog_search")
 _project: str | None = None  # set while traces are exported
 
@@ -127,6 +137,9 @@ class SearchRecord:
     index_version: str | None = None
     model_version: str | None = None
     degraded: bool = False
+    best_score: float | None = None
+    weak: bool | None = None  # None when the release has no labeled queries to set a limit
+    language: str = "none"
     stages: dict[str, float] = field(default_factory=dict)
     started_ns: dict[str, int] = field(default_factory=dict)
 
@@ -153,6 +166,20 @@ def observe_search(request_id: str, traceparent: str | None = None) -> Iterator[
                 "index_version": record.index_version or "none",
             }
             request_seconds.record(seconds, labels)
+            quality: dict[str, str | float] = {}
+            if record.best_score is not None:
+                kind = {
+                    "modality": record.modality,
+                    "index_version": record.index_version or "none",
+                }
+                weak = "unknown" if record.weak is None else str(record.weak).lower()
+                best_scores.record(record.best_score, kind)
+                result_count.add(1, {**kind, "language": record.language, "weak": weak})
+                quality = {
+                    "best_score": round(record.best_score, 4),
+                    "weak": weak,
+                    "language": record.language,
+                }
             for name, value in record.stages.items():
                 stage_seconds.record(value, {"stage": name})
                 span.set_attribute(f"stage.{name}.ms", round(value * 1000, 3))
@@ -164,6 +191,7 @@ def observe_search(request_id: str, traceparent: str | None = None) -> Iterator[
             span.set_attributes(
                 {
                     **labels,
+                    **quality,
                     "request_id": request_id,
                     "model_version": record.model_version or "none",
                     "http.response.status_code": record.status,
@@ -179,6 +207,7 @@ def observe_search(request_id: str, traceparent: str | None = None) -> Iterator[
                 **labels,
                 model_version=record.model_version,
                 degraded=record.degraded,
+                **quality,
                 total_ms=round(seconds * 1000, 2),
                 stages_ms={name: round(value * 1000, 2) for name, value in record.stages.items()},
             )
