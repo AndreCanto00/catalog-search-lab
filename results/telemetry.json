@@ -1,0 +1,66 @@
+{
+ "date": "2026-12-20",
+ "cloud_run": {
+  "environment": "Cloud Run europe-west1, 4 vCPU, 4 GiB, one instance, export on",
+  "searches_logged": 183,
+  "traces_stored": 183,
+  "query_text_found_in_logs": false,
+  "latency_50_requests_one_client": {
+   "text": {
+    "p50_ms": 216.385,
+    "p95_ms": 308.801,
+    "errors": 0
+   },
+   "image": {
+    "p50_ms": 440.034,
+    "p95_ms": 721.794,
+    "errors": 0
+   },
+   "fusion": {
+    "p50_ms": 554.168,
+    "p95_ms": 685.633,
+    "errors": 0
+   }
+  }
+ },
+ "local_overhead": {
+  "environment": "Apple M4 Pro, encoder on its GPU, 300 requests per type, one client",
+  "searches_logged": 930,
+  "traces_stored": 930,
+  "note": "Taken before FastAPI's own telemetry was turned off, so it includes that cost.",
+  "export_off": {
+   "text": {
+    "p50_ms": 8.062,
+    "p95_ms": 10.287,
+    "errors": 0
+   },
+   "image": {
+    "p50_ms": 17.012,
+    "p95_ms": 18.016,
+    "errors": 0
+   },
+   "fusion": {
+    "p50_ms": 22.472,
+    "p95_ms": 24.323,
+    "errors": 0
+   }
+  },
+  "export_on": {
+   "text": {
+    "p50_ms": 8.264,
+    "p95_ms": 11.115,
+    "errors": 0
+   },
+   "image": {
+    "p50_ms": 17.333,
+    "p95_ms": 18.297,
+    "errors": 0
+   },
+   "fusion": {
+    "p50_ms": 22.815,
+    "p95_ms": 24.547,
+    "errors": 0
+   }
+  }
+ }
+}

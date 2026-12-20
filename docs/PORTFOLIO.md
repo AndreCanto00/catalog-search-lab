@@ -16,7 +16,8 @@ Every number comes from the file in brackets. Remove the brackets before use.
 
 Catalog Search Lab finds the same product from a photo, a description, or both. It covers the full
 path from a hashed public dataset to a service with versioned indexes, tested failure behavior and
-tracing. The benchmark report states confidence intervals, typical errors and limitations.
+OpenTelemetry tracing of every stage. The benchmark report states confidence intervals, typical
+errors and limitations.
 
 ## Do not claim yet
 

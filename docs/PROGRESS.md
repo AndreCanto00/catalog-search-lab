@@ -42,6 +42,8 @@ Claude: append one entry per completed task with task ID, commit, command/check,
 | M5.7 | see log | `results/rollback_cloud_run.json`; `deploy.sh destroy-plan`, `apply`, `inventory` | Rollback under traffic: 365 responses, all 200. The first teardown stopped because PostgreSQL would not drop a user and database in use. Fixed with `deletion_policy = "ABANDON"` and run again: only the Terraform state bucket remains. |
 | M6.3, M6.4 | see log | Documents compared with the code and `results/` | Cloud results, cold start and the missing telemetry exporter are stated. |
 | M6.6 | see log | `make check`, 95 tests, `shellcheck`, `actionlint`, secret scan of files and history | Pass; scan findings are placeholders and hashes. The email address is gone from every commit. |
+| M3.7, telemetry export | see log | `tests/test_telemetry.py`, `tests/test_service.py`; stored traces compared with logs | 98 tests pass. Local: 930 of 930 traces stored. Cloud Run: 183 of 183, joined to Cloud Run's own trace. |
+| Findings | see log | Reading the data back from Google Cloud | Without the Observability API, exports return success and the traces are dropped; Terraform now enables it. FastAPI's own telemetry recorded query strings, so it is off and a test checks that. |
 
 ## Commit identifiers
 
