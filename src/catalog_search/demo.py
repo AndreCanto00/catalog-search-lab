@@ -31,7 +31,12 @@ def main() -> None:
         if registry.active_version() != version:
             promote(settings, registry, version)
         registry.close()
-        settings = settings.model_copy(update={"database_url": SecretStr(url)})
+        settings = settings.model_copy(
+            update={
+                "database_url": SecretStr(url),
+                "images_dir": settings.data_dir / "abo/images/small",
+            }
+        )
         print(f"Serving on http://127.0.0.1:{options.port}", flush=True)
         uvicorn.run(create_app(settings), host="127.0.0.1", port=options.port, access_log=False)
     finally:

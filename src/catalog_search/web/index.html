@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Catalog Search Lab</title>
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/app.js" type="module"></script>
+</head>
+<body>
+<header>
+  <h1>Catalog Search Lab</h1>
+  <p>Find the same product from a photo, a description, or both.</p>
+</header>
+
+<main>
+  <form id="search" role="search" aria-label="Product search">
+    <div class="field">
+      <label for="text">Description</label>
+      <input id="text" name="text" type="search" maxlength="500" autocomplete="off"
+             placeholder="Round oak side table">
+    </div>
+    <div class="field">
+      <label for="photo">Photo</label>
+      <input id="photo" type="file" accept="image/*" aria-describedby="photo-help">
+      <p id="photo-help">You can also drop or paste a photo anywhere on this page.</p>
+      <button id="remove-photo" type="button" hidden>Remove photo</button>
+    </div>
+    <button type="submit">Find product</button>
+  </form>
+
+  <section id="examples" aria-labelledby="examples-title">
+    <h2 id="examples-title">Start with an example</h2>
+    <ul></ul>
+  </section>
+
+  <p id="status" role="status"></p>
+  <div id="problem" role="alert" hidden>
+    <p></p>
+    <button type="button">Try again</button>
+  </div>
+
+  <section id="results" aria-labelledby="results-title" hidden>
+    <h2 id="results-title" tabindex="-1">Compare</h2>
+    <p id="degraded" hidden>Product names are unavailable right now. The ranking is not affected.</p>
+    <div class="bench">
+      <figure id="query">
+        <div class="print"></div>
+        <figcaption><strong>Your search</strong><span></span></figcaption>
+      </figure>
+      <figure id="match" aria-live="polite">
+        <div class="print"></div>
+        <figcaption><strong></strong><span></span><dl></dl></figcaption>
+      </figure>
+    </div>
+    <h2 id="sheet-title">All matches, best first</h2>
+    <ol id="sheet" aria-labelledby="sheet-title"></ol>
+    <details id="timing">
+      <summary></summary>
+      <table>
+        <caption>Time spent in the service</caption>
+        <thead><tr><th scope="col">Step</th><th scope="col">Milliseconds</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p id="versions"></p>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <p>Product data and photos: Amazon Berkeley Objects, credit Amazon.com,
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    Independent project. Searches are not stored.</p>
+</footer>
+</body>
+</html>

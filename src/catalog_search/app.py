@@ -4,11 +4,13 @@ import math
 import uuid
 from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse, Response
+from fastapi.responses import FileResponse, JSONResponse, Response
+from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException
 
 from catalog_search.api_models import (
@@ -32,6 +34,13 @@ from catalog_search.images import InvalidImageError
 from catalog_search.registry import Registry
 from catalog_search.service import IndexUnavailableError, SearchService
 from catalog_search.telemetry import configure, observe_search
+
+WEB = Path(__file__).parent / "web"
+PAGE_POLICY = (
+    "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; "
+    "connect-src 'self'; img-src 'self' blob:; form-action 'none'; base-uri 'none'; "
+    "frame-ancestors 'none'"
+)
 
 FAILURES: dict[type[Exception], tuple[int, ErrorCode]] = {
     InvalidImageError: (422, "invalid_image"),
@@ -91,6 +100,7 @@ def create_app(settings: Settings, service: SearchService | None = None) -> Fast
             request._body = bytes(body)  # Starlette replays this cached body to the endpoint
             response = await call_next(request)
         response.headers["X-Request-ID"] = request.state.request_id
+        response.headers["X-Content-Type-Options"] = "nosniff"
         return response
 
     @app.exception_handler(RequestValidationError)
@@ -105,6 +115,14 @@ def create_app(settings: Settings, service: SearchService | None = None) -> Fast
     async def http_error(request: Request, failure: HTTPException) -> JSONResponse:
         code: ErrorCode = "not_found" if failure.status_code == 404 else "invalid_request"
         return error(failure.status_code, code, str(failure.detail), request.state.request_id)
+
+    @app.get("/", include_in_schema=False)
+    def page() -> FileResponse:
+        return FileResponse(WEB / "index.html", headers={"Content-Security-Policy": PAGE_POLICY})
+
+    app.mount("/static", StaticFiles(directory=WEB))
+    if settings.images_dir is not None:
+        app.mount("/images", StaticFiles(directory=settings.images_dir))
 
     @app.get("/healthz")
     def healthz() -> dict[str, str]:

@@ -282,3 +282,12 @@ def test_openapi_documents_examples_and_errors(stack):
         {"text", "image_base64"},
     ]
     assert {"200", "413", "422", "503"} <= set(schema["paths"]["/v1/search"]["post"]["responses"])
+
+
+def test_demo_page_has_a_strict_policy_and_serves_only_its_folder(stack):
+    page = stack.get("/")
+    assert page.status_code == 200
+    assert "script-src 'self'" in page.headers["Content-Security-Policy"]
+    assert stack.get("/static/app.js").status_code == 200
+    assert stack.get("/static/%2e%2e/config.py").status_code == 404
+    assert stack.get("/images/00/00000000.jpg").status_code == 404
