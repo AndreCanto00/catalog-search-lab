@@ -40,6 +40,7 @@ def png(color):
 @pytest.fixture(scope="module")
 def encoder():
     process = EncoderProcess("cpu")
+    assert process.wait_ready(60)
     yield process
     process.close()
 
@@ -50,7 +51,8 @@ def test_shape_normalization_and_meaning(encoder):
         encoder.encode(f"a {color} square", png(color), max_pixels=10_000, timeout=60)
         for color in ("red", "blue", "green")
     ]
-    texts, images = (np.stack(side) for side in zip(*pairs, strict=True))
+    texts = np.stack([pair.text for pair in pairs])
+    images = np.stack([pair.image for pair in pairs])
     for vectors in (texts, images):
         assert vectors.shape == (3, DIMENSION)
         assert vectors.dtype == np.float32
@@ -71,12 +73,16 @@ def test_batching_keeps_order_and_values():
 
 
 @needs_model
-def test_timeout_replaces_the_process():
+def test_timeout_kills_the_process_and_a_new_one_takes_over():
     process = EncoderProcess("cpu")
-    with pytest.raises(EncoderUnavailableError):
-        process.encode("lamp", None, max_pixels=1, timeout=0.01)
-    text, _ = process.encode("lamp", None, max_pixels=1, timeout=60)
-    assert text.shape == (DIMENSION,)
+    with pytest.raises(EncoderUnavailableError, match="loading"):
+        process.encode("lamp", None, max_pixels=1, timeout=60)
+    assert process.wait_ready(60)
+    with pytest.raises(EncoderUnavailableError, match="in time"):
+        process.encode("lamp", None, max_pixels=1, timeout=0.0001)
+    assert not process.ready
+    assert process.wait_ready(60)
+    assert process.encode("lamp", None, max_pixels=1, timeout=60).text.shape == (DIMENSION,)
     process.close()
 
 

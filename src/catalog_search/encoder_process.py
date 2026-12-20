@@ -6,9 +6,11 @@ aborts. A separate process also makes the model timeout real: a stuck call can b
 
 import multiprocessing
 import threading
-from concurrent.futures import ProcessPoolExecutor
+import time
+from concurrent.futures import Future, ProcessPoolExecutor
 from concurrent.futures import TimeoutError as FutureTimeoutError
 from concurrent.futures.process import BrokenProcessPool
+from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
 import numpy as np
@@ -25,7 +27,18 @@ _encoder: "Encoder"
 
 
 class EncoderUnavailableError(RuntimeError):
-    """The encoder did not answer in time or its process died."""
+    """The encoder is starting, timed out or died."""
+
+
+class EncoderBusyError(RuntimeError):
+    """Other requests kept the encoder occupied for the whole queue timeout."""
+
+
+@dataclass
+class Encoding:
+    text: Vectors | None = None
+    image: Vectors | None = None
+    seconds: dict[str, float] = field(default_factory=dict)
 
 
 def _start(device: str | None) -> None:
@@ -36,48 +49,98 @@ def _start(device: str | None) -> None:
     _encoder.texts(["warm up"])
 
 
-def _encode(
-    text: str | None, image: bytes | None, max_pixels: int
-) -> tuple[Vectors | None, Vectors | None]:
-    return (
-        _encoder.texts([text])[0] if text is not None else None,
-        _encoder.images([decode_image(image, max_pixels)])[0] if image is not None else None,
-    )
+def _ping() -> None:
+    """Completes once the initializer has loaded the model."""
+
+
+def _encode(text: str | None, image: bytes | None, max_pixels: int) -> Encoding:
+    result = Encoding()
+    clock = time.perf_counter
+    if image is not None:
+        start = clock()
+        decoded = decode_image(image, max_pixels)
+        result.seconds["image_decode"] = clock() - start
+        start = clock()
+        inputs = _encoder.image_inputs([decoded])
+        result.seconds["image_preprocess"] = clock() - start
+        start = clock()
+        result.image = _encoder.run_image(inputs)[0]
+        result.seconds["image_inference"] = clock() - start
+    if text is not None:
+        start = clock()
+        inputs = _encoder.text_inputs([text])
+        result.seconds["text_preprocess"] = clock() - start
+        start = clock()
+        result.text = _encoder.run_text(inputs)[0]
+        result.seconds["text_inference"] = clock() - start
+    return result
 
 
 class EncoderProcess:
+    """One request at a time. Queueing and model time have separate limits.
+
+    A long queue must not look like a stuck model, because a stuck model gets its process killed.
+    """
+
     def __init__(self, device: str | None = None) -> None:
         self._device = device
-        self._lock = threading.Lock()
-        self._pool = self._new_pool()
+        self._slot = threading.Semaphore(1)
+        self._ready = threading.Event()
+        self._closed = False
+        self._pool = self._start_pool()
 
-    def _new_pool(self) -> ProcessPoolExecutor:
-        return ProcessPoolExecutor(
+    @property
+    def ready(self) -> bool:
+        return self._ready.is_set()
+
+    def wait_ready(self, timeout: float) -> bool:
+        return self._ready.wait(timeout)
+
+    def _start_pool(self) -> ProcessPoolExecutor:
+        pool = ProcessPoolExecutor(
             max_workers=1,
             mp_context=multiprocessing.get_context("spawn"),
             initializer=_start,
             initargs=(self._device,),
         )
 
-    def encode(
-        self, text: str | None, image: bytes | None, *, max_pixels: int, timeout: float
-    ) -> tuple[Vectors | None, Vectors | None]:
-        pool = self._pool
-        try:
-            return pool.submit(_encode, text, image, max_pixels).result(timeout)
-        except (FutureTimeoutError, BrokenProcessPool) as error:
-            self._replace(pool)
-            raise EncoderUnavailableError("The encoder did not answer in time") from error
+        def loaded(future: Future[None]) -> None:
+            if not future.cancelled() and future.exception() is None:
+                self._ready.set()
 
-    def _replace(self, failed: ProcessPoolExecutor) -> None:
-        with self._lock:
-            if self._pool is not failed:
-                return  # another request already replaced it
-            self._pool = self._new_pool()
-        _kill(failed)
+        pool.submit(_ping).add_done_callback(loaded)
+        return pool
+
+    def encode(
+        self,
+        text: str | None,
+        image: bytes | None,
+        *,
+        max_pixels: int,
+        timeout: float,
+        queue_timeout: float = 60,
+    ) -> Encoding:
+        if not self.ready:
+            raise EncoderUnavailableError("The model is loading")
+        if not self._slot.acquire(timeout=queue_timeout):
+            raise EncoderBusyError("The model is busy")
+        try:
+            if not self.ready:
+                raise EncoderUnavailableError("The model is loading")
+            return self._pool.submit(_encode, text, image, max_pixels).result(timeout)
+        except (FutureTimeoutError, BrokenProcessPool) as error:
+            self._ready.clear()
+            _kill(self._pool)
+            if not self._closed:
+                self._pool = self._start_pool()
+            raise EncoderUnavailableError("The model did not answer in time") from error
+        finally:
+            self._slot.release()
 
     def close(self) -> None:
-        self._pool.shutdown(cancel_futures=True)
+        self._closed = True
+        self._ready.clear()
+        _kill(self._pool)
 
 
 def _kill(pool: ProcessPoolExecutor) -> None:
