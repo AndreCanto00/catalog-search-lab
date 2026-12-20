@@ -12,23 +12,23 @@ This is the authoritative task list for Claude. Execute in order unless a task i
 
 ## M1 — Data contract and reproducible benchmark
 
-- [ ] **M1.1** Review ABO's current distribution terms and record attribution and allowed artifact handling. **Accept:** source and license documented.
-- [ ] **M1.2** Write a deterministic, resumable downloader for a bounded ABO subset with hashes and a size limit. **Accept:** repeated runs produce the same manifest; interrupted run resumes.
-- [ ] **M1.3** Normalize product IDs, titles, images and missing fields into a typed schema. **Accept:** schema validation and rejected-record report.
-- [ ] **M1.4** Create product-disjoint train/validation/test splits and distinct query/gallery views within each split. **Accept:** automated leakage and positive-coverage checks pass.
-- [ ] **M1.5** Generate fixed text→image, image→image and fusion query sets. **Accept:** counts and relevance labels saved with protocol version.
-- [ ] **M1.6** Implement Recall@1/10 and MRR plus per-slice reporting. **Accept:** metric tests on hand-calculated rankings pass.
-- [ ] **M1.7** Implement latency, throughput, memory, build-time and artifact-size harness. **Accept:** output records hardware, concurrency and full request timing.
-- [ ] **M1.8** Run existing baselines on the frozen validation protocol. **Accept:** machine-readable results and honest caveats committed; no test-set tuning.
+- [x] **M1.1** Review ABO's current distribution terms and record attribution and allowed artifact handling. **Accept:** source and license documented.
+- [x] **M1.2** Write a deterministic, resumable downloader for a bounded ABO subset with hashes and a size limit. **Accept:** repeated runs produce the same manifest; interrupted run resumes.
+- [x] **M1.3** Normalize product IDs, titles, images and missing fields into a typed schema. **Accept:** schema validation and rejected-record report.
+- [x] **M1.4** Create product-disjoint train/validation/test splits and distinct query/gallery views within each split. **Accept:** automated leakage and positive-coverage checks pass.
+- [x] **M1.5** Generate fixed text→image, image→image and fusion query sets. **Accept:** counts and relevance labels saved with protocol version.
+- [x] **M1.6** Implement Recall@1/10 and MRR plus per-slice reporting. **Accept:** metric tests on hand-calculated rankings pass.
+- [x] **M1.7** Implement latency, throughput, memory, build-time and artifact-size harness. **Accept:** output records hardware, concurrency and full request timing.
+- [x] **M1.8** Run existing baselines on the frozen validation protocol. **Accept:** machine-readable results and honest caveats committed; no test-set tuning.
 
 ## M2 — Learned multimodal retrieval
 
-- [ ] **M2.1** Select one licensed SigLIP or CLIP checkpoint and document model card, preprocessing, dimension, inference requirements and rationale. **Accept:** ADR 0002.
-- [ ] **M2.2** Implement reproducible batched text/image embedding extraction with PyTorch/Hugging Face. **Accept:** shape, normalization, deterministic ordering and corrupt-image tests.
-- [ ] **M2.3** Build an exact vector-search reference and validate IDs and scores. **Accept:** known-neighbor tests and baseline report.
-- [ ] **M2.4** Add a FAISS index with documented index type and parameters. **Accept:** ANN candidate recall versus exact search measured.
-- [ ] **M2.5** Implement text-only, image-only and fusion ranking, including missing modality behavior. **Accept:** unit tests and ablation results.
-- [ ] **M2.6** Add artifact metadata: dataset hash, model version, index parameters, schema version and checksums. **Accept:** incompatible artifact rejected before serving.
+- [x] **M2.1** Select one licensed SigLIP or CLIP checkpoint and document model card, preprocessing, dimension, inference requirements and rationale. **Accept:** ADR 0002.
+- [x] **M2.2** Implement reproducible batched text/image embedding extraction with PyTorch/Hugging Face. **Accept:** shape, normalization, deterministic ordering and corrupt-image tests.
+- [x] **M2.3** Build an exact vector-search reference and validate IDs and scores. **Accept:** known-neighbor tests and baseline report.
+- [x] **M2.4** Add a FAISS index with documented index type and parameters. **Accept:** ANN candidate recall versus exact search measured.
+- [x] **M2.5** Implement text-only, image-only and fusion ranking, including missing modality behavior. **Accept:** unit tests and ablation results.
+- [x] **M2.6** Add artifact metadata: dataset hash, model version, index parameters, schema version and checksums. **Accept:** incompatible artifact rejected before serving.
 - [ ] **M2.7** Run the frozen test protocol once after validation choices are locked. **Accept:** results table, per-slice error analysis and reproduction command.
 - [ ] **M2.8** Profile preprocessing, inference, vector search and metadata lookup. **Accept:** a trace or timing breakdown identifies the dominant cost; C++/TensorRT decision documented.
 
