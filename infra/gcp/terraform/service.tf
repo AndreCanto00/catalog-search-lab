@@ -5,6 +5,7 @@ locals {
 resource "google_service_account" "runtime" {
   account_id   = "catalog-search-run"
   display_name = "Catalog search service"
+  depends_on   = [google_project_service.enabled]
 }
 
 resource "google_storage_bucket_iam_member" "runtime_reads_artifacts" {
