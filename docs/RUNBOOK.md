@@ -87,6 +87,27 @@ In the cloud, export is on. To send local searches to the project as well, set
   sum by (outcome) (rate({"catalog_search.request.duration_count", outcome!="ok"}[5m]))
   ```
 
+- Share of weak results. Alert above 0.10, with at least 200 searches in the window:
+
+  ```promql
+  sum(increase({"catalog_search.result.count", weak="true"}[1h]))
+    / sum(increase({"catalog_search.result.count"}[1h]))
+  ```
+
+- Change in the share of each language since last week. Alert above 0.15 in either direction:
+
+  ```promql
+  abs(
+    sum by (language) (increase({"catalog_search.result.count", language!="none"}[1d]))
+      / scalar(sum(increase({"catalog_search.result.count", language!="none"}[1d])))
+    - sum by (language) (increase({"catalog_search.result.count", language!="none"}[1d] offset 7d))
+      / scalar(sum(increase({"catalog_search.result.count", language!="none"}[1d] offset 7d)))
+  )
+  ```
+
+The last two queries are written but have not run on Google Cloud. The same rules were tested on simulated traffic with
+`uv run python -m catalog_search.evaluation.run_monitoring --version VERSION`.
+
 ## Symptoms
 
 | Symptom | Meaning | Action |
@@ -96,6 +117,7 @@ In the cloud, export is on. To send local searches to the project as well, set
 | `/startupz` 503 for longer than a minute, or a Cloud Run revision that does not start | The database is down, or the active artifact cannot be loaded | Read the `refresh_failed` log line. Restore the database, or `rollback`. |
 | `refresh_error`: `The model does not reproduce the vectors of this index` | The artifact was embedded with another model or library version | `rollback`, then embed and build again |
 | `refresh_error` with a checksum message | The active artifact is damaged; the old engine still serves | `rollback`, then build again |
+| Many weak results | New kinds of queries, products that are not sold here, bad photos, or a broken model input | Compare input types and languages in the metrics. If it began with a release, `rollback`. |
 | `degraded: ["product_metadata"]` | The database is unavailable | Restore it; the service recovers without a restart |
 | Export succeeds but Cloud Trace is empty | `observability.googleapis.com` is off, so the project has no bucket for traces. Google drops them without an error. | Apply the Terraform plan, which enables it; the bucket appears within a minute |
 | 503 `overloaded` | Requests queue for longer than `CATALOG_QUEUE_TIMEOUT_SECONDS` | Add replicas |

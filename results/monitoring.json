@@ -163,7 +163,7 @@
    }
   }
  },
- "seconds": 46.1,
+ "seconds": 46.4,
  "environment": {
   "processor": "Apple M4 Pro",
   "logical_cpus": 12,
@@ -174,7 +174,7 @@
    "numpy": "2.5.5",
    "pillow": "12.3.0"
   },
-  "git_commit": "1a728c63145011604d4003e00614ce26a364900c",
-  "git_dirty": true
+  "git_commit": "4a274e9b131cd6f0eb78d8bc4e7981bbcc257763",
+  "git_dirty": false
  }
 }
