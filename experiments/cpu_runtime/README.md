@@ -34,13 +34,13 @@ A speed test alone would have chosen the broken model. The release gate refuses 
 
 ## Decision
 
-Keep PyTorch in the service for now. ONNX Runtime with 8-bit blocks is the candidate, with two open points:
+At first PyTorch stayed in the service, with two open points: the times are from arm64 while Cloud Run uses x86, and an
+exported model makes releases larger. Both were settled later:
 
-1. **Cloud Run uses x86 processors.** These times are from arm64, and the gain can differ. It has to be measured there,
-   against PyTorch in the same deployment.
-2. **Releases would grow.** PyTorch adds a 2.4 MB adapter to the base model in the image. An exported model
-   contains everything: 114 MB for photos and 885 MB for text, most of it a word table that is still in full precision.
-   Converting that table too should make it much smaller. This was not measured in combination.
+- On Cloud Run the 8-bit model is faster too, once its threads do not spin, and ranks the same. The service now serves
+  it on CPU. [Results](../batching/README.md)
+- `catalog_search.export` also stores the word table in 8 bits, with a scale for every 32 numbers. The release grows by
+  434 MB (114 MB photo, 320 MB text) instead of 1 GB.
 
 OpenVINO is slightly faster here but starts more slowly and uses more memory. Its 8-bit runs used its default
 precision, so its vectors are up to 0.03% longer than 1 at the median.
@@ -50,10 +50,10 @@ precision, so its vectors are up to 0.03% longer than 1 at the median.
 - One machine and one request at a time. The start time is not a Cloud Run cold start.
 - The quality check reuses validation queries. It shows that the variant stays close to the original, not how
   good the model is.
-- Vectors from an 8-bit model do not pass the service's check for matching models (cosine 0.99999). Using it needs a limit
-  for each variant, or an index made with the same variant.
-- The ONNX Runtime package has a telemetry component. All measurements ran without network access. Check how to turn it
-  off before using it in the service.
+- Vectors from an 8-bit model do not pass the service's check for matching models (cosine 0.99999). The service now
+  uses a limit of 0.995 for exported models, and a release with one stores evaluation vectors made by it.
+- The ONNX Runtime package has a telemetry component. All measurements ran without network access. The service sets
+  `ORT_DISABLE_TELEMETRY=1` before it imports ONNX Runtime.
 
 ## Reproduce
 

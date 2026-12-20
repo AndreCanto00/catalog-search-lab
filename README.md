@@ -53,7 +53,7 @@ flowchart LR
   validation and committed before the test split was used.
 - **Model choices with evidence.** Perception Encoder and DINOv2 were compared with SigLIP 2 and rejected. Training
   had its success rule committed before the first full run, and a fresh test split that was opened once.
-  [All 15 experiments](docs/EXPERIMENTS.md), including the ones that failed, are in one table.
+  [All 17 experiments](docs/EXPERIMENTS.md), including the ones that failed, are in one table.
 - **Safe model changes.** Model, index and weights are one immutable release. The service switched to the fine-tuned
   model and back during 1,796 searches: none failed and none mixed two versions. A gate compares ranking
   with the active version and refuses a worse one. [ADR 0005](docs/adr/0005-model-and-index-release.md)
@@ -89,7 +89,7 @@ Checks: `make check test`.
 | --- | --- |
 | Benchmark, retrieval, service, demo | Done, measured locally |
 | Gemini and ADK query rewriting | Measured and kept offline. It raised MRR from 0.374 to 0.454 on 200 difficult queries, but 59% of calls failed and p50 was 9.5 s. [ADR 0003](docs/adr/0003-quality-workflow.md) |
-| Fine-tuned encoder | Trained, tested, [documented](docs/TRAINING.md) and served locally. Not deployed to the cloud |
+| Fine-tuned encoder | Trained, tested, [documented](docs/TRAINING.md) and served locally. On Cloud Run its 8-bit export cut a text search from 292 to 149 ms and ranked the same. [Results](experiments/batching/README.md) |
 | Private Google Cloud deployment | Deployed, measured, rolled back under traffic and removed. A combined query took 710 ms at p50 on 4 vCPUs without a GPU; a cold start took 31 s. [Results](docs/BENCHMARK.md#cloud-service-performance) |
 | OpenTelemetry | Traces and metrics reach Cloud Trace and Cloud Monitoring, with one span per stage. Checked on Cloud Run: 183 searches, 183 traces. [Design](docs/SYSTEM_DESIGN.md#telemetry) |
 | CI and deployment workflows | Written and linted. **They have never run**, because the repository is not on GitHub yet. |

@@ -17,9 +17,11 @@ MRR is the mean of 1 divided by the rank of the right product; higher is better.
 | 10 | Do batches of similar products train it better? | **No**, slightly worse overall | Keep random batches | [Training](TRAINING.md) |
 | 11 | Can it learn from two encoders at once? | **No**, it was already better than that teacher on photos | Dropped | [Training](TRAINING.md) |
 | 12 | Does another CPU runtime make the model faster? | Little: 3% to 21% with ONNX Runtime or OpenVINO | Not enough alone | [CPU runtimes](../experiments/cpu_runtime/README.md) |
-| 13 | Can the model run in 8 bits? | In blocks, yes: about twice as fast, MRR within 0.002. The usual conversion, **no**: photo MRR falls from 0.691 to 0.213 | Candidate; measure on Cloud Run first | [CPU runtimes](../experiments/cpu_runtime/README.md) |
+| 13 | Can the model run in 8 bits? | In blocks, yes: about twice as fast, MRR within 0.002. The usual conversion, **no**: photo MRR falls from 0.691 to 0.213 | Measured on Cloud Run, see 16 | [CPU runtimes](../experiments/cpu_runtime/README.md) |
 | 14 | Can the service notice a change of the queries without labels? | Large changes, yes: 94% to 100% of windows of 200 searches, with 1% false alerts. If a quarter of the photos turn bad, only 11%. Simulated | In the service | [Monitoring](SYSTEM_DESIGN.md#monitoring-the-model) |
 | 15 | Do several catalog photos per product help? | **No.** Photo MRR falls from 0.798 to 0.704: details and text cards match those of other products | Keep one photo | [Gallery photos](../experiments/gallery_photos/README.md) |
+| 16 | Is the 8-bit model faster on Cloud Run? | Yes, once its idle threads stop spinning: text 292 to 149 ms, combined 582 to 479 ms with one client, same ranks | Serve the 8-bit release on CPU | [Batching](../experiments/batching/README.md) |
+| 17 | Do batches in the encoder help? | Yes in three of four settings: 8 clients on the laptop GPU, 50 to 71 combined searches per second. Unclear for PyTorch on Cloud Run | Batches of up to 8 by default | [Batching](../experiments/batching/README.md) |
 
 ## Rules used
 

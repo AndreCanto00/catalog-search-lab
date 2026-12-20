@@ -24,7 +24,7 @@ class Settings(BaseSettings):
     model_device: Literal["cpu", "mps"] | None = None  # None selects the best local device
     model_threads: int | None = Field(default=None, gt=0, le=64)  # for exported models
     model_timeout_seconds: float = Field(default=5.0, gt=0, le=60)
-    max_batch: int = Field(default=1, gt=0, le=64)  # searches that the model embeds together
+    max_batch: int = Field(default=8, gt=0, le=64)  # searches that the model embeds together
     queue_timeout_seconds: float = Field(default=2.0, gt=0, le=60)
     refresh_seconds: float = Field(default=5.0, gt=0, le=3600)
     trace_console: bool = False

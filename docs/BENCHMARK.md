@@ -135,8 +135,13 @@ from the original one, which has the same size and speed. [Training report](TRAI
 ## Faster inference on CPU
 
 In a local arm64 container, 8-bit weights in blocks cut the model time for a photo from 96.3 to 50.3 ms and for a title from
-36.1 to 15.6 ms, with MRR within 0.002. Not in service and not measured in the cloud.
-[Comparison of seven variants](../experiments/cpu_runtime/README.md).
+36.1 to 15.6 ms, with MRR within 0.002. [Comparison of seven variants](../experiments/cpu_runtime/README.md).
+
+On Cloud Run, with both releases served in turn by one instance, the 8-bit model took text search from 292 to 149 ms
+at p50 with one client, and a combined search from 582 to 479 ms. It started in 23 s against 36 s, one sample each.
+MRR on 300 queries per type changed by at most 0.0013, with every interval containing 0. With 8 clients one instance
+refused up to 27% of combined requests after 2 s in its queue; PyTorch kept them waiting at Cloud Run instead.
+[Results and the thread setting that made the difference](../experiments/batching/README.md).
 
 ## Query rewriting with Gemini
 
