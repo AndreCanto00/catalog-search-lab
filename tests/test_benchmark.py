@@ -6,6 +6,7 @@ import pytest
 
 from catalog_search.baselines import LexicalIndex, color_histogram, top
 from catalog_search.data.abo import load_manifest, rejection, select_candidates
+from catalog_search.data.all_photos import load_v4, unused_listings
 from catalog_search.data.gallery import check_gallery, load_gallery, other_photos, select_photos
 from catalog_search.data.queries import build_queries, check_integrity, freeze_queries, load_queries
 from catalog_search.data.schema import GalleryPhotos
@@ -195,3 +196,34 @@ def test_v3_photos_come_from_the_listing_of_the_manifest(products):
     )
     foreign = listing(product.product_id, [main, query, "z"], domain_name="elsewhere")
     assert other_photos([foreign, own], [product]) == {product.product_id: ["x", "y"]}
+
+
+def test_v4_shares_no_product_photo_or_title_with_v1_and_v2(products):
+    v4, used = load_v4(BENCHMARK), products + load_manifest(BENCHMARK / "v2")
+    assert len(v4) == 5_000
+    entries = [
+        GalleryPhotos(product_id=p.product_id, photos=(p.gallery_image, *p.other_photos))
+        for p in v4
+    ]
+    check_gallery(v4, entries)
+    photos = {ref.sha256 for p in used for ref in (p.query_image, p.gallery_image)}
+    photos |= {ref.sha256 for entry in load_gallery(BENCHMARK) for ref in entry.photos}
+    assert not photos & {ref.sha256 for entry in entries for ref in entry.photos}
+    assert not photos & {p.query_image.sha256 for p in v4}
+    assert not {p.product_id for p in used} & {p.product_id for p in v4}
+    titles = {t.casefold() for p in used for t in (p.title, p.title_other) if t}
+    assert not titles & {p.title.casefold() for p in v4}
+
+
+def test_v4_drops_listings_linked_to_a_used_product_through_another_listing():
+    german = {"item_name": [{"language_tag": "de_DE", "value": "Rote Lampe"}]}
+    listings = [
+        listing("USED", ["1", "2"], "Red lamp"),
+        listing("BRIDGE", ["2"], "Rote Lampe"),  # not eligible: one photo
+        listing("LINKED", ["3", "4"], **german),
+        listing("FREE", ["5", "6"], "Oak chair"),
+    ]
+    rejected = Counter()
+    chosen = unused_listings(listings, {"USED"}, set("123456"), rejected)
+    assert [c["item_id"] for c in chosen] == ["FREE"]
+    assert rejected["linked_to_a_v1_or_v2_product"] == 2

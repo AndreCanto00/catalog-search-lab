@@ -8,7 +8,13 @@ import numpy as np
 from PIL import Image
 
 from catalog_search.data.abo import load_manifest
-from catalog_search.data.schema import Product
+from catalog_search.data.all_photos import (
+    held_out_photos,
+    load_training_photos,
+    load_v4,
+    title_key,
+)
+from catalog_search.data.schema import GalleryPhotos, PhotoProduct, Product
 
 RUN = 8  # products of one type that stay together in a batch
 
@@ -19,6 +25,36 @@ def training_products(benchmark: Path) -> list[Product]:
     train = [p for p in products if p.split == "train"]
     check_no_leak(train, [p for p in products if p.split != "train"])
     return train
+
+
+def training_photos(benchmark: Path) -> list[GalleryPhotos]:
+    """All photos of each training product, main photo first, in the order of training_products.
+
+    The v1 or v2 query photo is not in the list. Raises if a photo belongs to a held-out product.
+    """
+    products, photos = training_products(benchmark), load_training_photos(benchmark)
+    if [p.product_id for p in products] != [entry.product_id for entry in photos]:
+        raise ValueError("The photos and the training split list different products")
+    v4 = load_v4(benchmark)
+    check_no_photo_leak(products, photos, held_out_photos(benchmark, v4), v4)
+    return photos
+
+
+def check_no_photo_leak(
+    train: Sequence[Product],
+    photos: Sequence[GalleryPhotos],
+    held_out: set[str],
+    v4: Sequence[PhotoProduct],
+) -> None:
+    ours = {ref.sha256 for entry in photos for ref in entry.photos}
+    ours |= {ref.sha256 for p in train for ref in (p.query_image, p.gallery_image)}
+    if shared := ours & held_out:
+        raise ValueError(f"{len(shared)} held-out photos are in training")
+    titles = {title_key(t) for p in train for t in (p.title, p.title_other) if t}
+    if {p.product_id for p in train} & {p.product_id for p in v4}:
+        raise ValueError("A held-out v4 product is in training")
+    if titles & {title_key(p.title) for p in v4}:
+        raise ValueError("A held-out v4 title is in training")
 
 
 def check_no_leak(train: Sequence[Product], held_out: Sequence[Product]) -> None:

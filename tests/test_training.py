@@ -11,7 +11,16 @@ import pytest
 from PIL import Image
 
 from catalog_search.data.abo import load_manifest
-from catalog_search.training.data import batches, check_no_leak, random_crop, training_products
+from catalog_search.data.all_photos import held_out_photos, load_v4
+from catalog_search.data.gallery import load_gallery
+from catalog_search.training.data import (
+    batches,
+    check_no_leak,
+    check_no_photo_leak,
+    random_crop,
+    training_photos,
+    training_products,
+)
 
 BENCHMARK = Path(__file__).parent.parent / "benchmark"
 
@@ -31,6 +40,35 @@ def test_a_held_out_photo_in_training_is_rejected(products):
     stolen = products[0].model_copy(update={"query_image": test.gallery_image})
     with pytest.raises(ValueError, match="held-out"):
         check_no_leak([stolen], [test])
+
+
+def test_all_training_photos_are_free_of_held_out_photos(products):
+    photos = training_photos(BENCHMARK)
+    assert [entry.product_id for entry in photos] == [p.product_id for p in products]
+    assert all(
+        entry.photos[0] == p.gallery_image and p.query_image not in entry.photos
+        for entry, p in zip(photos, products, strict=True)
+    )
+
+
+def test_a_held_out_extra_photo_or_v4_title_is_rejected(products):
+    v4 = load_v4(BENCHMARK)
+    held_out = held_out_photos(BENCHMARK, v4)
+    photos = training_photos(BENCHMARK)[:1]
+    validation = {p.product_id for p in load_manifest(BENCHMARK) if p.split == "validation"}
+    from_v3 = next(
+        g.photos[1]
+        for g in load_gallery(BENCHMARK)
+        if g.product_id in validation and len(g.photos) > 1
+    )
+    from_v4 = next(p.other_photos[0] for p in v4 if p.other_photos)
+    for stolen in (from_v3, from_v4, v4[0].query_image):
+        leak = photos[0].model_copy(update={"photos": (*photos[0].photos, stolen)})
+        with pytest.raises(ValueError, match="held-out photos"):
+            check_no_photo_leak(products[:1], [leak], held_out, v4)
+    named = products[0].model_copy(update={"title": v4[0].title.upper()})
+    with pytest.raises(ValueError, match="v4 title"):
+        check_no_photo_leak([named], photos, held_out, v4)
 
 
 def test_batches_use_each_product_once_and_repeat_with_the_same_seed(products):

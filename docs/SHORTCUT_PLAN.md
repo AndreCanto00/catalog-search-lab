@@ -1,6 +1,6 @@
 # Plan: stop the model from matching the kind of shot
 
-**Status: plan only. No run has been made.** Commit this file before the first training run. Later changes go in the
+**Status: data frozen, no training run made.** Later changes go in the
 section [Changes](#changes), with a date and a reason.
 
 ## Question
@@ -100,9 +100,9 @@ If `more_photos` does as well as `shot_negatives`, the explanation is more data,
 
 The owner writes S4 and S5 by hand.
 
-- [ ] **S1** Freeze v4 in `benchmark/v4`. It needs its own record type, because `Product` requires an English title and
+- [x] **S1** Freeze v4 in `benchmark/v4`. It needs its own record type, because `Product` requires an English title and
   a description. **Accept:** the leak check passes, and a second build gives the same hashes.
-- [ ] **S2** Freeze the extra training photos. **Accept:** a test injects a held-out photo and training refuses it.
+- [x] **S2** Freeze the extra training photos. **Accept:** a test injects a held-out photo and training refuses it.
 - [ ] **S3** Make the shot groups and contact sheets. **Accept:** the owner has looked at them and recorded a decision.
 - [ ] **S4, owner** `photo_loss(photo, gallery, scale)`: cross-entropy over the main photos and the other query photos,
   leaving out the query itself. **Accept:**
@@ -131,4 +131,11 @@ Pro, plus validation. No cloud is needed.
 
 ## Changes
 
-None.
+2026-12-25, before any training run. No rule changed.
+
+- v4 is frozen in `benchmark/v4`: 5,000 test products with 21,050 gallery photos. The final count of unused product groups
+  is 9,657, not 9,655.
+- After the checks, 29,556 extra training photos remain of 29,737. Four were dropped because a held-out product uses them.
+- The leak check does not cover secondary photos of v2 test products that no evaluation uses.
+- The shot groups are described in [`experiments/shot_shortcut`](../experiments/shot_shortcut/README.md). The decision on
+  `same_shot` is open.

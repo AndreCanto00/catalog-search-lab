@@ -9,7 +9,7 @@ import gzip
 import hashlib
 import json
 from collections import Counter
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -25,10 +25,12 @@ from catalog_search.data.abo import (
     write_atomic,
 )
 from catalog_search.data.queries import NEAR_IDENTICAL_BITS
-from catalog_search.data.schema import GalleryPhotos, ImageRef, Product
+from catalog_search.data.schema import GalleryPhotos, ImageRef, PhotoProduct, Product
 
 
-def other_photos(listings: Iterable[Listing], products: list[Product]) -> dict[str, list[str]]:
+def other_photos(
+    listings: Iterable[Listing], products: Sequence[Product | PhotoProduct]
+) -> dict[str, list[str]]:
     """IDs of the photos that each product's own listing has beyond its two v1 photos, in order."""
     wanted = {p.product_id: p for p in products}
     found: dict[str, list[str]] = {}
@@ -49,7 +51,9 @@ def other_photos(listings: Iterable[Listing], products: list[Product]) -> dict[s
 
 
 def select_photos(
-    products: list[Product], candidates: dict[str, list[ImageRef]], rejected: Counter[str]
+    products: Sequence[Product | PhotoProduct],
+    candidates: dict[str, list[ImageRef]],
+    rejected: Counter[str],
 ) -> list[GalleryPhotos]:
     """The main photo, then the others that cannot leak the query or belong to two products."""
     owners = Counter(
@@ -80,7 +84,7 @@ def select_photos(
     return out
 
 
-def check_gallery(products: list[Product], gallery: list[GalleryPhotos]) -> None:
+def check_gallery(products: Sequence[Product | PhotoProduct], gallery: list[GalleryPhotos]) -> None:
     """Raise when a query photo is in the gallery or a photo belongs to two products."""
     if [g.product_id for g in gallery] != [p.product_id for p in products]:
         raise ValueError("The gallery and the manifest list different products")

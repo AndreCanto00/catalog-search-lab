@@ -43,6 +43,19 @@ class GalleryPhotos(Record):
     photos: tuple[ImageRef, ...]
 
 
+class PhotoProduct(Record):
+    """One product of protocol v4: a title in any language, no description, all its photos."""
+
+    product_id: Annotated[str, StringConstraints(pattern=r"^[A-Z0-9]{10}$")]
+    domain: Text
+    product_type: Text
+    title: Text
+    title_language: Text
+    query_image: ImageRef
+    gallery_image: ImageRef  # the main photo
+    other_photos: tuple[ImageRef, ...] = ()  # more gallery photos, never the query photo
+
+
 class Query(Record):
     query_id: Text
     query_set: QuerySet

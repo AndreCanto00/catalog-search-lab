@@ -1,0 +1,87 @@
+{
+ "protocol_version": "4",
+ "training": {
+  "sha256": "aa1aa82a0f9c3c00d73345d27bc22b704d5338b86405f1c243ab48da12a5f524",
+  "products": 8246,
+  "photos_beyond_query_and_main": 29556,
+  "products_by_photos_beyond_query_and_main": {
+   "0": 449,
+   "1": 560,
+   "2": 1133,
+   "3": 1577,
+   "4": 2246,
+   "5": 1269,
+   "6": 677,
+   "7": 193,
+   "8": 84,
+   "9": 31,
+   "10": 11,
+   "11": 6,
+   "12": 5,
+   "13": 3,
+   "15": 1,
+   "16": 1
+  },
+  "rejected_photos": {
+   "looks_like_the_query_photo": 173,
+   "repeated_in_product": 2,
+   "used_by_a_held_out_product": 4,
+   "used_by_another_product": 2
+  }
+ },
+ "test": {
+  "sha256": "a1c4437b9b8ca972caa14dc4ab20a2aa3bcc26cf6c313284e22ef971c510420c",
+  "products": 5000,
+  "gallery_photos": 21050,
+  "products_by_gallery_photos": {
+   "1": 433,
+   "2": 454,
+   "3": 801,
+   "4": 1238,
+   "5": 877,
+   "6": 728,
+   "7": 284,
+   "8": 125,
+   "9": 30,
+   "10": 9,
+   "11": 11,
+   "12": 3,
+   "13": 5,
+   "15": 1,
+   "16": 1
+  },
+  "title_languages": {
+   "es_MX": 902,
+   "es_ES": 702,
+   "fr_FR": 646,
+   "it_IT": 575,
+   "ja_JP": 328,
+   "de_DE": 280,
+   "nl_NL": 272,
+   "en_IN": 250,
+   "en_US": 229,
+   "en_CA": 208,
+   "en_GB": 204,
+   "sv_SE": 204,
+   "tr_TR": 74,
+   "en_AU": 51,
+   "en_SG": 42,
+   "en_AE": 30,
+   "pl_PL": 2,
+   "pt_BR": 1
+  },
+  "product_types": 349,
+  "rejected": {
+   "looks_like_the_query_photo": 150,
+   "unreadable_or_repeated_product_photo": 1,
+   "used_by_another_product": 1
+  }
+ },
+ "unused_product_groups": 9657,
+ "listings_skipped": {
+  "excluded_product_type": 64853,
+  "linked_to_a_v1_or_v2_product": 58485,
+  "missing_main_or_second_image": 8382,
+  "variant_of_selected_product": 4341
+ }
+}
