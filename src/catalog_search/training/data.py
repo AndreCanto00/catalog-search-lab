@@ -14,7 +14,7 @@ from catalog_search.data.all_photos import (
     load_v4,
     title_key,
 )
-from catalog_search.data.schema import GalleryPhotos, PhotoProduct, Product
+from catalog_search.data.schema import GalleryPhotos, ImageRef, PhotoProduct, Product
 
 RUN = 8  # products of one type that stay together in a batch
 
@@ -87,6 +87,55 @@ def batches(
         order = [row for i in rng.permutation(len(runs)) for row in runs[i]]
     for start in range(0, len(order) - size + 1, size):
         yield order[start : start + size]
+
+
+Pairs = list[tuple[int, int]]  # product row, and which of its query photos to use
+
+
+def photo_batches(
+    products: Sequence[Product],
+    size: int,
+    seed: tuple[int, int],
+    same_type: bool,
+    photo_counts: Sequence[int] | None,
+) -> Iterator[Pairs]:
+    """The products of `batches`, each with its first query photo or a random one.
+
+    `seed` is the run's seed and the epoch. The photos have their own random numbers, so the
+    products and the crops do not change when the photos do.
+    """
+    for step, rows in enumerate(batches(products, size, np.random.default_rng(seed), same_type)):
+        rng = np.random.default_rng([*seed, step, 1])
+        yield [(r, int(rng.integers(photo_counts[r])) if photo_counts else 0) for r in rows]
+
+
+def shot_batches(
+    shots: Sequence[Sequence[int]], size: int, rng: np.random.Generator
+) -> Iterator[Pairs]:
+    """Yield batches whose query photos often show the same kind of shot.
+
+    `shots[row][k]` is the shot group of query photo `k` of product `row`. Each batch is a list of
+    `size` pairs `(row, k)`.
+
+    - A product appears at most once per epoch, so no batch holds two photos of one product.
+    - There are exactly `len(shots) // size` batches, as many as in the other runs.
+    - All random choices come from `rng`. Over many epochs every photo should get its turn.
+    """
+    raise NotImplementedError("Task S5 of docs/SHORTCUT_PLAN.md")
+
+
+def query_photos(
+    products: Sequence[Product], photos: Sequence[GalleryPhotos]
+) -> list[tuple[ImageRef, ...]]:
+    """The secondary photos of each product: its v1 or v2 query photo first, then the others."""
+    return [(p.query_image, *entry.photos[1:]) for p, entry in zip(products, photos, strict=True)]
+
+
+def shot_groups(queries: Sequence[Sequence[ImageRef]], saved: Path) -> list[list[int]]:
+    """Read the groups that experiments/shot_shortcut/groups.py wrote for these photos."""
+    with np.load(saved) as data:
+        group = dict(zip(data["sha256"].tolist(), data["group"].tolist(), strict=True))
+    return [[group[ref.sha256] for ref in refs] for refs in queries]
 
 
 def random_crop(image: Image.Image, rng: np.random.Generator, smallest: float = 0.5) -> Image.Image:

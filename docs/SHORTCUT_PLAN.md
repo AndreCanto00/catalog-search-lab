@@ -103,18 +103,18 @@ The owner writes S4 and S5 by hand.
 - [x] **S1** Freeze v4 in `benchmark/v4`. It needs its own record type, because `Product` requires an English title and
   a description. **Accept:** the leak check passes, and a second build gives the same hashes.
 - [x] **S2** Freeze the extra training photos. **Accept:** a test injects a held-out photo and training refuses it.
-- [ ] **S3** Make the shot groups and contact sheets. **Accept:** the owner has looked at them and recorded a decision.
+- [x] **S3** Make the shot groups and contact sheets. **Accept:** the owner has looked at them and recorded a decision.
 - [ ] **S4, owner** `photo_loss(photo, gallery, scale)`: cross-entropy over the main photos and the other query photos,
   leaving out the query itself. **Accept:**
   - it equals a slow version written with loops on a small batch;
   - a query never counts as its own wrong answer;
   - the loss rises when two query photos of different products move closer.
-- [ ] **S5, owner** `shot_batches(photos_by_product, shots, size, rng)`: yields pairs of product and query photo.
+- [ ] **S5, owner** `shot_batches(shots, size, rng)`: yields pairs of product and query photo.
   **Accept:**
   - each product appears at most once per epoch;
   - the same seed gives the same batches;
   - batches hold clearly more pairs of the same shot group than random ones.
-- [ ] **S6** Add the runs, seeds and all-photo scoring to the training code. **Accept:** the released adapter gives
+- [x] **S6** Add the runs, seeds and all-photo scoring to the training code. **Accept:** the released adapter gives
   0.798 and 0.704 again on validation.
 - [ ] **S7** Train the 12 runs, then choose. **Accept:** every run has a result file, and the choice is committed.
 - [ ] **S8** Open v4 once and write the report. **Accept:** each rule above is answered yes or no.
@@ -137,5 +137,10 @@ Pro, plus validation. No cloud is needed.
   is 9,657, not 9,655.
 - After the checks, 29,556 extra training photos remain of 29,737. Four were dropped because a held-out product uses them.
 - The leak check does not cover secondary photos of v2 test products that no evaluation uses.
-- The shot groups are described in [`experiments/shot_shortcut`](../experiments/shot_shortcut/README.md). The decision on
-  `same_shot` is open.
+- The shot groups are described in [`experiments/shot_shortcut`](../experiments/shot_shortcut/README.md). The owner keeps
+  `same_shot`.
+- `shot_batches` takes only the shot groups, listed by product. The photo list was redundant.
+- `photo_loss` changes one direction only: from query photo to catalog. The direction from catalog to query photo stays
+  as in the released recipe, so that `shot_negatives` differs from `more_photos` by one thing.
+- The guard uses the released weights: 0.4 for the photo and 0.05 for words.
+- S6 passes: scored with the new code, the released adapter gives 0.7979 with one photo and 0.7039 with all.

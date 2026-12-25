@@ -88,7 +88,11 @@ def reciprocal(ranks: Ranks) -> npt.NDArray[np.float64]:
 
 def mrr_change(new: Ranks, old: Ranks, samples: int = 2_000) -> list[float]:
     """Change in MRR@100 with a 95% bootstrap interval over the same queries."""
-    change = reciprocal(new) - reciprocal(old)
+    return interval(reciprocal(new) - reciprocal(old), samples)
+
+
+def interval(change: npt.NDArray[np.float64], samples: int = 2_000) -> list[float]:
+    """Mean of a change per query with its 95% bootstrap interval."""
     rng = np.random.default_rng(0)
     means = [change[rng.integers(0, len(change), len(change))].mean() for _ in range(samples)]
     low, high = np.percentile(means, [2.5, 97.5])

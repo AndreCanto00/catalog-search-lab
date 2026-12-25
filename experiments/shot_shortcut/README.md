@@ -26,7 +26,7 @@ Plain vectors group products. After the subtraction, photos of one product sprea
 similar products, so `same_shot` partly repeats the earlier `same_type` run, which did not help. One seed and one number
 of groups were tried.
 
-**Decision of the owner:** open.
+**Decision of the owner, 2026-12-25:** keep `same_shot`. `shot_negatives` tests the loss without these groups.
 
 ```bash
 uv run --group train python experiments/shot_shortcut/groups.py   # writes groups.json and the contact sheets
