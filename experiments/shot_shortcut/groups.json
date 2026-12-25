@@ -1,0 +1,482 @@
+{
+ "model": "google/siglip2-base-patch16-224@75de2d55ec2d",
+ "photos": 46048,
+ "products": 8246,
+ "groups": 32,
+ "residual": {
+  "shared_information_with_product_type": 0.2532,
+  "shared_information_with_main_or_not": 0.0886,
+  "photo_pairs_of_one_product_in_one_group": 0.0906,
+  "groups": [
+   {
+    "group": 0,
+    "photos": 1080,
+    "main_photos": 0.003,
+    "product_types": 61,
+    "largest_type_share": 0.841
+   },
+   {
+    "group": 1,
+    "photos": 2544,
+    "main_photos": 0.495,
+    "product_types": 225,
+    "largest_type_share": 0.135
+   },
+   {
+    "group": 2,
+    "photos": 1341,
+    "main_photos": 0.0,
+    "product_types": 127,
+    "largest_type_share": 0.481
+   },
+   {
+    "group": 3,
+    "photos": 1598,
+    "main_photos": 0.209,
+    "product_types": 194,
+    "largest_type_share": 0.143
+   },
+   {
+    "group": 4,
+    "photos": 899,
+    "main_photos": 0.03,
+    "product_types": 114,
+    "largest_type_share": 0.595
+   },
+   {
+    "group": 5,
+    "photos": 1063,
+    "main_photos": 0.006,
+    "product_types": 29,
+    "largest_type_share": 0.964
+   },
+   {
+    "group": 6,
+    "photos": 935,
+    "main_photos": 0.088,
+    "product_types": 163,
+    "largest_type_share": 0.164
+   },
+   {
+    "group": 7,
+    "photos": 2054,
+    "main_photos": 0.003,
+    "product_types": 228,
+    "largest_type_share": 0.074
+   },
+   {
+    "group": 8,
+    "photos": 1257,
+    "main_photos": 0.038,
+    "product_types": 105,
+    "largest_type_share": 0.126
+   },
+   {
+    "group": 9,
+    "photos": 2203,
+    "main_photos": 0.472,
+    "product_types": 59,
+    "largest_type_share": 0.752
+   },
+   {
+    "group": 10,
+    "photos": 928,
+    "main_photos": 0.686,
+    "product_types": 34,
+    "largest_type_share": 0.871
+   },
+   {
+    "group": 11,
+    "photos": 1513,
+    "main_photos": 0.013,
+    "product_types": 139,
+    "largest_type_share": 0.25
+   },
+   {
+    "group": 12,
+    "photos": 1376,
+    "main_photos": 0.007,
+    "product_types": 164,
+    "largest_type_share": 0.086
+   },
+   {
+    "group": 13,
+    "photos": 1902,
+    "main_photos": 0.002,
+    "product_types": 196,
+    "largest_type_share": 0.389
+   },
+   {
+    "group": 14,
+    "photos": 905,
+    "main_photos": 0.267,
+    "product_types": 168,
+    "largest_type_share": 0.072
+   },
+   {
+    "group": 15,
+    "photos": 621,
+    "main_photos": 0.303,
+    "product_types": 119,
+    "largest_type_share": 0.105
+   },
+   {
+    "group": 16,
+    "photos": 1113,
+    "main_photos": 0.003,
+    "product_types": 54,
+    "largest_type_share": 0.838
+   },
+   {
+    "group": 17,
+    "photos": 1745,
+    "main_photos": 0.446,
+    "product_types": 205,
+    "largest_type_share": 0.052
+   },
+   {
+    "group": 18,
+    "photos": 1170,
+    "main_photos": 0.35,
+    "product_types": 223,
+    "largest_type_share": 0.13
+   },
+   {
+    "group": 19,
+    "photos": 1585,
+    "main_photos": 0.021,
+    "product_types": 179,
+    "largest_type_share": 0.379
+   },
+   {
+    "group": 20,
+    "photos": 1491,
+    "main_photos": 0.624,
+    "product_types": 191,
+    "largest_type_share": 0.089
+   },
+   {
+    "group": 21,
+    "photos": 1538,
+    "main_photos": 0.198,
+    "product_types": 212,
+    "largest_type_share": 0.057
+   },
+   {
+    "group": 22,
+    "photos": 1635,
+    "main_photos": 0.159,
+    "product_types": 122,
+    "largest_type_share": 0.096
+   },
+   {
+    "group": 23,
+    "photos": 1408,
+    "main_photos": 0.011,
+    "product_types": 189,
+    "largest_type_share": 0.116
+   },
+   {
+    "group": 24,
+    "photos": 910,
+    "main_photos": 0.008,
+    "product_types": 58,
+    "largest_type_share": 0.619
+   },
+   {
+    "group": 25,
+    "photos": 1625,
+    "main_photos": 0.001,
+    "product_types": 113,
+    "largest_type_share": 0.465
+   },
+   {
+    "group": 26,
+    "photos": 1342,
+    "main_photos": 0.03,
+    "product_types": 224,
+    "largest_type_share": 0.066
+   },
+   {
+    "group": 27,
+    "photos": 1017,
+    "main_photos": 0.041,
+    "product_types": 40,
+    "largest_type_share": 0.854
+   },
+   {
+    "group": 28,
+    "photos": 1274,
+    "main_photos": 0.003,
+    "product_types": 114,
+    "largest_type_share": 0.551
+   },
+   {
+    "group": 29,
+    "photos": 1102,
+    "main_photos": 0.019,
+    "product_types": 156,
+    "largest_type_share": 0.209
+   },
+   {
+    "group": 30,
+    "photos": 1991,
+    "main_photos": 0.001,
+    "product_types": 180,
+    "largest_type_share": 0.095
+   },
+   {
+    "group": 31,
+    "photos": 2883,
+    "main_photos": 0.516,
+    "product_types": 132,
+    "largest_type_share": 0.511
+   }
+  ]
+ },
+ "plain": {
+  "shared_information_with_product_type": 0.5,
+  "shared_information_with_main_or_not": 0.0244,
+  "photo_pairs_of_one_product_in_one_group": 0.6177,
+  "groups": [
+   {
+    "group": 0,
+    "photos": 1412,
+    "main_photos": 0.156,
+    "product_types": 4,
+    "largest_type_share": 0.964
+   },
+   {
+    "group": 1,
+    "photos": 1229,
+    "main_photos": 0.125,
+    "product_types": 8,
+    "largest_type_share": 0.698
+   },
+   {
+    "group": 2,
+    "photos": 774,
+    "main_photos": 0.0,
+    "product_types": 16,
+    "largest_type_share": 0.413
+   },
+   {
+    "group": 3,
+    "photos": 1931,
+    "main_photos": 0.168,
+    "product_types": 9,
+    "largest_type_share": 0.705
+   },
+   {
+    "group": 4,
+    "photos": 538,
+    "main_photos": 0.097,
+    "product_types": 34,
+    "largest_type_share": 0.478
+   },
+   {
+    "group": 5,
+    "photos": 1721,
+    "main_photos": 0.191,
+    "product_types": 3,
+    "largest_type_share": 0.968
+   },
+   {
+    "group": 6,
+    "photos": 436,
+    "main_photos": 0.234,
+    "product_types": 36,
+    "largest_type_share": 0.789
+   },
+   {
+    "group": 7,
+    "photos": 2430,
+    "main_photos": 0.166,
+    "product_types": 157,
+    "largest_type_share": 0.091
+   },
+   {
+    "group": 8,
+    "photos": 554,
+    "main_photos": 0.298,
+    "product_types": 77,
+    "largest_type_share": 0.092
+   },
+   {
+    "group": 9,
+    "photos": 1962,
+    "main_photos": 0.192,
+    "product_types": 50,
+    "largest_type_share": 0.316
+   },
+   {
+    "group": 10,
+    "photos": 981,
+    "main_photos": 0.137,
+    "product_types": 95,
+    "largest_type_share": 0.179
+   },
+   {
+    "group": 11,
+    "photos": 2362,
+    "main_photos": 0.215,
+    "product_types": 122,
+    "largest_type_share": 0.182
+   },
+   {
+    "group": 12,
+    "photos": 1034,
+    "main_photos": 0.211,
+    "product_types": 31,
+    "largest_type_share": 0.378
+   },
+   {
+    "group": 13,
+    "photos": 1290,
+    "main_photos": 0.494,
+    "product_types": 46,
+    "largest_type_share": 0.664
+   },
+   {
+    "group": 14,
+    "photos": 2338,
+    "main_photos": 0.195,
+    "product_types": 182,
+    "largest_type_share": 0.129
+   },
+   {
+    "group": 15,
+    "photos": 810,
+    "main_photos": 0.243,
+    "product_types": 134,
+    "largest_type_share": 0.123
+   },
+   {
+    "group": 16,
+    "photos": 625,
+    "main_photos": 0.53,
+    "product_types": 38,
+    "largest_type_share": 0.602
+   },
+   {
+    "group": 17,
+    "photos": 497,
+    "main_photos": 0.598,
+    "product_types": 24,
+    "largest_type_share": 0.408
+   },
+   {
+    "group": 18,
+    "photos": 1663,
+    "main_photos": 0.155,
+    "product_types": 86,
+    "largest_type_share": 0.188
+   },
+   {
+    "group": 19,
+    "photos": 1183,
+    "main_photos": 0.003,
+    "product_types": 49,
+    "largest_type_share": 0.641
+   },
+   {
+    "group": 20,
+    "photos": 2079,
+    "main_photos": 0.232,
+    "product_types": 100,
+    "largest_type_share": 0.21
+   },
+   {
+    "group": 21,
+    "photos": 727,
+    "main_photos": 0.402,
+    "product_types": 19,
+    "largest_type_share": 0.215
+   },
+   {
+    "group": 22,
+    "photos": 1246,
+    "main_photos": 0.01,
+    "product_types": 74,
+    "largest_type_share": 0.127
+   },
+   {
+    "group": 23,
+    "photos": 2014,
+    "main_photos": 0.204,
+    "product_types": 83,
+    "largest_type_share": 0.256
+   },
+   {
+    "group": 24,
+    "photos": 2215,
+    "main_photos": 0.167,
+    "product_types": 7,
+    "largest_type_share": 0.93
+   },
+   {
+    "group": 25,
+    "photos": 1950,
+    "main_photos": 0.0,
+    "product_types": 62,
+    "largest_type_share": 0.654
+   },
+   {
+    "group": 26,
+    "photos": 2060,
+    "main_photos": 0.2,
+    "product_types": 56,
+    "largest_type_share": 0.216
+   },
+   {
+    "group": 27,
+    "photos": 1789,
+    "main_photos": 0.129,
+    "product_types": 1,
+    "largest_type_share": 1.0
+   },
+   {
+    "group": 28,
+    "photos": 398,
+    "main_photos": 0.133,
+    "product_types": 10,
+    "largest_type_share": 0.52
+   },
+   {
+    "group": 29,
+    "photos": 2111,
+    "main_photos": 0.203,
+    "product_types": 18,
+    "largest_type_share": 0.382
+   },
+   {
+    "group": 30,
+    "photos": 2226,
+    "main_photos": 0.164,
+    "product_types": 69,
+    "largest_type_share": 0.263
+   },
+   {
+    "group": 31,
+    "photos": 1463,
+    "main_photos": 0.014,
+    "product_types": 185,
+    "largest_type_share": 0.341
+   }
+  ]
+ },
+ "environment": {
+  "processor": "Apple M4 Pro",
+  "logical_cpus": 12,
+  "memory_gb": 24.0,
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "python": "3.12.12",
+  "packages": {
+   "numpy": "2.5.5",
+   "torch": "2.16.0",
+   "transformers": "5.27.1"
+  },
+  "git_commit": "f2e8800e948c11ceb5e83243d85bac32c483c56b",
+  "git_dirty": true
+ }
+}
