@@ -1,0 +1,113 @@
+/* The cutting mat of the local demo. --now marks the right product and nothing else. */
+@font-face {
+  font-family: "Archivo Narrow";
+  src: url("archivo-narrow-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --mat: #0f5148;
+  --cut: #0a3b34;
+  --line: #ffffff12;
+  --edge: #86bdb2;
+  --print: #ffffff;
+  --ink: #0b2421;
+  --text: #ffffff;
+  --quiet: #c4e0da;
+  --now: #ffd43b;
+  --alert: #ffc2b8;
+  --frame: "Archivo Narrow", "Arial Narrow", system-ui, sans-serif;
+  --space: clamp(1rem, 2.5vw, 2rem);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --mat: #0a2c28; --cut: #061d1a; --print: #dfe4e3; }
+}
+@media (prefers-contrast: more) {
+  :root { --quiet: var(--text); --edge: var(--text); --line: transparent; }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--mat); }
+body { margin: 0 auto; max-width: 60rem; padding: var(--space); color: var(--text); font: 1rem/1.5 system-ui, sans-serif; }
+h1, h2, h3 { margin: 0; font-family: var(--frame); font-weight: 600; line-height: 1.1; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 6vw, 3.25rem); letter-spacing: -0.015em; }
+h2 { font-size: 1.75rem; }
+h3 { margin: 1.5rem 0 0.75rem; font-size: 1.25rem; }
+p { margin: 0; max-width: 42rem; }
+header p:first-child { font-weight: 600; color: var(--quiet); }
+header p:last-child { margin-top: 0.75rem; font-size: 1.125rem; }
+section { margin-top: calc(var(--space) * 2); }
+section > p, #offer, #own { margin-top: 1rem; }
+a { color: inherit; }
+main li a { display: inline-block; padding-block: 0.625rem; }
+.quiet, footer { color: var(--quiet); font-size: 0.9375rem; }
+#own > .quiet { margin-top: 1rem; }
+:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+
+.print { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 2px; background: var(--print); color: var(--ink); }
+.print img { display: block; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.print > p { display: grid; place-content: center; height: 100%; padding: 8%; text-align: center; overflow-wrap: anywhere; }
+.print.empty { border: 2px dashed var(--edge); background: var(--cut); color: var(--quiet); }
+.print.right { outline: 4px solid var(--now); outline-offset: 3px; }
+
+fieldset { min-width: 0; margin: 1rem 0 0; padding: 0; border: 0; }
+legend { padding: 0; margin-bottom: 0.5rem; font-weight: 600; }
+.options { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0.75rem; }
+.options label { position: relative; cursor: pointer; }
+.options input, .switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.options .print { outline: 2px solid transparent; outline-offset: 2px; }
+.options input:checked + .print { outline: 3px solid var(--text); }
+.options input:focus-visible + .print { outline: 3px dashed var(--text); outline-offset: 5px; }
+.switch { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--edge); border-radius: 0.375rem; background: var(--cut); }
+.switch label { position: relative; display: grid; flex: 1 1 auto; }
+.switch span { display: grid; place-content: center; min-height: 2.75rem; padding: 0 1.25rem; border-radius: 0.3rem; text-align: center; }
+.switch input:checked + span { background: var(--text); color: var(--ink); font-weight: 600; }
+.switch input:focus-visible + span { outline: 3px solid var(--text); outline-offset: 3px; }
+
+.bench {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem var(--space);
+  max-width: 44rem;
+  margin-top: 1.25rem;
+  padding: var(--space);
+  border: 1px solid var(--edge);
+  background:
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 1.5rem 1.5rem,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 1.5rem 1.5rem;
+}
+figure { min-width: 0; margin: 0; }
+figcaption { margin-top: 0.75rem; overflow-wrap: anywhere; }
+#verdict { grid-column: 1 / -1; min-height: 3em; font: 600 1.375rem/1.25 var(--frame); }
+
+.sheet { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem 1rem; margin: 0; padding: 0; list-style: none; }
+.sheet .rank { display: block; font: 600 1.125rem/1.8 var(--frame); }
+.sheet .name { display: -webkit-box; overflow: hidden; margin-top: 0.5rem; font-size: 0.9375rem; line-height: 1.35; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.sheet .tag { display: block; margin-top: 0.25rem; font-size: 0.9375rem; font-weight: 600; color: var(--now); }
+
+.main { min-height: 2.75rem; margin-top: 1rem; padding: 0 1.25rem; border: 0; border-radius: 0.375rem; background: var(--text); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+progress { width: min(100%, 24rem); height: 0.75rem; margin-top: 1rem; accent-color: var(--text); }
+#status { min-height: 1.5rem; margin-top: 0.5rem; color: var(--quiet); }
+#problem:not(:empty) { margin-top: 0.5rem; padding: 1rem; border: 2px solid var(--alert); border-radius: 0.375rem; background: var(--cut); }
+#slot input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+#slot label { display: grid; place-content: center; height: 100%; padding: 8%; text-align: center; pointer-events: none; }
+#slot strong { font: 600 1.5rem/1.2 var(--frame); color: var(--text); text-decoration: underline; text-underline-offset: 0.2em; }
+#slot:not(.empty) label { display: none; }
+#slot:has(:focus-visible) { outline: 3px solid var(--text); outline-offset: 3px; }
+#change { display: inline-block; padding-block: 0.625rem; text-decoration: underline; cursor: pointer; }
+[aria-busy="true"] :is(#match, #match-name, #hits) { opacity: 0.45; }
+body.dropping #slot { outline: 4px dashed var(--text); outline-offset: 3px; }
+footer { margin-top: calc(var(--space) * 2); }
+footer p { max-width: none; font-size: 0.875rem; }
+
+@media (max-width: 40rem) {
+  body { padding: 1rem; }
+  .bench { gap: 0.75rem; padding: 0.75rem; }
+  .options { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sheet { grid-template-columns: repeat(auto-fill, minmax(min(8rem, 100%), 1fr)); }
+  #slot strong { font-size: 1.125rem; }
+  #slot span, .print.empty > p { font-size: 0.875rem; }
+}

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="See how extra catalog photos break a product search, then search with your own photo in the browser.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; img-src 'self' blob:; form-action 'none'; base-uri 'none'">
+<title>Catalog Search Lab: more photos made the search worse</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" type="module"></script>
+</head>
+<body>
+<header>
+  <p>Catalog Search Lab</p>
+  <h1>More photos made the search worse</h1>
+  <p>This model finds a product from a photo. Give the catalog every photo of each product instead of one,
+    and it starts to match the kind of shot before the product.</p>
+</header>
+
+<main>
+  <section aria-labelledby="finding-title">
+    <h2 id="finding-title">See it fail</h2>
+    <fieldset id="cases"><legend>Search photo</legend><div class="options"></div></fieldset>
+    <fieldset id="index">
+      <legend>Photos in the catalog for each product</legend>
+      <div class="switch">
+        <label><input type="radio" name="index" value="one" checked><span>Main photo only</span></label>
+        <label><input type="radio" name="index" value="all"><span>All photos</span></label>
+      </div>
+    </fieldset>
+    <div class="bench">
+      <figure><div id="query" class="print"></div><figcaption>Search photo</figcaption></figure>
+      <figure><div id="first" class="print"></div><figcaption id="first-name"></figcaption></figure>
+      <p id="verdict" role="status"></p>
+    </div>
+    <h3>First five results</h3>
+    <ol id="top" class="sheet"></ol>
+    <div id="missing" hidden>
+      <h3>The right product</h3>
+      <div class="sheet"></div>
+    </div>
+    <p id="totals"></p>
+    <p class="quiet">These searches were computed in advance on the validation products and are only shown here. The eight photos
+      were chosen by hand.</p>
+  </section>
+
+  <section aria-labelledby="own-title">
+    <h2 id="own-title">Search with your own photo</h2>
+    <div id="offer">
+      <p>The model runs in your browser. Your photo stays on this device. Loading takes one download of
+        about 140 MB.</p>
+      <button id="load" class="main" type="button">Load the model</button>
+      <div id="loading" hidden><progress max="1" value="0" aria-label="Download"></progress></div>
+    </div>
+    <p id="status" role="status"></p>
+    <p id="problem" role="alert"></p>
+    <div id="own" hidden>
+      <div class="bench">
+        <figure>
+          <div id="slot" class="print empty">
+            <input id="photo" type="file" accept="image/*" aria-label="Your photo" aria-describedby="photo-help">
+            <label for="photo"><strong>Add a photo</strong><span id="photo-help">Choose, drop or paste one</span></label>
+          </div>
+          <figcaption><label id="change" for="photo" hidden>Choose another photo</label></figcaption>
+        </figure>
+        <figure><div id="match" class="print empty"><p>The closest product appears here</p></div>
+          <figcaption id="match-name"></figcaption></figure>
+      </div>
+      <p class="quiet">The catalog has 10,000 products, mostly shoes, food, furniture and things for the home. A product
+        that is not in it still gets a closest match. The model was measured on catalog photos, never on photos taken by
+        customers, so expect more mistakes there.</p>
+      <div id="found" hidden>
+        <h3>Closest products</h3>
+        <ol id="hits" class="sheet"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="more-title">
+    <h2 id="more-title">How it was found and what was tried</h2>
+    <p>A new training loss made the failure smaller, but photo and title searches lost more than the rule allowed, so that model
+      was not released. The full project also has a service with versioned indexes, rollback and tests, which this page does
+      not run.</p>
+    <ul>
+      <li><a href="https://github.com/AndreCanto00/catalog-search-lab">Code and results</a></li>
+      <li><a href="https://github.com/AndreCanto00/catalog-search-lab/blob/main/experiments/gallery_photos/README.md">Why more photos hurt</a></li>
+      <li><a href="https://github.com/AndreCanto00/catalog-search-lab/blob/main/experiments/shot_shortcut/README.md">The training experiment</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>Product data and photos: Amazon Berkeley Objects, credit Amazon.com,
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Dataset by Matthieu Guillaumin, Thomas Dideriksen,
+    Kenan Deng, Himanshu Arora, Jasmine Collins and Jitendra Malik. Independent project, not endorsed by Amazon.
+    Model: SigLIP 2 by Google, <a href="Apache-2.0.txt">Apache 2.0</a>, changed here: fine-tuned and reduced to 8 bits.
+    Runtime: ONNX Runtime Web, <a href="onnxruntime-MIT.txt">MIT</a>.</p>
+</footer>
+</body>
+</html>

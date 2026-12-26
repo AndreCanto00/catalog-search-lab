@@ -1,4 +1,4 @@
-.PHONY: setup format check test data demo
+.PHONY: setup format check test data demo demo-site
 
 setup:
 	uv sync --locked --group agent --group train --group export
@@ -26,3 +26,8 @@ data:
 
 demo:
 	uv run python -m catalog_search.demo
+
+# The public demo as static files. It needs `make data`, protocol v3 and artifacts/exported-int8.
+demo-site:
+	uv run python demo/build.py
+	uv run python -m http.server 8010 --bind 127.0.0.1 --directory artifacts/demo-site

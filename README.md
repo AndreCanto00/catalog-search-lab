@@ -7,7 +7,8 @@ fine-tuned model and the service, and shows where the model goes wrong.**
 
 Indexing every catalog photo of a product, not only the main one, sounds like an easy gain. Instead, photo MRR fell from
 0.798 to 0.704. (MRR is the mean of 1 divided by the rank of the right product.) In 478 searches the right product was first with
-one photo and lost with all of them. Every time, the winner was an extra photo of another product.
+one photo and lost with all of them. Every time, the winner was an extra photo of another product. The extra photos fixed only
+126 searches.
 
 ![Five searches. The photo ranked first shows the same kind of shot as the search photo, but another product](docs/finding.png)
 
