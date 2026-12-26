@@ -1,6 +1,38 @@
-# Kinds of shot, without labels
+# Can training stop the model from matching the kind of shot?
 
-Step S3 of the [plan](../../docs/SHORTCUT_PLAN.md). No model was trained and no held-out photo was used.
+**Answer. Partly, but at too high a price, so nothing was released.** Using the other query photos of a batch as wrong answers
+raises photo MRR with all catalog photos from 0.705 to 0.730, and to 0.739 when the batch groups photos by kind of shot. More
+photos alone change nothing. But every other query type loses more than the 0.005 MRR that the rule allows. The rule was
+committed before the runs, and it keeps the reference.
+
+v1 validation, 3,001 products, mean of three seeds, MRR@100:
+
+| Run | Photo, all photos | Photo, one photo | Title | Other language | Photo and title | Allowed |
+| --- | --- | --- | --- | --- | --- | --- |
+| `random` | 0.7050 | 0.7986 | 0.8432 | 0.6233 | 0.9550 | reference |
+| `more_photos` | 0.7049 | 0.7973 | 0.8435 | 0.6240 | 0.9559 | yes |
+| `shot_negatives` | 0.7304 | 0.7913 | 0.8312 | 0.6150 | 0.9392 | **no** |
+| `same_shot` | **0.7386** | 0.7919 | 0.8307 | 0.6113 | 0.9364 | **no** |
+
+- **The hypothesis is supported on validation.** `shot_negatives` against `more_photos`: +0.025 [0.021, 0.031], with a gain in all three
+  seeds. The loss matters, not the extra photos.
+- **The sampler adds a little:** `same_shot` against `shot_negatives`, +0.008 [0.006, 0.010], also in all three seeds.
+- **The shortcut is smaller, not gone.** The gap between one photo and all photos falls from 0.094 to 0.053. A small part of
+  that is the one-photo score getting worse.
+- **One photo is still better.** The best score with all photos, 0.739, stays below `random` with one photo, 0.799.
+- **The cost is highest where the service is best:** photo and title loses 0.016 to 0.019.
+
+Why the other queries lose was not tested. The v4 test split was not opened: the rule chose the reference, so there was no
+new model to test. Intervals are 95% bootstrap intervals over queries and are not corrected for the number of comparisons.
+All values are in [`choice.json`](../../results/shot_shortcut/choice.json).
+
+```bash
+experiments/shot_shortcut/run.sh   # 12 runs, scores and choice; about 3.5 hours
+```
+
+## Kinds of shot, without labels
+
+Step S3 of the [plan](../../docs/SHORTCUT_PLAN.md). No held-out photo was used.
 
 **Question.** Can the training photos be grouped by how they were taken, and not by what they show?
 

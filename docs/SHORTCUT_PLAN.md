@@ -1,6 +1,6 @@
 # Plan: stop the model from matching the kind of shot
 
-**Status: data frozen, no training run made.** Later changes go in the
+**Status: done on validation. The rule chose `random`, so v4 stays closed. [Results](../experiments/shot_shortcut/README.md).** Later changes go in the
 section [Changes](#changes), with a date and a reason.
 
 ## Question
@@ -114,8 +114,8 @@ If `more_photos` does as well as `shot_negatives`, the explanation is more data,
   - batches hold clearly more pairs of the same shot group than random ones.
 - [x] **S6** Add the runs, seeds and all-photo scoring to the training code. **Accept:** the released adapter gives
   0.798 and 0.704 again on validation.
-- [ ] **S7** Train the 12 runs, then choose. **Accept:** every run has a result file, and the choice is committed.
-- [ ] **S8** Open v4 once and write the report. **Accept:** each rule above is answered yes or no.
+- [x] **S7** Train the 12 runs, then choose. **Accept:** every run has a result file, and the choice is committed.
+- [ ] **S8** (not needed: no new model was chosen) Open v4 once and write the report. **Accept:** each rule above is answered yes or no.
 
 **Compute.** The released recipe trained for 246 seconds per epoch, so 12 runs of 3 epochs are about 2.5 hours on the M4
 Pro, plus validation. No cloud is needed.
@@ -145,3 +145,8 @@ Pro, plus validation. No cloud is needed.
 - S4 and S5 were planned as the owner's own code. The owner asked Claude to write them instead.
 - `shot_batches` keeps 8 photos of one kind of shot together, the same length as the earlier `same_type` run. It was fixed
   before any result.
+
+2026-12-26, during and after the runs. No rule changed.
+
+- A cleaned `uv` cache stopped the script between runs 8 and 9. The eight finished adapters matched their checksums, and the
+  last four runs started again with the same code and settings.

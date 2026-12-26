@@ -1,0 +1,60 @@
+{
+ "base_model": "google/siglip2-base-patch16-224@75de2d55ec2d",
+ "config": {
+  "name": "more_photos-seed0",
+  "same_type": false,
+  "teacher_weight": 0.0,
+  "all_photos": true,
+  "shot_negatives": false,
+  "same_shot": false,
+  "epochs": 3,
+  "batch": 64,
+  "learning_rate": 0.0001,
+  "rank": 16,
+  "layers": 6,
+  "seed": 0
+ },
+ "training_products": 8246,
+ "learned_parameters": 589824,
+ "adapter_sha256": "db4024f3f55109be0e5ebcbeaecdc7e38b5258b54f1980ef8c9ff632430bd279",
+ "history": [
+  {
+   "epoch": 1,
+   "loss": 0.3987,
+   "train_seconds": 247
+  },
+  {
+   "epoch": 2,
+   "loss": 0.2151,
+   "train_seconds": 249
+  },
+  {
+   "epoch": 3,
+   "loss": 0.1885,
+   "train_seconds": 255
+  }
+ ],
+ "environment": {
+  "processor": "Apple M4 Pro",
+  "logical_cpus": 12,
+  "memory_gb": 24.0,
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "python": "3.12.12",
+  "packages": {
+   "numpy": "2.5.5",
+   "torch": "2.16.0",
+   "transformers": "5.27.1",
+   "peft": "0.22.0"
+  },
+  "git_commit": "abbbc05eaabef17551046d15909f8a22965e92fd",
+  "git_dirty": false
+ },
+ "validation_mrr": {
+  "image": 0.797,
+  "text": 0.8434,
+  "text_multilingual": 0.6228,
+  "fusion": 0.956,
+  "image_all_photos": 0.7073,
+  "gap": 0.0897
+ }
+}

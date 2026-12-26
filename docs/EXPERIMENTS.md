@@ -22,6 +22,7 @@ MRR is the mean of 1 divided by the rank of the right product; higher is better.
 | 15 | Do several catalog photos per product help? | **No.** Photo MRR falls from 0.798 to 0.704: details and text cards match those of other products | Keep one photo | [Gallery photos](../experiments/gallery_photos/README.md) |
 | 16 | Is the 8-bit model faster on Cloud Run? | Yes, once its idle threads stop spinning: text 292 to 149 ms, combined 582 to 479 ms with one client, same ranks | Serve the 8-bit release on CPU | [Batching](../experiments/batching/README.md) |
 | 17 | Do batches in the encoder help? | Yes in three of four settings: 8 clients on the laptop GPU, 50 to 71 combined searches per second. Unclear for PyTorch on Cloud Run | Batches of up to 8 by default | [Batching](../experiments/batching/README.md) |
+| 18 | Can training stop the model from matching the kind of shot? | Partly. With all catalog photos, photo MRR rises from 0.705 to 0.739, but photo and title falls from 0.955 to 0.936 | Not released: the rule allows a loss of 0.005 | [Shot shortcut](../experiments/shot_shortcut/README.md) |
 
 ## Rules used
 
