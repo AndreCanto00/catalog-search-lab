@@ -1,35 +1,55 @@
 # Catalog Search Lab
 
-Find the same product in a catalog from a photo, a description, or both. This is a complete retrieval
-system: a reproducible benchmark, a learned multimodal ranker, and a service that can change its index
-under load and roll it back. The task is record reconciliation: decide which catalog entry a new photo or
-description refers to, with embeddings, a fine-tuned encoder and a measured quality gate.
+**Find a product in a catalog from a photo, a description, or both. This repository holds the benchmark, the
+fine-tuned model and the service, and shows where the model goes wrong.**
 
-**On 4,990 held-out products, it ranks the right product first for 84% of combined photo and text
-queries. The TF-IDF and color-histogram baseline reaches 40%.**
+## More photos made the search worse
 
-| Queries, test split | Baseline recall@1 | This system recall@1 | This system recall@10 |
+Indexing every catalog photo of a product, not only the main one, sounds like an easy gain. Instead, photo MRR fell from
+0.798 to 0.704. (MRR is the mean of 1 divided by the rank of the right product.) In 478 searches the right product was first with
+one photo and lost with all of them. Every time, the winner was an extra photo of another product.
+
+![Five searches. The photo ranked first shows the same kind of shot as the search photo, but another product](docs/finding.png)
+
+**The model matches the kind of shot before it matches the product.** A detail finds a detail, a text card finds a text
+card. These five examples were chosen for readability from the 478.
+
+**Can training remove this?** The hypothesis, four variants and the rule for success were committed before the runs. Each
+variant was trained with three seeds:
+
+| MRR on validation, higher is better | Photo, all photos indexed | Photo, one photo indexed | Photo and title |
 | --- | --- | --- | --- |
-| Photo and title | 0.401 | **0.841** | 0.984 |
-| Title | 0.384 | **0.669** | 0.918 |
-| Photo | 0.109 | **0.614** | 0.821 |
-| Title in another language | 0.078 | **0.362** | 0.717 |
+| Reference | 0.705 | 0.799 | 0.955 |
+| More training photos | 0.705 | 0.797 | 0.956 |
+| Other search photos of the batch as wrong answers | 0.730 | 0.791 | 0.939 |
+| The same, with batches grouped by kind of shot | **0.739** | 0.792 | 0.936 |
 
-**Fine-tuning raises this further.** A LoRA adapter trained in 12 minutes on a laptop improved every query type on
-5,000 new test products, at the same model size and speed. The local demo now uses it. The
-table above and the first cloud measurements are from the original model.
+- **The loss was a cause, the amount of data was not.** The new loss gains 0.025 [0.021, 0.031]; more photos alone gain nothing.
+- **It was not released.** Photo and title, the best query type of the service, loses 0.016 to 0.019, and the rule allows
+  0.005. The index keeps one photo per product, and the new test split stays unopened.
 
-| Queries, second test split | Original recall@1 | Fine-tuned recall@1 |
+[The diagnosis](experiments/gallery_photos/README.md) · [The plan](docs/SHORTCUT_PLAN.md) ·
+[All results](experiments/shot_shortcut/README.md)
+
+## How well it works
+
+On 5,000 products that no earlier experiment had used, the model in service ranks the right product first for 88% of
+searches with photo and title. A LoRA adapter, trained in 12 minutes on a laptop, improved every query type at the same model size
+and speed:
+
+| Recall@1, second test split | SigLIP 2 | Fine-tuned, in service |
 | --- | --- | --- |
 | Photo and title | 0.835 | **0.876** |
 | Title | 0.663 | **0.699** |
 | Photo | 0.618 | **0.683** |
 | Title in another language | 0.340 | **0.406** |
 
-[How it was trained, and the two ideas that did not help](docs/TRAINING.md).
+On the first test split, a baseline with TF-IDF and color histograms reaches 0.401 for photo and title, and SigLIP 2
+reaches 0.841. [How it was trained](docs/TRAINING.md).
 
 A combined query takes 23 ms at p50 and 24 ms at p95 over local HTTP, with one client, 10,000
 products and an Apple M4 Pro. Model inference is about 80% of that time.
+This was measured with the original SigLIP 2; the fine-tuned model has the same size and encoding speed.
 [Full results, confidence intervals and limitations](docs/BENCHMARK.md).
 
 ```mermaid
@@ -119,6 +139,7 @@ Checks: `make check test`.
 [Runbook](docs/RUNBOOK.md) ·
 [Costs](docs/COSTS.md) ·
 [Demo design](docs/DEMO_DESIGN.md) ·
+[Public demo plan](docs/DEMO_PLAN.md) ·
 Decisions [0001](docs/adr/0001-prototype-audit.md),
 [0002](docs/adr/0002-encoder-index-and-fusion.md),
 [0003](docs/adr/0003-quality-workflow.md),

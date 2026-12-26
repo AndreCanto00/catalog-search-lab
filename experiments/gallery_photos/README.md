@@ -88,6 +88,7 @@ uv run python -m catalog_search.evaluation.embed --adapter models/random/epoch-3
   --output results/training/embedding_other_photos.json
 uv run python experiments/gallery_photos/compare.py experiments/gallery_photos/results.json
 uv run python experiments/gallery_photos/diagnose.py experiments/gallery_photos/diagnosis.json FOLDER
+uv run python experiments/gallery_photos/figure.py docs/finding.png
 uv run python experiments/gallery_photos/lower_weight.py experiments/gallery_photos/lower_weight.json FOLDER
 uv run python experiments/gallery_photos/index_cost.py experiments/gallery_photos/index_cost.json
 ```
