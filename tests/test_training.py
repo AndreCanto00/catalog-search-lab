@@ -137,11 +137,6 @@ def test_drawn_photos_leave_the_products_unchanged_and_belong_to_them(products):
     assert {k for batch in drawn for _, k in batch} > {0, 1, 2}
 
 
-def owner_task(task):
-    """The owner writes this function by hand. Until then its tests are expected to fail."""
-    return pytest.mark.xfail(raises=NotImplementedError, reason=f"{task} is not written yet")
-
-
 @pytest.fixture
 def shots():
     """2,000 products with one to six query photos, each in one of 32 shot groups."""
@@ -149,20 +144,17 @@ def shots():
     return [rng.integers(0, 32, rng.integers(1, 7)).tolist() for _ in range(2_000)]
 
 
-@owner_task("S5")
 def test_shot_batches_have_the_same_size_and_number_as_other_runs(shots):
     found = list(shot_batches(shots, 64, np.random.default_rng(0)))
     assert [len(batch) for batch in found] == [64] * (2_000 // 64)
 
 
-@owner_task("S5")
 def test_shot_batches_use_a_product_once_and_only_its_own_photos(shots):
     pairs = [p for batch in shot_batches(shots, 64, np.random.default_rng(0)) for p in batch]
     assert len({row for row, _ in pairs}) == len(pairs)
     assert all(0 <= k < len(shots[row]) for row, k in pairs)
 
 
-@owner_task("S5")
 def test_shot_batches_depend_only_on_the_seed(shots):
     first, again, other = (
         list(shot_batches(shots, 64, np.random.default_rng(seed))) for seed in (0, 0, 1)
@@ -171,7 +163,6 @@ def test_shot_batches_depend_only_on_the_seed(shots):
     assert first != other
 
 
-@owner_task("S5")
 def test_shot_batches_hold_at_least_twice_as_many_pairs_of_one_group(shots):
     def pairs(found):
         total = 0
@@ -186,7 +177,6 @@ def test_shot_batches_hold_at_least_twice_as_many_pairs_of_one_group(shots):
     assert pairs(shot_batches(shots, 64, np.random.default_rng(0))) >= 2 * pairs(at_random)
 
 
-@owner_task("S5")
 def test_shot_batches_reach_nearly_every_photo_over_many_epochs(shots):
     rng = np.random.default_rng(0)
     seen = {pair for _ in range(60) for batch in shot_batches(shots, 64, rng) for pair in batch}
@@ -194,7 +184,6 @@ def test_shot_batches_reach_nearly_every_photo_over_many_epochs(shots):
 
 
 PHOTO_LOSS_SETUP = """
-import sys
 import torch
 from torch.nn.functional import normalize
 from catalog_search.training.train import contrastive, photo_loss
@@ -202,10 +191,6 @@ photo = normalize(torch.tensor([[1.0, 0, 0], [0, 1, 0], [1, 1, 1]]), dim=-1)
 main = normalize(torch.tensor([[1.0, 0.5, 0], [0, 1, 0.5], [0.5, 0, 1]]), dim=-1)
 def loss(photo, scale=5.0):
     return photo_loss(photo, main, torch.tensor(scale))
-try:
-    loss(photo)
-except NotImplementedError:
-    sys.exit(77)
 """
 PHOTO_LOSS_CHECKS = {
     # Worked out separately, one query at a time, for these three products.
@@ -233,15 +218,11 @@ assert torch.isfinite(free.grad).all() and free.grad.abs().sum() > 0
 }
 
 
-@owner_task("S4")
 @pytest.mark.skipif(find_spec("peft") is None, reason="needs the train dependency group")
 @pytest.mark.parametrize("name", PHOTO_LOSS_CHECKS)
 def test_photo_loss(name):
     code = PHOTO_LOSS_SETUP + PHOTO_LOSS_CHECKS[name]
-    child = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True)
-    if child.returncode == 77:
-        raise NotImplementedError
-    assert child.returncode == 0, child.stderr
+    subprocess.run([sys.executable, "-c", code], check=True)
 
 
 SCORING_CHECK = """

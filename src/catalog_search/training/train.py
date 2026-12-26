@@ -95,7 +95,12 @@ def photo_loss(photo: torch.Tensor, gallery: torch.Tensor, scale: torch.Tensor) 
     - Catalog to photo: exactly as in `contrastive`.
     - The result is the mean of the two directions.
     """
-    raise NotImplementedError("Task S4 of docs/SHORTCUT_PLAN.md")
+    to_catalog = scale * photo @ gallery.T
+    itself = torch.eye(len(photo), dtype=torch.bool, device=photo.device)
+    to_photos = (scale * photo @ photo.T).masked_fill(itself, -torch.inf)
+    target = torch.arange(len(photo), device=photo.device)
+    from_photo = cross_entropy(torch.cat([to_catalog, to_photos], dim=1), target)
+    return (from_photo + cross_entropy(to_catalog.T, target)) / 2
 
 
 def product_loss(

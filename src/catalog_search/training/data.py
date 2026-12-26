@@ -16,7 +16,7 @@ from catalog_search.data.all_photos import (
 )
 from catalog_search.data.schema import GalleryPhotos, ImageRef, PhotoProduct, Product
 
-RUN = 8  # products of one type that stay together in a batch
+RUN = 8  # products of one type, or photos of one kind of shot, that stay together in a batch
 
 
 def training_products(benchmark: Path) -> list[Product]:
@@ -121,7 +121,18 @@ def shot_batches(
     - There are exactly `len(shots) // size` batches, as many as in the other runs.
     - All random choices come from `rng`. Over many epochs every photo should get its turn.
     """
-    raise NotImplementedError("Task S5 of docs/SHORTCUT_PLAN.md")
+    by_shot: defaultdict[int, Pairs] = defaultdict(list)
+    for row in rng.permutation(len(shots)).tolist():
+        photo = int(rng.integers(len(shots[row])))
+        by_shot[shots[row][photo]].append((row, photo))
+    runs = [
+        pairs[start : start + RUN]
+        for pairs in by_shot.values()
+        for start in range(0, len(pairs), RUN)
+    ]
+    order = [pair for i in rng.permutation(len(runs)) for pair in runs[i]]
+    for start in range(0, len(order) - size + 1, size):
+        yield order[start : start + size]
 
 
 def query_photos(

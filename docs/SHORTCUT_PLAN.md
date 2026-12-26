@@ -98,18 +98,16 @@ If `more_photos` does as well as `shot_negatives`, the explanation is more data,
 
 ## Tasks
 
-The owner writes S4 and S5 by hand.
-
 - [x] **S1** Freeze v4 in `benchmark/v4`. It needs its own record type, because `Product` requires an English title and
   a description. **Accept:** the leak check passes, and a second build gives the same hashes.
 - [x] **S2** Freeze the extra training photos. **Accept:** a test injects a held-out photo and training refuses it.
 - [x] **S3** Make the shot groups and contact sheets. **Accept:** the owner has looked at them and recorded a decision.
-- [ ] **S4, owner** `photo_loss(photo, gallery, scale)`: cross-entropy over the main photos and the other query photos,
+- [x] **S4** `photo_loss(photo, gallery, scale)`: cross-entropy over the main photos and the other query photos,
   leaving out the query itself. **Accept:**
   - it equals a slow version written with loops on a small batch;
   - a query never counts as its own wrong answer;
   - the loss rises when two query photos of different products move closer.
-- [ ] **S5, owner** `shot_batches(shots, size, rng)`: yields pairs of product and query photo.
+- [x] **S5** `shot_batches(shots, size, rng)`: yields pairs of product and query photo.
   **Accept:**
   - each product appears at most once per epoch;
   - the same seed gives the same batches;
@@ -144,3 +142,6 @@ Pro, plus validation. No cloud is needed.
   as in the released recipe, so that `shot_negatives` differs from `more_photos` by one thing.
 - The guard uses the released weights: 0.4 for the photo and 0.05 for words.
 - S6 passes: scored with the new code, the released adapter gives 0.7979 with one photo and 0.7039 with all.
+- S4 and S5 were planned as the owner's own code. The owner asked Claude to write them instead.
+- `shot_batches` keeps 8 photos of one kind of shot together, the same length as the earlier `same_type` run. It was fixed
+  before any result.
