@@ -1,7 +1,7 @@
 # Plan: a public demo that runs in the browser
 
-**Status: built locally on 2026-12-26 (`make demo-site`). Nothing is published.** Publishing needs the owner's approval. The
-results are [below](#results).
+**Status: [published](https://andrecanto00.github.io/catalog-search-lab/) on 2026-12-27 with the owner's approval.** Firefox and
+phones are still untested. The results are [below](#results).
 
 ## Goal
 
@@ -73,7 +73,7 @@ and stored photos.
   for a failed download and an unreadable file.
 - [ ] **D4** Checks in Chrome, Safari and Firefox, and on one phone. **Accept:** time and memory are recorded, and the page
   offers part 1 alone where the model does not run.
-- [ ] **D5** The owner approves, then the site is published from GitHub Actions and linked from the README. **Accept:** the public page
+- [x] **D5** The owner approves, then the site is published from GitHub Actions and linked from the README. **Accept:** the public page
   works in a private window, and its photos carry the CC BY 4.0 credit.
 
 The model file is above GitHub's limit of 100 MB for one file. The build splits it into parts, and the site data stays out of the Git
@@ -97,6 +97,10 @@ Headless Chrome 159 on an M4 Pro, `demo/check.py`, random validation photos sear
 - **D3:** no horizontal overflow at 1280, 768, 390 and 320 px, nor at 320 px with 200% text. Keyboard use, an unreadable file, a failed
   download with a second try, and a second visit from stored files work. There is no animation to reduce.
 - **D4 is partly done.** Safari 26.5 on the same Mac works, see below. Firefox and phones were not tested.
+
+- **D5:** the public page was tested in Chrome with an empty profile: the stored searches, the model and a search with a photo work,
+  without a failed request. Loading the model took 44 s on one home connection. The site is a
+  [release file](https://github.com/AndreCanto00/catalog-search-lab/releases/tag/demo-1) that a manual workflow checks and publishes.
 
 **Safari.** The first version refused to start there. After loading, the page checks the model on one known photo, and Safari
 decodes JPEG files slightly differently: 0.6 of 255 levels per color on average for that photo. This moved the check below its limit

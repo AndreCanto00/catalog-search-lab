@@ -3,6 +3,9 @@
 **Find a product in a catalog from a photo, a description, or both. This repository holds the benchmark, the
 fine-tuned model and the service, and shows where the model goes wrong.**
 
+**[Try it in your browser](https://andrecanto00.github.io/catalog-search-lab/)**: see the failure below, then search 10,000 products
+with your own photo. The model runs on your device, and your photo stays there.
+
 ## More photos made the search worse
 
 Indexing every catalog photo of a product, not only the main one, sounds like an easy gain. Instead, photo MRR fell from
