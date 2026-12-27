@@ -1,0 +1,41 @@
+# Publishes the browser demo. The site is 230 MB, so it is a release file and not part of the Git history.
+# To publish a new version: demo/build.py, demo/package.py, a new release, then change the two values below.
+name: demo site
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  RELEASE: demo-1
+  SHA256: 1c54d5604e4a24ad7daf09ec0a70c59f977bc9dba31689d2eb2c67f3c013cdb1
+
+concurrency:
+  group: pages
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - run: |
+          gh release download "$RELEASE" --repo "$GITHUB_REPOSITORY" --pattern demo-site.tar
+          echo "$SHA256  demo-site.tar" | sha256sum --check
+          mkdir site
+          tar -xf demo-site.tar -C site
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v5
