@@ -11,9 +11,9 @@
   "python_8_bit": 0.625,
   "python_full": 0.625
  },
- "load_seconds_from_local_server": 2.0,
+ "load_seconds_from_local_server": 2.1,
  "search_ms": {
-  "p50": 790.6,
-  "p95": 820.5
+  "p50": 801.2,
+  "p95": 811.4
  }
 }

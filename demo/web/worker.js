@@ -12,8 +12,10 @@ ort.env.logLevel = "error";
 let site, session, vectors, lengths;
 
 async function get(path) {
-  const response = await fetch(path);
-  if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`);
+  const response = await fetch(path).catch((cause) => {
+    throw new Error("download", { cause });
+  });
+  if (!response.ok) throw new Error("download", { cause: `${path}: HTTP ${response.status}` });
   return response;
 }
 
@@ -61,19 +63,24 @@ async function pixels(blob) {
   return { data: context.getImageData(0, 0, width, height).data, width, height };
 }
 
-async function embed(blob) {
-  const { data, width, height } = await pixels(blob);
-  const input = toInput(resize(data, width, height, 4));
+/** The vector of a photo that is already 224 by 224 RGB bytes. */
+async function run(rgb) {
+  const input = toInput(rgb);
   const output = await session.run({ input: new ort.Tensor("float32", input, [1, 3, SIDE, SIDE]) });
   return Object.values(output)[0].data;
 }
 
-/** Start the model and check it on a photo with a known answer. */
+async function embed(blob) {
+  const { data, width, height } = await pixels(blob);
+  return run(resize(data, width, height, 4));
+}
+
+/** Start the model and check it on pixels with a known answer. */
 async function start(bytes, device) {
   session = await ort.InferenceSession.create(bytes, { executionProviders: [device] });
-  const photo = await (await get(`images/${site.check}`)).blob();
+  const rgb = new Uint8Array(await (await get("data/check-pixels.bin")).arrayBuffer());
   const known = new Float32Array(await (await get("data/check.bin")).arrayBuffer());
-  const vector = await embed(photo);
+  const vector = await run(rgb);
   const cosine = known.reduce((sum, value, k) => sum + value * vector[k], 0);
   if (!(cosine > LOWEST_CHECK)) throw new Error(`The model gives wrong numbers on ${device}`);
 }
@@ -87,7 +94,12 @@ async function load(only) {
     for (let k = row * site.size; k < (row + 1) * site.size; k++) sum += vectors[k] ** 2;
     return Math.sqrt(sum);
   });
-  const bytes = await modelBytes();
+  let bytes;
+  try {
+    bytes = await modelBytes();
+  } catch (error) {
+    throw new Error("download", { cause: error });
+  }
   postMessage({ type: "starting" });
   const gpu = await navigator.gpu?.requestAdapter().catch(() => null);
   const devices = only ? [only] : gpu ? ["webgpu", "wasm"] : ["wasm"];
@@ -130,6 +142,7 @@ onmessage = ({ data }) => {
       const result = data.type === "load" ? await load(data.device) : await search(data.photo, data.count);
       postMessage({ type: "done", id: data.id, ...result });
     } catch (error) {
+      console.error(error, error.cause ?? "");
       postMessage({ type: "failed", id: data.id, message: String(error.message ?? error) });
     }
   });

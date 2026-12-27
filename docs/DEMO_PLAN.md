@@ -96,7 +96,20 @@ Headless Chrome 159 on an M4 Pro, `demo/check.py`, random validation photos sear
   Python versions agree with each other on 96% of the same photos.
 - **D3:** no horizontal overflow at 1280, 768, 390 and 320 px, nor at 320 px with 200% text. Keyboard use, an unreadable file, a failed
   download with a second try, and a second visit from stored files work. There is no animation to reduce.
-- **D4 is open.** Safari, Firefox and phones were not tested.
+- **D4 is partly done.** Safari 26.5 on the same Mac works, see below. Firefox and phones were not tested.
+
+**Safari.** The first version refused to start there. After loading, the page checks the model on one known photo, and Safari
+decodes JPEG files slightly differently: 0.6 of 255 levels per color on average for that photo. This moved the check below its limit
+although the model was right. The check now uses fixed pixels instead of a file.
+
+| Safari 26.5 | WebGPU, 200 photos | WebAssembly, 40 photos |
+| --- | --- | --- |
+| Same first result as the full model in Python | **89.5%** | 95% |
+| Right product first: Safari / full model in Python | 59% / 59% | 65% / 62.5% |
+| Search, p50 | 60 ms | 804 ms |
+
+Safari therefore misses the 98% of D2, but finds the right product as often as Python on these photos. A JPEG decoder inside the page could
+close the gap; it is not worth its size here.
 
 ## Risks
 

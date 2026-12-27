@@ -1,6 +1,8 @@
 """Compare the demo in a real browser with Python on validation photos, and record the result.
 
-usage: uv run python demo/check.py DEVICE COUNT OUTPUT     DEVICE is webgpu or wasm.
+usage: uv run python demo/check.py DEVICE COUNT OUTPUT [safari]     DEVICE is webgpu or wasm.
+
+Chrome runs without a window. Safari opens a tab, which can be closed afterwards.
 """
 
 import functools
@@ -91,8 +93,10 @@ def main() -> None:
     profile = tempfile.mkdtemp()
     options = ["--headless=new", f"--user-data-dir={profile}", "--no-first-run"]
     page = f"http://127.0.0.1:{server.server_port}/check.html"
+    safari = sys.argv[4:] == ["safari"]
+    command = ["open", "-a", "Safari", page] if safari else [CHROME, *options, page]
     browser = subprocess.Popen(  # noqa: S603
-        [CHROME, *options, page], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+        command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
     )
     try:
         if not finished.wait(300) or "error" in report:

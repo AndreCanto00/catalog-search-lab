@@ -118,7 +118,7 @@ async function load() {
   $("#status").textContent = "Downloading the model…";
   try {
     const list = fetch("data/products.json").then((response) => {
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      if (!response.ok) throw new Error("download");
       return response.json();
     });
     startWorker();
@@ -138,9 +138,9 @@ async function load() {
     $("#load").hidden = false;
     $("#load").textContent = "Try again";
     $("#status").textContent = "";
-    $("#problem").textContent =
-      "The model could not be loaded. Check the connection, then try again. Some phones do not have enough memory for it; " +
-      "the searches above work without it.";
+    $("#problem").textContent = error.message === "download" || error instanceof TypeError
+      ? "The download did not finish. Check the connection, then try again."
+      : "The model could not start in this browser. It may not have enough memory. The searches above work without it.";
   } finally {
     $("#loading").hidden = true;
     $("progress").value = 0;

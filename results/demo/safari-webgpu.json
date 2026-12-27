@@ -1,0 +1,19 @@
+{
+ "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Safari/605.1.15",
+ "device": "webgpu",
+ "photos": 200,
+ "same_first_as_python_8_bit": 0.885,
+ "same_first_as_python_full": 0.895,
+ "lowest_cosine_with_python_8_bit": 0.96728,
+ "python_8_bit_same_first_as_python_full": 0.96,
+ "right_product_first": {
+  "browser": 0.59,
+  "python_8_bit": 0.6,
+  "python_full": 0.59
+ },
+ "load_seconds_from_local_server": 1.4,
+ "search_ms": {
+  "p50": 60.0,
+  "p95": 71.1
+ }
+}

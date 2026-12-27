@@ -16,10 +16,12 @@ from typing import Any
 
 import httpx
 import numpy as np
+from PIL import Image
 
 from catalog_search.data.abo import load_manifest
 from catalog_search.data.gallery import load_gallery
 from catalog_search.evaluation.metrics import ranks_from_scores
+from catalog_search.images import decode_image
 from catalog_search.model import embedding_dir, read_adapter
 from catalog_search.training.evaluate import reciprocal
 
@@ -184,10 +186,13 @@ def build(site: Path) -> None:
         [[html.unescape(p.title), p.gallery_image.path] for p in products],
     )
 
-    # The page searches this photo once after loading, to find a device that computes wrong numbers.
-    check = products[0].query_image.path
+    # After loading, the page runs the model once on these pixels, to find a device that computes
+    # wrong numbers. They are not a JPEG file, because browsers decode those slightly differently.
+    photo = decode_image((IMAGES / products[0].query_image.path).read_bytes())
+    pixels = np.asarray(photo.resize((224, 224), Image.Resampling.BILINEAR))
+    (site / "data/check-pixels.bin").write_bytes(pixels.tobytes())
     np.load(folder / "query_image.npy")[0].astype("<f4").tofile(site / "data/check.bin")
-    for path in sorted(shown | {check} | {p.gallery_image.path for p in products}):
+    for path in sorted(shown | {p.gallery_image.path for p in products}):
         (site / "images" / path).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(IMAGES / path, site / "images" / path)
 
@@ -202,7 +207,6 @@ def build(site: Path) -> None:
             "parts": [len(part) for part in parts],
             "products": len(products),
             "size": vectors.shape[1],
-            "check": check,
         },
     )
 
