@@ -1,0 +1,8 @@
+{
+ "experiments/rerank/rerank.py": "b514178d5db079b61e623796031d2117063cbda6f457ca8b712118758cef0abf",
+ "experiments/rerank/test.py": "fc46ea849ebae1c0b73eabba173ba68f7c70ad06496e24a3125402688c84cd59",
+ "benchmark/v4/test.jsonl.gz": "ccbfdd304e6c30c31779c9e841c338a6341acb7145868f58b4526510b689918d",
+ "artifacts/rerank/english-0.pt": "a7638d122c310c2843e391a445ebf6a7f1f6ee7df05be8e4fa8d18b569b8e39d",
+ "artifacts/rerank/english-1.pt": "2deae18e235c9155a17968cda4f194032fbae7fc2f274bbe3ba5bcd890356f7f",
+ "artifacts/rerank/english-2.pt": "e87b4e0c74929ea31608f03bedd702c038bc1991e4c4b95379cb0a2d1a25c5df"
+}

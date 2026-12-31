@@ -1,0 +1,66 @@
+{
+ "model": "english",
+ "right_product_without_description": {
+  "english": {
+   "searches": 1501,
+   "recall_at_1": {
+    "search": 0.4957,
+    "reranked": 0.5323,
+    "change": [
+     0.0366,
+     0.0167,
+     0.058
+    ]
+   },
+   "mrr_at_10": {
+    "search": 0.6485,
+    "reranked": 0.6691,
+    "change": [
+     0.0206,
+     0.0076,
+     0.0334
+    ]
+   },
+   "right_product_in_first_10": 0.9254
+  },
+  "other_language": {
+   "searches": 703,
+   "recall_at_1": {
+    "search": 0.5633,
+    "reranked": 0.6117,
+    "change": [
+     0.0484,
+     0.0171,
+     0.0782
+    ]
+   },
+   "mrr_at_10": {
+    "search": 0.6785,
+    "reranked": 0.7138,
+    "change": [
+     0.0353,
+     0.0148,
+     0.0551
+    ]
+   },
+   "right_product_in_first_10": 0.8919
+  }
+ },
+ "three_networks_10_candidates_one_cpu_thread": {
+  "p50_ms": 0.262,
+  "p95_ms": 0.28
+ },
+ "environment": {
+  "processor": "Apple M4 Pro",
+  "logical_cpus": 12,
+  "memory_gb": 24.0,
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "python": "3.12.12",
+  "packages": {
+   "numpy": "2.5.5",
+   "torch": "2.16.0"
+  },
+  "git_commit": "48244b7d6c7956da87a406f2898361a8a8efd49a",
+  "git_dirty": false
+ }
+}

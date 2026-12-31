@@ -27,6 +27,7 @@ MRR is the mean of 1 divided by the rank of the right product; higher is better.
 | 20 | Can the scores tell that a product is not in the catalog? | **No.** With 100,000 products, a limit that keeps 95% of accepted products right finds only 0.8% of the right products | Not added. Scores are not confidence | [No match](../experiments/no_match/README.md) |
 | 21 | Can a second model decide "same product or not"? | **Not at 95% precision**: it accepts almost nothing. It separates better than the score (AUC 0.73 to 0.85), and most of its surest errors are the same item in another size or pack | Not added. Define "same product" first | [Verifier](../experiments/verifier/README.md) |
 | 22 | Can "same product" be defined, and found by a rule on the catalog data? | **Defined, yes**: two readers agree with a kappa of 0.89. **The rule fails**: F1 0.70, against 0.89 for a limit on photo similarity | Rule not used | [Same product](../experiments/same_product/README.md) |
+| 23 | Can a small network reorder the first 10 products? | **Yes.** On 5,000 unused products, recall@1 for photo and title rises from 0.567 to 0.607, for 0.28 ms on one CPU thread | Passed its rule, not in the service yet | [Rerank](../experiments/rerank/README.md) |
 
 ## Rules used
 
