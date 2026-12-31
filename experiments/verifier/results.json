@@ -1,0 +1,349 @@
+{
+ "split": "v1 validation; chosen on one half and measured on the other",
+ "searches_in_second_half": 1501,
+ "results": {
+  "score": {
+   "joined": {
+    "recall_on_first_half": 0.0127,
+    "limit": 0.6726,
+    "precision": [
+     0.85,
+     0.6471,
+     1.0
+    ],
+    "precision_if_10_percent_missing": [
+     0.9329,
+     0.7905,
+     1.0
+    ],
+    "recall": [
+     0.0113,
+     0.0067,
+     0.0173
+    ],
+    "rejected": [
+     0.9987,
+     0.9967,
+     1.0
+    ],
+    "right_first_without_a_limit": 0.7442,
+    "area_under_curve": 0.7262
+   },
+   "strict": {
+    "recall_on_first_half": 0.0073,
+    "limit": 0.6749,
+    "precision": [
+     0.9231,
+     0.7778,
+     1.0
+    ],
+    "precision_if_10_percent_missing": [
+     0.9908,
+     0.9692,
+     1.0
+    ],
+    "recall": [
+     0.008,
+     0.004,
+     0.0127
+    ],
+    "rejected": [
+     0.9993,
+     0.998,
+     1.0
+    ],
+    "right_first_without_a_limit": 0.7049,
+    "area_under_curve": 0.6992
+   }
+  },
+  "pooled": {
+   "joined": {
+    "recall_on_first_half": 0.002,
+    "limit": 0.9883,
+    "precision": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "precision_if_10_percent_missing": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "recall": [
+     0.0013,
+     0.0,
+     0.0033
+    ],
+    "rejected": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "right_first_without_a_limit": 0.7768,
+    "area_under_curve": 0.8378,
+    "each_seed": [
+     {
+      "precision": [
+       0.5,
+       0.0,
+       1.0
+      ],
+      "recall": [
+       0.0013,
+       0.0,
+       0.0033
+      ],
+      "area_under_curve": 0.8226
+     },
+     {
+      "precision": [
+       null,
+       null,
+       null
+      ],
+      "recall": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "area_under_curve": 0.8233
+     },
+     {
+      "precision": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "recall": [
+       0.0013,
+       0.0,
+       0.0033
+      ],
+      "area_under_curve": 0.8236
+     }
+    ]
+   },
+   "strict": {
+    "recall_on_first_half": 0.0007,
+    "limit": 0.9951,
+    "precision": [
+     null,
+     null,
+     null
+    ],
+    "precision_if_10_percent_missing": [
+     null,
+     null,
+     null
+    ],
+    "recall": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rejected": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "right_first_without_a_limit": 0.7342,
+    "area_under_curve": 0.8114,
+    "each_seed": [
+     {
+      "precision": [
+       null,
+       null,
+       null
+      ],
+      "recall": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "area_under_curve": 0.8005
+     },
+     {
+      "precision": [
+       null,
+       null,
+       null
+      ],
+      "recall": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "area_under_curve": 0.7982
+     },
+     {
+      "precision": [
+       null,
+       null,
+       null
+      ],
+      "recall": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "area_under_curve": 0.7985
+     }
+    ]
+   }
+  },
+  "patches": {
+   "joined": {
+    "recall_on_first_half": 0.002,
+    "limit": 0.9942,
+    "precision": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "precision_if_10_percent_missing": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "recall": [
+     0.0013,
+     0.0,
+     0.0033
+    ],
+    "rejected": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "right_first_without_a_limit": 0.7835,
+    "area_under_curve": 0.8471,
+    "each_seed": [
+     {
+      "precision": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "recall": [
+       0.0047,
+       0.0013,
+       0.0087
+      ],
+      "area_under_curve": 0.8364
+     },
+     {
+      "precision": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "recall": [
+       0.0013,
+       0.0,
+       0.0033
+      ],
+      "area_under_curve": 0.8339
+     },
+     {
+      "precision": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "recall": [
+       0.0007,
+       0.0,
+       0.002
+      ],
+      "area_under_curve": 0.8287
+     }
+    ]
+   },
+   "strict": {
+    "recall_on_first_half": 0.002,
+    "limit": 0.9942,
+    "precision": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "precision_if_10_percent_missing": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "recall": [
+     0.0013,
+     0.0,
+     0.0033
+    ],
+    "rejected": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "right_first_without_a_limit": 0.7448,
+    "area_under_curve": 0.8203,
+    "each_seed": [
+     {
+      "precision": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "recall": [
+       0.002,
+       0.0,
+       0.0047
+      ],
+      "area_under_curve": 0.8096
+     },
+     {
+      "precision": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "recall": [
+       0.0007,
+       0.0,
+       0.002
+      ],
+      "area_under_curve": 0.8067
+     },
+     {
+      "precision": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "recall": [
+       0.0007,
+       0.0,
+       0.002
+      ],
+      "area_under_curve": 0.8054
+     }
+    ]
+   }
+  }
+ },
+ "chosen_on_first_half": "pooled",
+ "right_first_change_from_search": {
+  "pooled": [
+   0.0326,
+   0.014,
+   0.0513
+  ],
+  "patches": [
+   0.0393,
+   0.0207,
+   0.0586
+  ]
+ },
+ "rule": {
+  "precision_low_at_least_0.90": true,
+  "recall_at_least_0.50": false
+ }
+}

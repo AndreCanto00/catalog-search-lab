@@ -1,0 +1,336 @@
+{
+ "sample": "the 40 searches of the second half, with the right product and its repeats hidden, that the region model accepts with the highest probability",
+ "labeled_by": "one reader (Claude), from the photos and titles; not checked by a second person",
+ "labels": {
+  "same": "the same item, or the same item in another size, pack or condition",
+  "unclear": "possibly the same item",
+  "other": "another product"
+ },
+ "counts": {
+  "same": 19,
+  "unclear": 4,
+  "other": 17
+ },
+ "items": [
+  {
+   "number": 0,
+   "hidden": "B082PZWZ6Z",
+   "accepted": "B07B597YY6",
+   "probability": 0.9777,
+   "main_photo_cosine": 0.9486,
+   "label": "same"
+  },
+  {
+   "number": 1,
+   "hidden": "B079HXPVGV",
+   "accepted": "B079JB6HSZ",
+   "probability": 0.9771,
+   "main_photo_cosine": 0.9848,
+   "label": "same"
+  },
+  {
+   "number": 2,
+   "hidden": "B003JFJWKC",
+   "accepted": "B003JFJWY8",
+   "probability": 0.9613,
+   "main_photo_cosine": 0.9169,
+   "label": "same"
+  },
+  {
+   "number": 3,
+   "hidden": "B07RHV2Z35",
+   "accepted": "B07RJY9S4V",
+   "probability": 0.9517,
+   "main_photo_cosine": 0.9836,
+   "label": "same"
+  },
+  {
+   "number": 4,
+   "hidden": "B074MFVZKG",
+   "accepted": "B07FW264WL",
+   "probability": 0.9402,
+   "main_photo_cosine": 0.9841,
+   "label": "same"
+  },
+  {
+   "number": 5,
+   "hidden": "B0872D3ZQ5",
+   "accepted": "B0872F5NND",
+   "probability": 0.93,
+   "main_photo_cosine": 0.9765,
+   "label": "unclear"
+  },
+  {
+   "number": 6,
+   "hidden": "B073P6HGVM",
+   "accepted": "B073P6L988",
+   "probability": 0.9134,
+   "main_photo_cosine": 0.9656,
+   "label": "same"
+  },
+  {
+   "number": 7,
+   "hidden": "B084Q5H2R6",
+   "accepted": "B07GFWHDSC",
+   "probability": 0.9062,
+   "main_photo_cosine": 0.9767,
+   "label": "same"
+  },
+  {
+   "number": 8,
+   "hidden": "B082XMRGZG",
+   "accepted": "B07HK3PTPX",
+   "probability": 0.8861,
+   "main_photo_cosine": 0.9826,
+   "label": "unclear"
+  },
+  {
+   "number": 9,
+   "hidden": "B07Y45V64Z",
+   "accepted": "B07Y461VVP",
+   "probability": 0.8653,
+   "main_photo_cosine": 0.9756,
+   "label": "same"
+  },
+  {
+   "number": 10,
+   "hidden": "B07QLV919C",
+   "accepted": "B074MFDHNF",
+   "probability": 0.8629,
+   "main_photo_cosine": 0.9816,
+   "label": "same"
+  },
+  {
+   "number": 11,
+   "hidden": "B073P1JNQ5",
+   "accepted": "B073P13Q39",
+   "probability": 0.8625,
+   "main_photo_cosine": 0.9508,
+   "label": "other"
+  },
+  {
+   "number": 12,
+   "hidden": "B07MJJX2XW",
+   "accepted": "B07P6JWDCR",
+   "probability": 0.8593,
+   "main_photo_cosine": 0.9706,
+   "label": "other"
+  },
+  {
+   "number": 13,
+   "hidden": "B086XJS2WK",
+   "accepted": "B081Q79JZN",
+   "probability": 0.8496,
+   "main_photo_cosine": 0.9804,
+   "label": "other"
+  },
+  {
+   "number": 14,
+   "hidden": "B075HR7KYQ",
+   "accepted": "B075HWTX99",
+   "probability": 0.8395,
+   "main_photo_cosine": 0.9613,
+   "label": "other"
+  },
+  {
+   "number": 15,
+   "hidden": "B0872FKRHX",
+   "accepted": "B0872GCXF4",
+   "probability": 0.8344,
+   "main_photo_cosine": 0.9731,
+   "label": "other"
+  },
+  {
+   "number": 16,
+   "hidden": "B07CBNNM5D",
+   "accepted": "B08331QLBK",
+   "probability": 0.8321,
+   "main_photo_cosine": 0.875,
+   "label": "same"
+  },
+  {
+   "number": 17,
+   "hidden": "B07VTDJ1HJ",
+   "accepted": "B07VP48F62",
+   "probability": 0.8201,
+   "main_photo_cosine": 0.9837,
+   "label": "same"
+  },
+  {
+   "number": 18,
+   "hidden": "B075HWZDFJ",
+   "accepted": "B07ZQVTQJL",
+   "probability": 0.8153,
+   "main_photo_cosine": 0.9718,
+   "label": "other"
+  },
+  {
+   "number": 19,
+   "hidden": "B084GPYCNQ",
+   "accepted": "B084GPWVW2",
+   "probability": 0.8048,
+   "main_photo_cosine": 0.9786,
+   "label": "other"
+  },
+  {
+   "number": 20,
+   "hidden": "B083KSD173",
+   "accepted": "B083KSD16L",
+   "probability": 0.7988,
+   "main_photo_cosine": 0.9844,
+   "label": "same"
+  },
+  {
+   "number": 21,
+   "hidden": "B01N9RFH7D",
+   "accepted": "B01N22APBZ",
+   "probability": 0.7899,
+   "main_photo_cosine": 0.9801,
+   "label": "unclear"
+  },
+  {
+   "number": 22,
+   "hidden": "B07JQX9FPJ",
+   "accepted": "B07JQZMSF1",
+   "probability": 0.7881,
+   "main_photo_cosine": 0.9814,
+   "label": "unclear"
+  },
+  {
+   "number": 23,
+   "hidden": "B00SIT9PRO",
+   "accepted": "B001TH7GUU",
+   "probability": 0.7814,
+   "main_photo_cosine": 0.9785,
+   "label": "same"
+  },
+  {
+   "number": 24,
+   "hidden": "B000H7EAT8",
+   "accepted": "B004C046TA",
+   "probability": 0.7781,
+   "main_photo_cosine": 0.9252,
+   "label": "other"
+  },
+  {
+   "number": 25,
+   "hidden": "B07GS39RM9",
+   "accepted": "B07GY1842Y",
+   "probability": 0.7747,
+   "main_photo_cosine": 0.9829,
+   "label": "other"
+  },
+  {
+   "number": 26,
+   "hidden": "B07DX29NVT",
+   "accepted": "B07DX3FF13",
+   "probability": 0.7722,
+   "main_photo_cosine": 0.9763,
+   "label": "other"
+  },
+  {
+   "number": 27,
+   "hidden": "B0852J2R98",
+   "accepted": "B07QQMCLJL",
+   "probability": 0.7705,
+   "main_photo_cosine": 0.962,
+   "label": "same"
+  },
+  {
+   "number": 28,
+   "hidden": "B07DX3FF18",
+   "accepted": "B07DX3FF13",
+   "probability": 0.7702,
+   "main_photo_cosine": 0.9314,
+   "label": "same"
+  },
+  {
+   "number": 29,
+   "hidden": "B074MFQNKC",
+   "accepted": "B07RJYBVD3",
+   "probability": 0.7527,
+   "main_photo_cosine": 0.9846,
+   "label": "same"
+  },
+  {
+   "number": 30,
+   "hidden": "B075HWDSFH",
+   "accepted": "B075HXLWS3",
+   "probability": 0.7516,
+   "main_photo_cosine": 0.9596,
+   "label": "other"
+  },
+  {
+   "number": 31,
+   "hidden": "B08BGK4K1Q",
+   "accepted": "B072K5WM2R",
+   "probability": 0.7511,
+   "main_photo_cosine": 0.9715,
+   "label": "other"
+  },
+  {
+   "number": 32,
+   "hidden": "B07GJWQ288",
+   "accepted": "B07GK412HB",
+   "probability": 0.7387,
+   "main_photo_cosine": 0.9803,
+   "label": "same"
+  },
+  {
+   "number": 33,
+   "hidden": "B082QLDPMF",
+   "accepted": "B07QDSB3X5",
+   "probability": 0.7358,
+   "main_photo_cosine": 0.9724,
+   "label": "other"
+  },
+  {
+   "number": 34,
+   "hidden": "B07BH24T2J",
+   "accepted": "B07BH1WTJR",
+   "probability": 0.7295,
+   "main_photo_cosine": 0.9612,
+   "label": "same"
+  },
+  {
+   "number": 35,
+   "hidden": "B07NPWSCW2",
+   "accepted": "B07PKDJYH3",
+   "probability": 0.7197,
+   "main_photo_cosine": 0.9724,
+   "label": "other"
+  },
+  {
+   "number": 36,
+   "hidden": "B0853PP3GQ",
+   "accepted": "B0853P1XBK",
+   "probability": 0.7173,
+   "main_photo_cosine": 0.9803,
+   "label": "other"
+  },
+  {
+   "number": 37,
+   "hidden": "B075XVTSP2",
+   "accepted": "B075XW6HGF",
+   "probability": 0.715,
+   "main_photo_cosine": 0.9476,
+   "label": "other"
+  },
+  {
+   "number": 38,
+   "hidden": "B074KJ6CGN",
+   "accepted": "B074M9BSJN",
+   "probability": 0.7117,
+   "main_photo_cosine": 0.9843,
+   "label": "same"
+  },
+  {
+   "number": 39,
+   "hidden": "B07T5MPJ8L",
+   "accepted": "B07SZ76S7Z",
+   "probability": 0.7077,
+   "main_photo_cosine": 0.9682,
+   "label": "other"
+  }
+ ]
+}
