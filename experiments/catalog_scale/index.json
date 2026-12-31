@@ -1,0 +1,205 @@
+{
+ "queries": 1000,
+ "query_set": "fusion, validation",
+ "search_threads": 1,
+ "size_without_phone_cases": 36256,
+ "sizes": {
+  "10000": {
+   "exact": {
+    "p50_ms": 0.398,
+    "p95_ms": 0.433,
+    "file_mb": 30.7
+   },
+   "hnsw": {
+    "build_seconds_1_thread": 1.5,
+    "file_mb": 33.4,
+    "ef_64": {
+     "recall@10": 0.999,
+     "p50_ms": 0.075,
+     "p95_ms": 0.1
+    },
+    "ef_128": {
+     "recall@10": 0.9997,
+     "p50_ms": 0.134,
+     "p95_ms": 0.171
+    },
+    "ef_256": {
+     "recall@10": 0.9997,
+     "p50_ms": 0.253,
+     "p95_ms": 0.317
+    }
+   },
+   "service": {
+    "load_seconds": 0.3,
+    "vector_search": {
+     "p50_ms": 0.162,
+     "p95_ms": 0.209
+    },
+    "rank": {
+     "p50_ms": 0.149,
+     "p95_ms": 0.197
+    },
+    "total": {
+     "p50_ms": 0.321,
+     "p95_ms": 0.391
+    }
+   }
+  },
+  "20000": {
+   "exact": {
+    "p50_ms": 0.824,
+    "p95_ms": 0.881,
+    "file_mb": 61.4
+   },
+   "hnsw": {
+    "build_seconds_1_thread": 4.3,
+    "file_mb": 66.9,
+    "ef_64": {
+     "recall@10": 0.9985,
+     "p50_ms": 0.113,
+     "p95_ms": 0.153
+    },
+    "ef_128": {
+     "recall@10": 0.9999,
+     "p50_ms": 0.199,
+     "p95_ms": 0.266
+    },
+    "ef_256": {
+     "recall@10": 1.0,
+     "p50_ms": 0.352,
+     "p95_ms": 0.453
+    }
+   },
+   "service": {
+    "load_seconds": 0.6,
+    "vector_search": {
+     "p50_ms": 0.213,
+     "p95_ms": 0.274
+    },
+    "rank": {
+     "p50_ms": 0.212,
+     "p95_ms": 0.293
+    },
+    "total": {
+     "p50_ms": 0.435,
+     "p95_ms": 0.537
+    }
+   }
+  },
+  "36256": {
+   "exact": {
+    "p50_ms": 1.508,
+    "p95_ms": 1.595,
+    "file_mb": 111.4
+   },
+   "hnsw": {
+    "build_seconds_1_thread": 9.7,
+    "file_mb": 121.2,
+    "ef_64": {
+     "recall@10": 0.9963,
+     "p50_ms": 0.117,
+     "p95_ms": 0.155
+    },
+    "ef_128": {
+     "recall@10": 0.9994,
+     "p50_ms": 0.206,
+     "p95_ms": 0.275
+    },
+    "ef_256": {
+     "recall@10": 0.9997,
+     "p50_ms": 0.386,
+     "p95_ms": 0.5
+    }
+   },
+   "service": {
+    "load_seconds": 1.1,
+    "vector_search": {
+     "p50_ms": 0.23,
+     "p95_ms": 0.304
+    },
+    "rank": {
+     "p50_ms": 0.274,
+     "p95_ms": 0.416
+    },
+    "total": {
+     "p50_ms": 0.519,
+     "p95_ms": 0.679
+    }
+   }
+  },
+  "100000": {
+   "exact": {
+    "p50_ms": 4.202,
+    "p95_ms": 4.368,
+    "file_mb": 307.2
+   },
+   "hnsw": {
+    "build_seconds_1_thread": 35.4,
+    "file_mb": 334.4,
+    "ef_64": {
+     "recall@10": 0.9984,
+     "p50_ms": 0.115,
+     "p95_ms": 0.154
+    },
+    "ef_128": {
+     "recall@10": 0.9996,
+     "p50_ms": 0.206,
+     "p95_ms": 0.276
+    },
+    "ef_256": {
+     "recall@10": 1.0,
+     "p50_ms": 0.383,
+     "p95_ms": 0.503
+    },
+    "build_seconds_10_threads": 5.7
+   },
+   "service": {
+    "load_seconds": 3.0,
+    "vector_search": {
+     "p50_ms": 0.237,
+     "p95_ms": 0.317
+    },
+    "rank": {
+     "p50_ms": 0.527,
+     "p95_ms": 0.969
+    },
+    "total": {
+     "p50_ms": 0.771,
+     "p95_ms": 1.241
+    }
+   },
+   "ivf_pq": {
+    "build_seconds_10_threads": 3.5,
+    "file_mb": 14.3,
+    "probes_8": {
+     "recall@10": 0.9831,
+     "p50_ms": 0.166,
+     "p95_ms": 0.184
+    },
+    "probes_32": {
+     "recall@10": 0.996,
+     "p50_ms": 0.222,
+     "p95_ms": 0.25
+    },
+    "probes_128": {
+     "recall@10": 0.997,
+     "p50_ms": 0.425,
+     "p95_ms": 0.45
+    }
+   }
+  }
+ },
+ "environment": {
+  "processor": "Apple M4 Pro",
+  "logical_cpus": 12,
+  "memory_gb": 24.0,
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "python": "3.12.12",
+  "packages": {
+   "numpy": "2.5.5",
+   "faiss-cpu": "1.16.1"
+  },
+  "git_commit": "a6580d77a2c16244f8f4dca87742eeba013995a6",
+  "git_dirty": false
+ }
+}

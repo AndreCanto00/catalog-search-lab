@@ -1,0 +1,378 @@
+{
+ "sample": "60 of the 325 photo-and-title searches that were right with 10,000 products and wrong with 100,000, seed 0",
+ "labeled_by": "one reader (Claude), from the photos and titles; not checked by a second person",
+ "labels": {
+  "same": "the same item, or the same item in another size, pack or condition",
+  "fabric": "a fabric sample beats the furniture or blanket made of it",
+  "unclear": "possibly the same item",
+  "other": "another product"
+ },
+ "items": [
+  {
+   "number": 0,
+   "right": "B07HZ48ZXS",
+   "first": "B07NZPFJ66",
+   "label": "fabric"
+  },
+  {
+   "number": 1,
+   "right": "B013R461CQ",
+   "first": "B013R46DEW",
+   "label": "unclear"
+  },
+  {
+   "number": 2,
+   "right": "B0843S94Q3",
+   "first": "B083THRSJF",
+   "label": "same"
+  },
+  {
+   "number": 3,
+   "right": "B08CGPV45W",
+   "first": "B07VSV1354",
+   "label": "same"
+  },
+  {
+   "number": 4,
+   "right": "B07MWFGH6N",
+   "first": "B07K2BMMDP",
+   "label": "fabric"
+  },
+  {
+   "number": 5,
+   "right": "B07C8D2NMT",
+   "first": "B07WHJ2D14",
+   "label": "same"
+  },
+  {
+   "number": 6,
+   "right": "B07ZF941XV",
+   "first": "B07HK3RNP5",
+   "label": "same"
+  },
+  {
+   "number": 7,
+   "right": "B07PTTC1TK",
+   "first": "B07F875VC8",
+   "label": "other"
+  },
+  {
+   "number": 8,
+   "right": "B07L4N5Y35",
+   "first": "B07YQNJK7T",
+   "label": "unclear"
+  },
+  {
+   "number": 9,
+   "right": "B07KYT37RZ",
+   "first": "B07J64PQSQ",
+   "label": "same"
+  },
+  {
+   "number": 10,
+   "right": "B002S52ZKS",
+   "first": "B00Q7JESL0",
+   "label": "other"
+  },
+  {
+   "number": 11,
+   "right": "B07BZPHFV4",
+   "first": "B08331JZVS",
+   "label": "unclear"
+  },
+  {
+   "number": 12,
+   "right": "B072FVHRZ8",
+   "first": "B07K2ZJR6F",
+   "label": "fabric"
+  },
+  {
+   "number": 13,
+   "right": "B07XFWWS62",
+   "first": "B07X8P2KH4",
+   "label": "other"
+  },
+  {
+   "number": 14,
+   "right": "B074J5WZQK",
+   "first": "B074MBP6SM",
+   "label": "other"
+  },
+  {
+   "number": 15,
+   "right": "B07W7MWF9W",
+   "first": "B0727XS1XC",
+   "label": "other"
+  },
+  {
+   "number": 16,
+   "right": "B07XQ9RVBW",
+   "first": "B086HSN1VL",
+   "label": "same"
+  },
+  {
+   "number": 17,
+   "right": "B01MV0ZM5W",
+   "first": "B01NC3BZAD",
+   "label": "other"
+  },
+  {
+   "number": 18,
+   "right": "B084DR8R8Q",
+   "first": "B085D7PBFR",
+   "label": "other"
+  },
+  {
+   "number": 19,
+   "right": "B07GWVHX43",
+   "first": "B07GWVHX4G",
+   "label": "same"
+  },
+  {
+   "number": 20,
+   "right": "B07WQ4CWS8",
+   "first": "B07WTFY4N8",
+   "label": "other"
+  },
+  {
+   "number": 21,
+   "right": "B000BIU1X2",
+   "first": "B000BIU1XW",
+   "label": "other"
+  },
+  {
+   "number": 22,
+   "right": "B08C2JYHDM",
+   "first": "B082DNXK91",
+   "label": "same"
+  },
+  {
+   "number": 23,
+   "right": "B07ZS7FSX8",
+   "first": "B07S5RSW4D",
+   "label": "other"
+  },
+  {
+   "number": 24,
+   "right": "B07PZN73RY",
+   "first": "B07PZN9BF4",
+   "label": "other"
+  },
+  {
+   "number": 25,
+   "right": "B087TZG6P8",
+   "first": "B07D57FZW8",
+   "label": "other"
+  },
+  {
+   "number": 26,
+   "right": "B06WP1VKYS",
+   "first": "B08331QLBS",
+   "label": "same"
+  },
+  {
+   "number": 27,
+   "right": "B074MFQNKC",
+   "first": "B07H5TXJ3T",
+   "label": "same"
+  },
+  {
+   "number": 28,
+   "right": "B07FFTG66J",
+   "first": "B07FFTGC8P",
+   "label": "other"
+  },
+  {
+   "number": 29,
+   "right": "B075X2X4MB",
+   "first": "B07P8SV586",
+   "label": "other"
+  },
+  {
+   "number": 30,
+   "right": "B074H6NNSS",
+   "first": "B0752M3DDB",
+   "label": "other"
+  },
+  {
+   "number": 31,
+   "right": "B087X5M5LJ",
+   "first": "B07W6HP4WC",
+   "label": "other"
+  },
+  {
+   "number": 32,
+   "right": "B0728MGJP2",
+   "first": "B075WYGLH5",
+   "label": "fabric"
+  },
+  {
+   "number": 33,
+   "right": "B07MQWLWXR",
+   "first": "B07MGGTFL2",
+   "label": "other"
+  },
+  {
+   "number": 34,
+   "right": "B07CBNNM5D",
+   "first": "B08331QLBK",
+   "label": "same"
+  },
+  {
+   "number": 35,
+   "right": "B07BZQRXJS",
+   "first": "B074H64C9C",
+   "label": "other"
+  },
+  {
+   "number": 36,
+   "right": "B07ZFSSDN9",
+   "first": "B07ZFST46S",
+   "label": "other"
+  },
+  {
+   "number": 37,
+   "right": "B0872D3ZQ5",
+   "first": "B0872F5NND",
+   "label": "other"
+  },
+  {
+   "number": 38,
+   "right": "B07XD4CVRW",
+   "first": "B07XC1FRQ8",
+   "label": "other"
+  },
+  {
+   "number": 39,
+   "right": "B07RT42F7S",
+   "first": "B07TNRKBHN",
+   "label": "other"
+  },
+  {
+   "number": 40,
+   "right": "B07FWCVP9K",
+   "first": "B074H73HGK",
+   "label": "unclear"
+  },
+  {
+   "number": 41,
+   "right": "B08BNRG5XY",
+   "first": "B081D531RH",
+   "label": "other"
+  },
+  {
+   "number": 42,
+   "right": "B07R85G3T8",
+   "first": "B07RCXWS25",
+   "label": "other"
+  },
+  {
+   "number": 43,
+   "right": "B07SL5QV4L",
+   "first": "B07SL5KRJ5",
+   "label": "same"
+  },
+  {
+   "number": 44,
+   "right": "B07SVJ45MC",
+   "first": "B016MNP4VS",
+   "label": "other"
+  },
+  {
+   "number": 45,
+   "right": "B07XDRV3J4",
+   "first": "B07XDRRCRN",
+   "label": "same"
+  },
+  {
+   "number": 46,
+   "right": "B081S8PKVD",
+   "first": "B082DNB3F3",
+   "label": "other"
+  },
+  {
+   "number": 47,
+   "right": "B073P6HGVM",
+   "first": "B073P6L988",
+   "label": "same"
+  },
+  {
+   "number": 48,
+   "right": "B00DHPCSA0",
+   "first": "B01MQIAG21",
+   "label": "other"
+  },
+  {
+   "number": 49,
+   "right": "B075C7WCXM",
+   "first": "B08BZFTZ2R",
+   "label": "same"
+  },
+  {
+   "number": 50,
+   "right": "B085J6XBW5",
+   "first": "B07WTP2XG8",
+   "label": "other"
+  },
+  {
+   "number": 51,
+   "right": "B07BWJCPX2",
+   "first": "B07P1TKSB2",
+   "label": "fabric"
+  },
+  {
+   "number": 52,
+   "right": "B07HSHKHHD",
+   "first": "B07HSHKHHB",
+   "label": "other"
+  },
+  {
+   "number": 53,
+   "right": "B071F6WK9H",
+   "first": "B07X1ZZB7P",
+   "label": "unclear"
+  },
+  {
+   "number": 54,
+   "right": "B07JHQBL7L",
+   "first": "B07JH6G77P",
+   "label": "same"
+  },
+  {
+   "number": 55,
+   "right": "B07MY618R4",
+   "first": "B07JGL7WWZ",
+   "label": "other"
+  },
+  {
+   "number": 56,
+   "right": "B07QCMBJ9D",
+   "first": "B07CSV4D2W",
+   "label": "fabric"
+  },
+  {
+   "number": 57,
+   "right": "B07YBHNZJ6",
+   "first": "B08BZSXQGT",
+   "label": "other"
+  },
+  {
+   "number": 58,
+   "right": "B07R58Y58H",
+   "first": "B07R48N48W",
+   "label": "same"
+  },
+  {
+   "number": 59,
+   "right": "B01N9TVHX3",
+   "first": "B01MTB9UTH",
+   "label": "other"
+  }
+ ],
+ "counts": {
+  "fabric": 6,
+  "unclear": 5,
+  "same": 17,
+  "other": 32
+ }
+}

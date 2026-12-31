@@ -1,0 +1,59 @@
+{
+ "products_sha256": "39c098d8a4f70e5cb040caf46b9b5f1c73b1e83b02e5cf2de10cd5ce3a1771a0",
+ "benchmark_products": 10000,
+ "added": 90000,
+ "added_without_phone_cases": 26256,
+ "added_phone_cases": 63744,
+ "without_description": 4757,
+ "photo_bytes": 610911446,
+ "rejected": {
+  "duplicate_marketplace_listing": 2077,
+  "main_photo_already_chosen": 9327,
+  "missing_main_image": 575,
+  "photo_bytes_already_used": 5,
+  "product_or_variant_of_unopened_v4_test": 7436,
+  "variant_of_benchmark_product": 27672
+ },
+ "largest_types": [
+  [
+   "CELLULAR_PHONE_CASE",
+   63744
+  ],
+  [
+   "GROCERY",
+   2858
+  ],
+  [
+   "SHOES",
+   2036
+  ],
+  [
+   "HOME",
+   1629
+  ],
+  [
+   "ACCESSORY",
+   714
+  ],
+  [
+   "HOME_FURNITURE_AND_DECOR",
+   703
+  ],
+  [
+   "CHAIR",
+   695
+  ],
+  [
+   "HOME_BED_AND_BATH",
+   690
+  ],
+  [
+   "OFFICE_PRODUCTS",
+   480
+  ],
+  [
+   "PET_SUPPLIES",
+   466
+  ]
+ ]
+}
