@@ -1,0 +1,1802 @@
+[
+ {
+  "number": 0,
+  "split": "train",
+  "a": "B07ND1KWGH",
+  "b": "B07ND2NGTK",
+  "main_photo_cosine": 0.9878,
+  "similarity_range": 3,
+  "pairs_in_range": 1157
+ },
+ {
+  "number": 1,
+  "split": "train",
+  "a": "B01DUVQC9S",
+  "b": "B014VBGMX2",
+  "main_photo_cosine": 0.955,
+  "similarity_range": 2,
+  "pairs_in_range": 6675
+ },
+ {
+  "number": 2,
+  "split": "train",
+  "a": "B08971XMGZ",
+  "b": "B013R5URG6",
+  "main_photo_cosine": 0.9519,
+  "similarity_range": 2,
+  "pairs_in_range": 6675
+ },
+ {
+  "number": 3,
+  "split": "train",
+  "a": "B00GBVDLMQ",
+  "b": "B08D72GCNN",
+  "main_photo_cosine": 0.906,
+  "similarity_range": 1,
+  "pairs_in_range": 15558
+ },
+ {
+  "number": 4,
+  "split": "train",
+  "a": "B084GPRM55",
+  "b": "B084GP3972",
+  "main_photo_cosine": 0.9948,
+  "similarity_range": 3,
+  "pairs_in_range": 1157
+ },
+ {
+  "number": 5,
+  "split": "train",
+  "a": "B07VSFK43T",
+  "b": "B07VSFK63B",
+  "main_photo_cosine": 0.9142,
+  "similarity_range": 1,
+  "pairs_in_range": 15558
+ },
+ {
+  "number": 6,
+  "split": "train",
+  "a": "B01415UR2U",
+  "b": "B07T5WBX3C",
+  "main_photo_cosine": 0.9197,
+  "similarity_range": 1,
+  "pairs_in_range": 15558
+ },
+ {
+  "number": 7,
+  "split": "train",
+  "a": "B07GLDX2W5",
+  "b": "B074MGNNPV",
+  "main_photo_cosine": 0.8354,
+  "similarity_range": 0,
+  "pairs_in_range": 16180
+ },
+ {
+  "number": 8,
+  "split": "train",
+  "a": "B07VMR6Z15",
+  "b": "B07VTBJGY4",
+  "main_photo_cosine": 0.9173,
+  "similarity_range": 1,
+  "pairs_in_range": 15558
+ },
+ {
+  "number": 9,
+  "split": "train",
+  "a": "B082YY1L3K",
+  "b": "B088M4L2PT",
+  "main_photo_cosine": 0.9561,
+  "similarity_range": 2,
+  "pairs_in_range": 6675
+ },
+ {
+  "number": 10,
+  "split": "train",
+  "a": "B07HJ5LH4Y",
+  "b": "B072WTDLHB",
+  "main_photo_cosine": 0.8897,
+  "similarity_range": 0,
+  "pairs_in_range": 16180
+ },
+ {
+  "number": 11,
+  "split": "train",
+  "a": "B07D2WF3YD",
+  "b": "B07C8WYFPM",
+  "main_photo_cosine": 0.8345,
+  "similarity_range": 0,
+  "pairs_in_range": 16180
+ },
+ {
+  "number": 12,
+  "split": "train",
+  "a": "B06W53FBKV",
+  "b": "B06WRPK9GH",
+  "main_photo_cosine": 0.9479,
+  "similarity_range": 1,
+  "pairs_in_range": 15558
+ },
+ {
+  "number": 13,
+  "split": "train",
+  "a": "B07ZL3ZBMF",
+  "b": "B07ZL5345M",
+  "main_photo_cosine": 0.9419,
+  "similarity_range": 1,
+  "pairs_in_range": 15558
+ },
+ {
+  "number": 14,
+  "split": "train",
+  "a": "B0753RB5ML",
+  "b": "B0753P56NY",
+  "main_photo_cosine": 0.9889,
+  "similarity_range": 3,
+  "pairs_in_range": 1157
+ },
+ {
+  "number": 15,
+  "split": "train",
+  "a": "B07R59T1CH",
+  "b": "B071SHDFN7",
+  "main_photo_cosine": 0.8889,
+  "similarity_range": 0,
+  "pairs_in_range": 16180
+ },
+ {
+  "number": 16,
+  "split": "train",
+  "a": "B081NYNNTS",
+  "b": "B08FCLRH4T",
+  "main_photo_cosine": 0.955,
+  "similarity_range": 2,
+  "pairs_in_range": 6675
+ },
+ {
+  "number": 17,
+  "split": "train",
+  "a": "B081D6BP2N",
+  "b": "B081D75Z3J",
+  "main_photo_cosine": 0.9856,
+  "similarity_range": 3,
+  "pairs_in_range": 1157
+ },
+ {
+  "number": 18,
+  "split": "train",
+  "a": "B07GNWRVW8",
+  "b": "B07GSLDLQ1",
+  "main_photo_cosine": 0.9854,
+  "similarity_range": 3,
+  "pairs_in_range": 1157
+ },
+ {
+  "number": 19,
+  "split": "train",
+  "a": "B075T4PJ2Q",
+  "b": "B074H67H4K",
+  "main_photo_cosine": 0.833,
+  "similarity_range": 0,
+  "pairs_in_range": 16180
+ },
+ {
+  "number": 20,
+  "split": "train",
+  "a": "B08BMH4BH3",
+  "b": "B087X76Z3W",
+  "main_photo_cosine": 0.9102,
+  "similarity_range": 1,
+  "pairs_in_range": 15558
+ },
+ {
+  "number": 21,
+  "split": "train",
+  "a": "B08BXPQQHT",
+  "b": "B07F291GX6",
+  "main_photo_cosine": 0.8996,
+  "similarity_range": 0,
+  "pairs_in_range": 16180
+ },
+ {
+  "number": 22,
+  "split": "train",
+  "a": "B07G58NNWS",
+  "b": "B07QKWJG3D",
+  "main_photo_cosine": 0.7828,
+  "similarity_range": 0,
+  "pairs_in_range": 16180
+ },
+ {
+  "number": 23,
+  "split": "train",
+  "a": "B087QFGT2S",
+  "b": "B0758GWSWX",
+  "main_photo_cosine": 0.8564,
+  "similarity_range": 0,
+  "pairs_in_range": 16180
+ },
+ {
+  "number": 24,
+  "split": "train",
+  "a": "B0753RB5MT",
+  "b": "B0753QVTBB",
+  "main_photo_cosine": 0.9878,
+  "similarity_range": 3,
+  "pairs_in_range": 1157
+ },
+ {
+  "number": 25,
+  "split": "train",
+  "a": "B07PD5475P",
+  "b": "B074Y5T4N6",
+  "main_photo_cosine": 0.957,
+  "similarity_range": 2,
+  "pairs_in_range": 6675
+ },
+ {
+  "number": 26,
+  "split": "train",
+  "a": "B078N4Y2BW",
+  "b": "B078N8BNC2",
+  "main_photo_cosine": 0.9584,
+  "similarity_range": 2,
+  "pairs_in_range": 6675
+ },
+ {
+  "number": 27,
+  "split": "train",
+  "a": "B01MY9HLHS",
+  "b": "B01MUCUDVT",
+  "main_photo_cosine": 0.9369,
+  "similarity_range": 1,
+  "pairs_in_range": 15558
+ },
+ {
+  "number": 28,
+  "split": "train",
+  "a": "B089FW4T84",
+  "b": "B07JKS7DL3",
+  "main_photo_cosine": 0.9981,
+  "similarity_range": 3,
+  "pairs_in_range": 1157
+ },
+ {
+  "number": 29,
+  "split": "train",
+  "a": "B0828FB1G7",
+  "b": "B07QC9Y53F",
+  "main_photo_cosine": 0.9245,
+  "similarity_range": 1,
+  "pairs_in_range": 15558
+ },
+ {
+  "number": 30,
+  "split": "train",
+  "a": "B074V3VNTN",
+  "b": "B079WX8KXJ",
+  "main_photo_cosine": 0.9757,
+  "similarity_range": 2,
+  "pairs_in_range": 6675
+ },
+ {
+  "number": 31,
+  "split": "train",
+  "a": "B07R3GB7W3",
+  "b": "B07QZ4CLW8",
+  "main_photo_cosine": 0.9855,
+  "similarity_range": 3,
+  "pairs_in_range": 1157
+ },
+ {
+  "number": 32,
+  "split": "train",
+  "a": "B075M8YH3G",
+  "b": "B075M4K9Q8",
+  "main_photo_cosine": 0.8945,
+  "similarity_range": 0,
+  "pairs_in_range": 16180
+ },
+ {
+  "number": 33,
+  "split": "train",
+  "a": "B07X51W2TC",
+  "b": "B07DM7XD7S",
+  "main_photo_cosine": 0.837,
+  "similarity_range": 0,
+  "pairs_in_range": 16180
+ },
+ {
+  "number": 34,
+  "split": "train",
+  "a": "B074J6TR6R",
+  "b": "B074J67WLX",
+  "main_photo_cosine": 0.9839,
+  "similarity_range": 2,
+  "pairs_in_range": 6675
+ },
+ {
+  "number": 35,
+  "split": "train",
+  "a": "B074H7LFPB",
+  "b": "B074MFKFGT",
+  "main_photo_cosine": 0.9003,
+  "similarity_range": 1,
+  "pairs_in_range": 15558
+ },
+ {
+  "number": 36,
+  "split": "train",
+  "a": "B009N9W4E4",
+  "b": "B01MZCVKOX",
+  "main_photo_cosine": 0.9712,
+  "similarity_range": 2,
+  "pairs_in_range": 6675
+ },
+ {
+  "number": 37,
+  "split": "train",
+  "a": "B07M5GNWHY",
+  "b": "B07M97MJL6",
+  "main_photo_cosine": 0.9344,
+  "similarity_range": 1,
+  "pairs_in_range": 15558
+ },
+ {
+  "number": 38,
+  "split": "train",
+  "a": "B08442M2YF",
+  "b": "B08442LLYH",
+  "main_photo_cosine": 0.9897,
+  "similarity_range": 3,
+  "pairs_in_range": 1157
+ },
+ {
+  "number": 39,
+  "split": "train",
+  "a": "B075X2PC3L",
+  "b": "B07RMZ83ZY",
+  "main_photo_cosine": 0.8569,
+  "similarity_range": 0,
+  "pairs_in_range": 16180
+ },
+ {
+  "number": 40,
+  "split": "train",
+  "a": "B08GLLN3RT",
+  "b": "B07L36JG4T",
+  "main_photo_cosine": 1.0,
+  "similarity_range": 3,
+  "pairs_in_range": 1157
+ },
+ {
+  "number": 41,
+  "split": "train",
+  "a": "B07SK9M5T4",
+  "b": "B07K7LVGKG",
+  "main_photo_cosine": 0.924,
+  "similarity_range": 1,
+  "pairs_in_range": 15558
+ },
+ {
+  "number": 42,
+  "split": "train",
+  "a": "B08HCWCVQ3",
+  "b": "B079YQPNJS",
+  "main_photo_cosine": 0.9998,
+  "similarity_range": 3,
+  "pairs_in_range": 1157
+ },
+ {
+  "number": 43,
+  "split": "train",
+  "a": "B072V9C3M1",
+  "b": "B072V8WPMY",
+  "main_photo_cosine": 0.9991,
+  "similarity_range": 3,
+  "pairs_in_range": 1157
+ },
+ {
+  "number": 44,
+  "split": "train",
+  "a": "B07995MHFL",
+  "b": "B07VW8MRSN",
+  "main_photo_cosine": 0.9945,
+  "similarity_range": 3,
+  "pairs_in_range": 1157
+ },
+ {
+  "number": 45,
+  "split": "train",
+  "a": "B07KYT45KS",
+  "b": "B07KZ5LH3H",
+  "main_photo_cosine": 0.9862,
+  "similarity_range": 3,
+  "pairs_in_range": 1157
+ },
+ {
+  "number": 46,
+  "split": "train",
+  "a": "B07YLYRWJ7",
+  "b": "B07YM1FZTN",
+  "main_photo_cosine": 0.9991,
+  "similarity_range": 3,
+  "pairs_in_range": 1157
+ },
+ {
+  "number": 47,
+  "split": "train",
+  "a": "B078ZMWY73",
+  "b": "B078ZMFWC1",
+  "main_photo_cosine": 0.9145,
+  "similarity_range": 1,
+  "pairs_in_range": 15558
+ },
+ {
+  "number": 48,
+  "split": "train",
+  "a": "B074H54XMM",
+  "b": "B074VDDDJ8",
+  "main_photo_cosine": 0.9619,
+  "similarity_range": 2,
+  "pairs_in_range": 6675
+ },
+ {
+  "number": 49,
+  "split": "train",
+  "a": "B0859RGJRL",
+  "b": "B07C5PW5PB",
+  "main_photo_cosine": 0.9059,
+  "similarity_range": 1,
+  "pairs_in_range": 15558
+ },
+ {
+  "number": 50,
+  "split": "train",
+  "a": "B013R46J2I",
+  "b": "B013R45SJ8",
+  "main_photo_cosine": 0.9335,
+  "similarity_range": 1,
+  "pairs_in_range": 15558
+ },
+ {
+  "number": 51,
+  "split": "train",
+  "a": "B0829PCFJ4",
+  "b": "B074H6X4W3",
+  "main_photo_cosine": 0.9175,
+  "similarity_range": 1,
+  "pairs_in_range": 15558
+ },
+ {
+  "number": 52,
+  "split": "train",
+  "a": "B01121MWF6",
+  "b": "B01GUYFFUY",
+  "main_photo_cosine": 0.9026,
+  "similarity_range": 1,
+  "pairs_in_range": 15558
+ },
+ {
+  "number": 53,
+  "split": "train",
+  "a": "B07QLYNPQT",
+  "b": "B07P5SKTCN",
+  "main_photo_cosine": 0.9903,
+  "similarity_range": 3,
+  "pairs_in_range": 1157
+ },
+ {
+  "number": 54,
+  "split": "train",
+  "a": "B07MHMNJZT",
+  "b": "B07ML7J584",
+  "main_photo_cosine": 0.9622,
+  "similarity_range": 2,
+  "pairs_in_range": 6675
+ },
+ {
+  "number": 55,
+  "split": "train",
+  "a": "B07Y2CWFTC",
+  "b": "B07L35PMR7",
+  "main_photo_cosine": 0.9484,
+  "similarity_range": 1,
+  "pairs_in_range": 15558
+ },
+ {
+  "number": 56,
+  "split": "train",
+  "a": "B07C3HXGHJ",
+  "b": "B07KYTB53L",
+  "main_photo_cosine": 0.96,
+  "similarity_range": 2,
+  "pairs_in_range": 6675
+ },
+ {
+  "number": 57,
+  "split": "train",
+  "a": "B07BLDWLS2",
+  "b": "B014WIOMP4",
+  "main_photo_cosine": 0.866,
+  "similarity_range": 0,
+  "pairs_in_range": 16180
+ },
+ {
+  "number": 58,
+  "split": "train",
+  "a": "B07XF77FHK",
+  "b": "B07XC1JQJD",
+  "main_photo_cosine": 0.9723,
+  "similarity_range": 2,
+  "pairs_in_range": 6675
+ },
+ {
+  "number": 59,
+  "split": "train",
+  "a": "B07RZ98LP4",
+  "b": "B07S3L7V98",
+  "main_photo_cosine": 0.8623,
+  "similarity_range": 0,
+  "pairs_in_range": 16180
+ },
+ {
+  "number": 60,
+  "split": "train",
+  "a": "B08448YZFD",
+  "b": "B07WZMDJMJ",
+  "main_photo_cosine": 0.9545,
+  "similarity_range": 2,
+  "pairs_in_range": 6675
+ },
+ {
+  "number": 61,
+  "split": "train",
+  "a": "B07VJS4P9W",
+  "b": "B07VDK17RM",
+  "main_photo_cosine": 0.9628,
+  "similarity_range": 2,
+  "pairs_in_range": 6675
+ },
+ {
+  "number": 62,
+  "split": "train",
+  "a": "B08F7V66X5",
+  "b": "B08F7WHZ33",
+  "main_photo_cosine": 0.9856,
+  "similarity_range": 3,
+  "pairs_in_range": 1157
+ },
+ {
+  "number": 63,
+  "split": "train",
+  "a": "B084BBT8V3",
+  "b": "B084DPVNBN",
+  "main_photo_cosine": 0.947,
+  "similarity_range": 1,
+  "pairs_in_range": 15558
+ },
+ {
+  "number": 64,
+  "split": "train",
+  "a": "B076VKSCXL",
+  "b": "B073RM84DC",
+  "main_photo_cosine": 0.9023,
+  "similarity_range": 1,
+  "pairs_in_range": 15558
+ },
+ {
+  "number": 65,
+  "split": "train",
+  "a": "B07KZNNXD6",
+  "b": "B07RM3WK14",
+  "main_photo_cosine": 0.8612,
+  "similarity_range": 0,
+  "pairs_in_range": 16180
+ },
+ {
+  "number": 66,
+  "split": "train",
+  "a": "B07XVP4FPZ",
+  "b": "B07PCZMLBL",
+  "main_photo_cosine": 0.9962,
+  "similarity_range": 3,
+  "pairs_in_range": 1157
+ },
+ {
+  "number": 67,
+  "split": "train",
+  "a": "B0873PG6L4",
+  "b": "B0873P5G93",
+  "main_photo_cosine": 0.983,
+  "similarity_range": 2,
+  "pairs_in_range": 6675
+ },
+ {
+  "number": 68,
+  "split": "train",
+  "a": "B082PLPNC3",
+  "b": "B082PLXFT4",
+  "main_photo_cosine": 0.9641,
+  "similarity_range": 2,
+  "pairs_in_range": 6675
+ },
+ {
+  "number": 69,
+  "split": "train",
+  "a": "B074H5J9PK",
+  "b": "B075MBH2CS",
+  "main_photo_cosine": 0.9792,
+  "similarity_range": 2,
+  "pairs_in_range": 6675
+ },
+ {
+  "number": 70,
+  "split": "train",
+  "a": "B074MHFT6N",
+  "b": "B074H5LY66",
+  "main_photo_cosine": 0.8595,
+  "similarity_range": 0,
+  "pairs_in_range": 16180
+ },
+ {
+  "number": 71,
+  "split": "train",
+  "a": "B07QHPX9CJ",
+  "b": "B07YVMCSZM",
+  "main_photo_cosine": 0.8896,
+  "similarity_range": 0,
+  "pairs_in_range": 16180
+ },
+ {
+  "number": 72,
+  "split": "train",
+  "a": "B07DBGHZDZ",
+  "b": "B07DBFQ4CT",
+  "main_photo_cosine": 0.9131,
+  "similarity_range": 1,
+  "pairs_in_range": 15558
+ },
+ {
+  "number": 73,
+  "split": "train",
+  "a": "B07KYV5CNJ",
+  "b": "B07KYG46C7",
+  "main_photo_cosine": 0.9643,
+  "similarity_range": 2,
+  "pairs_in_range": 6675
+ },
+ {
+  "number": 74,
+  "split": "train",
+  "a": "B07XMFVN95",
+  "b": "B07Z86S966",
+  "main_photo_cosine": 0.9017,
+  "similarity_range": 1,
+  "pairs_in_range": 15558
+ },
+ {
+  "number": 75,
+  "split": "train",
+  "a": "B07PYJD14Z",
+  "b": "B07Q1QDV75",
+  "main_photo_cosine": 0.9852,
+  "similarity_range": 3,
+  "pairs_in_range": 1157
+ },
+ {
+  "number": 76,
+  "split": "train",
+  "a": "B076QFBFRF",
+  "b": "B07D7WCXBT",
+  "main_photo_cosine": 0.8962,
+  "similarity_range": 0,
+  "pairs_in_range": 16180
+ },
+ {
+  "number": 77,
+  "split": "train",
+  "a": "B07KB8B66Q",
+  "b": "B07KYXCN36",
+  "main_photo_cosine": 0.9282,
+  "similarity_range": 1,
+  "pairs_in_range": 15558
+ },
+ {
+  "number": 78,
+  "split": "train",
+  "a": "B07XDTH4ZV",
+  "b": "B086J93NNZ",
+  "main_photo_cosine": 0.9539,
+  "similarity_range": 2,
+  "pairs_in_range": 6675
+ },
+ {
+  "number": 79,
+  "split": "train",
+  "a": "B07X8NF41Y",
+  "b": "B089MX96Q8",
+  "main_photo_cosine": 0.9746,
+  "similarity_range": 2,
+  "pairs_in_range": 6675
+ },
+ {
+  "number": 80,
+  "split": "train",
+  "a": "B07T8J452H",
+  "b": "B07TBNCTQH",
+  "main_photo_cosine": 0.9998,
+  "similarity_range": 3,
+  "pairs_in_range": 1157
+ },
+ {
+  "number": 81,
+  "split": "train",
+  "a": "B07XWJG33X",
+  "b": "B07B8JXS1C",
+  "main_photo_cosine": 0.985,
+  "similarity_range": 3,
+  "pairs_in_range": 1157
+ },
+ {
+  "number": 82,
+  "split": "train",
+  "a": "B07Q83F9ZC",
+  "b": "B07RHV1H4J",
+  "main_photo_cosine": 0.7701,
+  "similarity_range": 0,
+  "pairs_in_range": 16180
+ },
+ {
+  "number": 83,
+  "split": "train",
+  "a": "B07R9LDJ57",
+  "b": "B01MS835D0",
+  "main_photo_cosine": 0.8929,
+  "similarity_range": 0,
+  "pairs_in_range": 16180
+ },
+ {
+  "number": 84,
+  "split": "train",
+  "a": "B07MQF8SF6",
+  "b": "B07DMHP1ZY",
+  "main_photo_cosine": 0.8746,
+  "similarity_range": 0,
+  "pairs_in_range": 16180
+ },
+ {
+  "number": 85,
+  "split": "train",
+  "a": "B074MGJ6J4",
+  "b": "B074H5TMRV",
+  "main_photo_cosine": 0.9891,
+  "similarity_range": 3,
+  "pairs_in_range": 1157
+ },
+ {
+  "number": 86,
+  "split": "train",
+  "a": "B07MYJ2DTG",
+  "b": "B074H67LW1",
+  "main_photo_cosine": 0.9356,
+  "similarity_range": 1,
+  "pairs_in_range": 15558
+ },
+ {
+  "number": 87,
+  "split": "train",
+  "a": "B0843B62XM",
+  "b": "B081D7K7N5",
+  "main_photo_cosine": 0.9546,
+  "similarity_range": 2,
+  "pairs_in_range": 6675
+ },
+ {
+  "number": 88,
+  "split": "train",
+  "a": "B07PJ768Z7",
+  "b": "B07P4JSJ14",
+  "main_photo_cosine": 0.8977,
+  "similarity_range": 0,
+  "pairs_in_range": 16180
+ },
+ {
+  "number": 89,
+  "split": "train",
+  "a": "B07B4MQQSP",
+  "b": "B07DBHC33B",
+  "main_photo_cosine": 0.9577,
+  "similarity_range": 2,
+  "pairs_in_range": 6675
+ },
+ {
+  "number": 90,
+  "split": "train",
+  "a": "B085NTZMVR",
+  "b": "B085NXKHVG",
+  "main_photo_cosine": 0.9981,
+  "similarity_range": 3,
+  "pairs_in_range": 1157
+ },
+ {
+  "number": 91,
+  "split": "train",
+  "a": "B079HXLZGY",
+  "b": "B074H6X47V",
+  "main_photo_cosine": 0.8662,
+  "similarity_range": 0,
+  "pairs_in_range": 16180
+ },
+ {
+  "number": 92,
+  "split": "train",
+  "a": "B076HQ45V5",
+  "b": "B07FSNY99B",
+  "main_photo_cosine": 0.7471,
+  "similarity_range": 0,
+  "pairs_in_range": 16180
+ },
+ {
+  "number": 93,
+  "split": "train",
+  "a": "B081D6BP5L",
+  "b": "B07YF9VH5K",
+  "main_photo_cosine": 0.9585,
+  "similarity_range": 2,
+  "pairs_in_range": 6675
+ },
+ {
+  "number": 94,
+  "split": "train",
+  "a": "B07VP48XF6",
+  "b": "B07MWYKV5Y",
+  "main_photo_cosine": 0.8751,
+  "similarity_range": 0,
+  "pairs_in_range": 16180
+ },
+ {
+  "number": 95,
+  "split": "train",
+  "a": "B07VPTQ6MM",
+  "b": "B07VQYQ8VS",
+  "main_photo_cosine": 0.8852,
+  "similarity_range": 0,
+  "pairs_in_range": 16180
+ },
+ {
+  "number": 96,
+  "split": "train",
+  "a": "B089MX431C",
+  "b": "B089MX6LY8",
+  "main_photo_cosine": 0.9944,
+  "similarity_range": 3,
+  "pairs_in_range": 1157
+ },
+ {
+  "number": 97,
+  "split": "train",
+  "a": "B07XHW8L9W",
+  "b": "B08778GRSM",
+  "main_photo_cosine": 0.935,
+  "similarity_range": 1,
+  "pairs_in_range": 15558
+ },
+ {
+  "number": 98,
+  "split": "train",
+  "a": "B07Q31ZRDJ",
+  "b": "B07Q2QYW2X",
+  "main_photo_cosine": 0.9823,
+  "similarity_range": 2,
+  "pairs_in_range": 6675
+ },
+ {
+  "number": 99,
+  "split": "train",
+  "a": "B07PWXJ6LQ",
+  "b": "B07Q1CN777",
+  "main_photo_cosine": 0.9989,
+  "similarity_range": 3,
+  "pairs_in_range": 1157
+ },
+ {
+  "number": 100,
+  "split": "validation",
+  "a": "B07PTLHPS6",
+  "b": "B084ZT3C83",
+  "main_photo_cosine": 1.0,
+  "similarity_range": 3,
+  "pairs_in_range": 643
+ },
+ {
+  "number": 101,
+  "split": "validation",
+  "a": "B07W54VC39",
+  "b": "B07SM9Z9T5",
+  "main_photo_cosine": 0.9793,
+  "similarity_range": 2,
+  "pairs_in_range": 4767
+ },
+ {
+  "number": 102,
+  "split": "validation",
+  "a": "B07MGGTFL2",
+  "b": "B07VN9NRWC",
+  "main_photo_cosine": 0.7302,
+  "similarity_range": 0,
+  "pairs_in_range": 12384
+ },
+ {
+  "number": 103,
+  "split": "validation",
+  "a": "B07Z89M114",
+  "b": "B07YF8GLNX",
+  "main_photo_cosine": 0.9324,
+  "similarity_range": 1,
+  "pairs_in_range": 12216
+ },
+ {
+  "number": 104,
+  "split": "validation",
+  "a": "B07J2KGCF7",
+  "b": "B07HZ7TL95",
+  "main_photo_cosine": 0.987,
+  "similarity_range": 3,
+  "pairs_in_range": 643
+ },
+ {
+  "number": 105,
+  "split": "validation",
+  "a": "B07THDMFJJ",
+  "b": "B07THDJZ94",
+  "main_photo_cosine": 0.8213,
+  "similarity_range": 0,
+  "pairs_in_range": 12384
+ },
+ {
+  "number": 106,
+  "split": "validation",
+  "a": "B085D5892D",
+  "b": "B085D4M2PH",
+  "main_photo_cosine": 0.9606,
+  "similarity_range": 2,
+  "pairs_in_range": 4767
+ },
+ {
+  "number": 107,
+  "split": "validation",
+  "a": "B0873Q863D",
+  "b": "B0828YJ33N",
+  "main_photo_cosine": 0.9797,
+  "similarity_range": 2,
+  "pairs_in_range": 4767
+ },
+ {
+  "number": 108,
+  "split": "validation",
+  "a": "B06WP3XPLM",
+  "b": "B074MH5KSW",
+  "main_photo_cosine": 0.9601,
+  "similarity_range": 2,
+  "pairs_in_range": 4767
+ },
+ {
+  "number": 109,
+  "split": "validation",
+  "a": "B06XG4S5MC",
+  "b": "B075SY59PG",
+  "main_photo_cosine": 0.9591,
+  "similarity_range": 2,
+  "pairs_in_range": 4767
+ },
+ {
+  "number": 110,
+  "split": "validation",
+  "a": "B07X3Y3DX1",
+  "b": "B07HK5MYP7",
+  "main_photo_cosine": 0.9284,
+  "similarity_range": 1,
+  "pairs_in_range": 12216
+ },
+ {
+  "number": 111,
+  "split": "validation",
+  "a": "B0843S94Q3",
+  "b": "B085X1NX7S",
+  "main_photo_cosine": 0.994,
+  "similarity_range": 3,
+  "pairs_in_range": 643
+ },
+ {
+  "number": 112,
+  "split": "validation",
+  "a": "B08CKS8KNW",
+  "b": "B07X5V4SBJ",
+  "main_photo_cosine": 0.9449,
+  "similarity_range": 1,
+  "pairs_in_range": 12216
+ },
+ {
+  "number": 113,
+  "split": "validation",
+  "a": "B07RXR1N91",
+  "b": "B01N4Q94XW",
+  "main_photo_cosine": 0.8052,
+  "similarity_range": 0,
+  "pairs_in_range": 12384
+ },
+ {
+  "number": 114,
+  "split": "validation",
+  "a": "B074H58YFZ",
+  "b": "B074H578MH",
+  "main_photo_cosine": 0.9116,
+  "similarity_range": 1,
+  "pairs_in_range": 12216
+ },
+ {
+  "number": 115,
+  "split": "validation",
+  "a": "B085J6Y7H1",
+  "b": "B083C76P8N",
+  "main_photo_cosine": 0.9397,
+  "similarity_range": 1,
+  "pairs_in_range": 12216
+ },
+ {
+  "number": 116,
+  "split": "validation",
+  "a": "B0872FKRHX",
+  "b": "B0872GGVGV",
+  "main_photo_cosine": 0.9982,
+  "similarity_range": 3,
+  "pairs_in_range": 643
+ },
+ {
+  "number": 117,
+  "split": "validation",
+  "a": "B07RFS8XS2",
+  "b": "B0742NMZ2R",
+  "main_photo_cosine": 0.985,
+  "similarity_range": 3,
+  "pairs_in_range": 643
+ },
+ {
+  "number": 118,
+  "split": "validation",
+  "a": "B07B4ZBPJC",
+  "b": "B075QGK96V",
+  "main_photo_cosine": 0.9357,
+  "similarity_range": 1,
+  "pairs_in_range": 12216
+ },
+ {
+  "number": 119,
+  "split": "validation",
+  "a": "B07HSMYP14",
+  "b": "B07RG78QJS",
+  "main_photo_cosine": 0.7885,
+  "similarity_range": 0,
+  "pairs_in_range": 12384
+ },
+ {
+  "number": 120,
+  "split": "validation",
+  "a": "B013B1RQR4",
+  "b": "B013B1TA82",
+  "main_photo_cosine": 0.9876,
+  "similarity_range": 3,
+  "pairs_in_range": 643
+ },
+ {
+  "number": 121,
+  "split": "validation",
+  "a": "B07FW5MQSW",
+  "b": "B07V46NWSZ",
+  "main_photo_cosine": 1.0,
+  "similarity_range": 3,
+  "pairs_in_range": 643
+ },
+ {
+  "number": 122,
+  "split": "validation",
+  "a": "B074YWPQS4",
+  "b": "B074YSPPKZ",
+  "main_photo_cosine": 0.9503,
+  "similarity_range": 2,
+  "pairs_in_range": 4767
+ },
+ {
+  "number": 123,
+  "split": "validation",
+  "a": "B07NR9ZDDF",
+  "b": "B07NR6GRG8",
+  "main_photo_cosine": 0.9854,
+  "similarity_range": 3,
+  "pairs_in_range": 643
+ },
+ {
+  "number": 124,
+  "split": "validation",
+  "a": "B084PK289C",
+  "b": "B07RL2QYN4",
+  "main_photo_cosine": 0.9776,
+  "similarity_range": 2,
+  "pairs_in_range": 4767
+ },
+ {
+  "number": 125,
+  "split": "validation",
+  "a": "B0846BR68C",
+  "b": "B0846C18MV",
+  "main_photo_cosine": 0.9205,
+  "similarity_range": 1,
+  "pairs_in_range": 12216
+ },
+ {
+  "number": 126,
+  "split": "validation",
+  "a": "B07HS9KCVF",
+  "b": "B07LCY1S1T",
+  "main_photo_cosine": 0.8929,
+  "similarity_range": 0,
+  "pairs_in_range": 12384
+ },
+ {
+  "number": 127,
+  "split": "validation",
+  "a": "B07V3SGB3G",
+  "b": "B08CH99RNP",
+  "main_photo_cosine": 0.9979,
+  "similarity_range": 3,
+  "pairs_in_range": 643
+ },
+ {
+  "number": 128,
+  "split": "validation",
+  "a": "B074H6GRZP",
+  "b": "B074VDFWS7",
+  "main_photo_cosine": 0.9719,
+  "similarity_range": 2,
+  "pairs_in_range": 4767
+ },
+ {
+  "number": 129,
+  "split": "validation",
+  "a": "B07PBBTVX6",
+  "b": "B07PCD6GC6",
+  "main_photo_cosine": 0.9347,
+  "similarity_range": 1,
+  "pairs_in_range": 12216
+ },
+ {
+  "number": 130,
+  "split": "validation",
+  "a": "B07QXVLQ17",
+  "b": "B071CV9RJ5",
+  "main_photo_cosine": 0.9958,
+  "similarity_range": 3,
+  "pairs_in_range": 643
+ },
+ {
+  "number": 131,
+  "split": "validation",
+  "a": "B08CGNSK6G",
+  "b": "B07QGG5LK2",
+  "main_photo_cosine": 0.9999,
+  "similarity_range": 3,
+  "pairs_in_range": 643
+ },
+ {
+  "number": 132,
+  "split": "validation",
+  "a": "B07J65SYRS",
+  "b": "B013TGEJEE",
+  "main_photo_cosine": 0.8284,
+  "similarity_range": 0,
+  "pairs_in_range": 12384
+ },
+ {
+  "number": 133,
+  "split": "validation",
+  "a": "B07YD4VRBS",
+  "b": "B074MH44FL",
+  "main_photo_cosine": 0.9276,
+  "similarity_range": 1,
+  "pairs_in_range": 12216
+ },
+ {
+  "number": 134,
+  "split": "validation",
+  "a": "B07M97KV63",
+  "b": "B07M8CM2C3",
+  "main_photo_cosine": 0.9291,
+  "similarity_range": 1,
+  "pairs_in_range": 12216
+ },
+ {
+  "number": 135,
+  "split": "validation",
+  "a": "B07ND1FHR3",
+  "b": "B07NCZD2WK",
+  "main_photo_cosine": 0.9884,
+  "similarity_range": 3,
+  "pairs_in_range": 643
+ },
+ {
+  "number": 136,
+  "split": "validation",
+  "a": "B084GPKLWW",
+  "b": "B07QCCKBY2",
+  "main_photo_cosine": 0.962,
+  "similarity_range": 2,
+  "pairs_in_range": 4767
+ },
+ {
+  "number": 137,
+  "split": "validation",
+  "a": "B07B7B3RVS",
+  "b": "B07QFRSC83",
+  "main_photo_cosine": 0.9252,
+  "similarity_range": 1,
+  "pairs_in_range": 12216
+ },
+ {
+  "number": 138,
+  "split": "validation",
+  "a": "B06VSGXL5C",
+  "b": "B074MG739S",
+  "main_photo_cosine": 0.852,
+  "similarity_range": 0,
+  "pairs_in_range": 12384
+ },
+ {
+  "number": 139,
+  "split": "validation",
+  "a": "B084QF36C8",
+  "b": "B07CWZHQST",
+  "main_photo_cosine": 0.8468,
+  "similarity_range": 0,
+  "pairs_in_range": 12384
+ },
+ {
+  "number": 140,
+  "split": "validation",
+  "a": "B07QKHXJNR",
+  "b": "B07QH9S6PT",
+  "main_photo_cosine": 0.9688,
+  "similarity_range": 2,
+  "pairs_in_range": 4767
+ },
+ {
+  "number": 141,
+  "split": "validation",
+  "a": "B074MH1W98",
+  "b": "B07RHV1G99",
+  "main_photo_cosine": 0.8832,
+  "similarity_range": 0,
+  "pairs_in_range": 12384
+ },
+ {
+  "number": 142,
+  "split": "validation",
+  "a": "B0883LX8FS",
+  "b": "B08D4B849M",
+  "main_photo_cosine": 0.927,
+  "similarity_range": 1,
+  "pairs_in_range": 12216
+ },
+ {
+  "number": 143,
+  "split": "validation",
+  "a": "B074H5BV2Y",
+  "b": "B07FW89VW3",
+  "main_photo_cosine": 0.8226,
+  "similarity_range": 0,
+  "pairs_in_range": 12384
+ },
+ {
+  "number": 144,
+  "split": "validation",
+  "a": "B07WHRYJM7",
+  "b": "B07WGNR6BF",
+  "main_photo_cosine": 0.9893,
+  "similarity_range": 3,
+  "pairs_in_range": 643
+ },
+ {
+  "number": 145,
+  "split": "validation",
+  "a": "B085J697FX",
+  "b": "B074DYXQN5",
+  "main_photo_cosine": 0.8751,
+  "similarity_range": 0,
+  "pairs_in_range": 12384
+ },
+ {
+  "number": 146,
+  "split": "validation",
+  "a": "B07C3N6BKX",
+  "b": "B084HZPLD2",
+  "main_photo_cosine": 0.9266,
+  "similarity_range": 1,
+  "pairs_in_range": 12216
+ },
+ {
+  "number": 147,
+  "split": "validation",
+  "a": "B07HSF5DN6",
+  "b": "B07HSF7N6N",
+  "main_photo_cosine": 0.8586,
+  "similarity_range": 0,
+  "pairs_in_range": 12384
+ },
+ {
+  "number": 148,
+  "split": "validation",
+  "a": "B07KS2RJ4Z",
+  "b": "B07KRZRNV3",
+  "main_photo_cosine": 0.9639,
+  "similarity_range": 2,
+  "pairs_in_range": 4767
+ },
+ {
+  "number": 149,
+  "split": "validation",
+  "a": "B07HG94Y8Y",
+  "b": "B07HG63XDZ",
+  "main_photo_cosine": 0.9875,
+  "similarity_range": 3,
+  "pairs_in_range": 643
+ },
+ {
+  "number": 150,
+  "split": "validation",
+  "a": "B07XH4M9QF",
+  "b": "B077VM4BQH",
+  "main_photo_cosine": 0.9,
+  "similarity_range": 0,
+  "pairs_in_range": 12384
+ },
+ {
+  "number": 151,
+  "split": "validation",
+  "a": "B01C7HZ47M",
+  "b": "B07FMW6VH8",
+  "main_photo_cosine": 0.991,
+  "similarity_range": 3,
+  "pairs_in_range": 643
+ },
+ {
+  "number": 152,
+  "split": "validation",
+  "a": "B07C8D2NMT",
+  "b": "B07YF3XJXY",
+  "main_photo_cosine": 0.9976,
+  "similarity_range": 3,
+  "pairs_in_range": 643
+ },
+ {
+  "number": 153,
+  "split": "validation",
+  "a": "B07HGKLLQC",
+  "b": "B07HGJKP7F",
+  "main_photo_cosine": 0.9907,
+  "similarity_range": 3,
+  "pairs_in_range": 643
+ },
+ {
+  "number": 154,
+  "split": "validation",
+  "a": "B000H7FVQO",
+  "b": "B000H7FVRI",
+  "main_photo_cosine": 0.9909,
+  "similarity_range": 3,
+  "pairs_in_range": 643
+ },
+ {
+  "number": 155,
+  "split": "validation",
+  "a": "B0893RNK3B",
+  "b": "B07TZMFMHB",
+  "main_photo_cosine": 0.9999,
+  "similarity_range": 3,
+  "pairs_in_range": 643
+ },
+ {
+  "number": 156,
+  "split": "validation",
+  "a": "B07WQC1FG2",
+  "b": "B089MX7MVD",
+  "main_photo_cosine": 0.9564,
+  "similarity_range": 2,
+  "pairs_in_range": 4767
+ },
+ {
+  "number": 157,
+  "split": "validation",
+  "a": "B076VGMFSM",
+  "b": "B073RN9TZ2",
+  "main_photo_cosine": 0.8885,
+  "similarity_range": 0,
+  "pairs_in_range": 12384
+ },
+ {
+  "number": 158,
+  "split": "validation",
+  "a": "B075X342T5",
+  "b": "B07K2RFFT5",
+  "main_photo_cosine": 0.854,
+  "similarity_range": 0,
+  "pairs_in_range": 12384
+ },
+ {
+  "number": 159,
+  "split": "validation",
+  "a": "B073Q9WV88",
+  "b": "B07Y6TZJ39",
+  "main_photo_cosine": 0.9667,
+  "similarity_range": 2,
+  "pairs_in_range": 4767
+ },
+ {
+  "number": 160,
+  "split": "validation",
+  "a": "B07Z56D2WG",
+  "b": "B0756H8HMV",
+  "main_photo_cosine": 0.787,
+  "similarity_range": 0,
+  "pairs_in_range": 12384
+ },
+ {
+  "number": 161,
+  "split": "validation",
+  "a": "B07JY2W3KS",
+  "b": "B07QFP5YFH",
+  "main_photo_cosine": 0.9608,
+  "similarity_range": 2,
+  "pairs_in_range": 4767
+ },
+ {
+  "number": 162,
+  "split": "validation",
+  "a": "B07ZDPY389",
+  "b": "B07ZDPL573",
+  "main_photo_cosine": 0.9553,
+  "similarity_range": 2,
+  "pairs_in_range": 4767
+ },
+ {
+  "number": 163,
+  "split": "validation",
+  "a": "B00DHPCSA0",
+  "b": "B01LQX0P8Q",
+  "main_photo_cosine": 0.9272,
+  "similarity_range": 1,
+  "pairs_in_range": 12216
+ },
+ {
+  "number": 164,
+  "split": "validation",
+  "a": "B085HHCX8T",
+  "b": "B08626YM6T",
+  "main_photo_cosine": 0.9609,
+  "similarity_range": 2,
+  "pairs_in_range": 4767
+ },
+ {
+  "number": 165,
+  "split": "validation",
+  "a": "B07R58Y58H",
+  "b": "B07R48N42Z",
+  "main_photo_cosine": 0.9014,
+  "similarity_range": 1,
+  "pairs_in_range": 12216
+ },
+ {
+  "number": 166,
+  "split": "validation",
+  "a": "B0872D3ZQ5",
+  "b": "B07CMH651L",
+  "main_photo_cosine": 0.9163,
+  "similarity_range": 1,
+  "pairs_in_range": 12216
+ },
+ {
+  "number": 167,
+  "split": "validation",
+  "a": "B07H8213Y3",
+  "b": "B08C389WW6",
+  "main_photo_cosine": 0.8746,
+  "similarity_range": 0,
+  "pairs_in_range": 12384
+ },
+ {
+  "number": 168,
+  "split": "validation",
+  "a": "B015X2NI3K",
+  "b": "B07YRB77XM",
+  "main_photo_cosine": 0.9993,
+  "similarity_range": 3,
+  "pairs_in_range": 643
+ },
+ {
+  "number": 169,
+  "split": "validation",
+  "a": "B07MBFDRTW",
+  "b": "B07MBFDQG8",
+  "main_photo_cosine": 0.9729,
+  "similarity_range": 2,
+  "pairs_in_range": 4767
+ },
+ {
+  "number": 170,
+  "split": "validation",
+  "a": "B00NQEZVT2",
+  "b": "B00OABZU7I",
+  "main_photo_cosine": 0.8921,
+  "similarity_range": 0,
+  "pairs_in_range": 12384
+ },
+ {
+  "number": 171,
+  "split": "validation",
+  "a": "B08D49WK1T",
+  "b": "B089BNN7W9",
+  "main_photo_cosine": 0.881,
+  "similarity_range": 0,
+  "pairs_in_range": 12384
+ },
+ {
+  "number": 172,
+  "split": "validation",
+  "a": "B07P7NX5ZJ",
+  "b": "B086VXSH1C",
+  "main_photo_cosine": 0.9615,
+  "similarity_range": 2,
+  "pairs_in_range": 4767
+ },
+ {
+  "number": 173,
+  "split": "validation",
+  "a": "B07VF1G7VG",
+  "b": "B01MD2GSUV",
+  "main_photo_cosine": 0.9895,
+  "similarity_range": 3,
+  "pairs_in_range": 643
+ },
+ {
+  "number": 174,
+  "split": "validation",
+  "a": "B07XH3NYSV",
+  "b": "B07XB1GQ9L",
+  "main_photo_cosine": 0.924,
+  "similarity_range": 1,
+  "pairs_in_range": 12216
+ },
+ {
+  "number": 175,
+  "split": "validation",
+  "a": "B01KT0QHUW",
+  "b": "B07YDWYJ6N",
+  "main_photo_cosine": 0.9122,
+  "similarity_range": 1,
+  "pairs_in_range": 12216
+ },
+ {
+  "number": 176,
+  "split": "validation",
+  "a": "B07XH2N2YX",
+  "b": "B07XRYN6HX",
+  "main_photo_cosine": 0.94,
+  "similarity_range": 1,
+  "pairs_in_range": 12216
+ },
+ {
+  "number": 177,
+  "split": "validation",
+  "a": "B07Q3XCKNB",
+  "b": "B07GFS1WDY",
+  "main_photo_cosine": 0.9242,
+  "similarity_range": 1,
+  "pairs_in_range": 12216
+ },
+ {
+  "number": 178,
+  "split": "validation",
+  "a": "B07D55GT6Q",
+  "b": "B07DQ4Y71X",
+  "main_photo_cosine": 0.8532,
+  "similarity_range": 0,
+  "pairs_in_range": 12384
+ },
+ {
+  "number": 179,
+  "split": "validation",
+  "a": "B07ZP7GN32",
+  "b": "B07ZP84QLM",
+  "main_photo_cosine": 0.9805,
+  "similarity_range": 2,
+  "pairs_in_range": 4767
+ },
+ {
+  "number": 180,
+  "split": "validation",
+  "a": "B06XZZX6GV",
+  "b": "B06XZYVWN2",
+  "main_photo_cosine": 0.9662,
+  "similarity_range": 2,
+  "pairs_in_range": 4767
+ },
+ {
+  "number": 181,
+  "split": "validation",
+  "a": "B07GCXL49Z",
+  "b": "B07QFSLWP5",
+  "main_photo_cosine": 0.896,
+  "similarity_range": 0,
+  "pairs_in_range": 12384
+ },
+ {
+  "number": 182,
+  "split": "validation",
+  "a": "B07B3XXD3P",
+  "b": "B01MG6BPC6",
+  "main_photo_cosine": 0.8687,
+  "similarity_range": 0,
+  "pairs_in_range": 12384
+ },
+ {
+  "number": 183,
+  "split": "validation",
+  "a": "B07R8ZZT3X",
+  "b": "B07R58Y1NJ",
+  "main_photo_cosine": 0.9501,
+  "similarity_range": 2,
+  "pairs_in_range": 4767
+ },
+ {
+  "number": 184,
+  "split": "validation",
+  "a": "B088SBXHNL",
+  "b": "B07FSLL57Q",
+  "main_photo_cosine": 0.8957,
+  "similarity_range": 0,
+  "pairs_in_range": 12384
+ },
+ {
+  "number": 185,
+  "split": "validation",
+  "a": "B07K68HNG6",
+  "b": "B07T8SCJF8",
+  "main_photo_cosine": 0.9505,
+  "similarity_range": 2,
+  "pairs_in_range": 4767
+ },
+ {
+  "number": 186,
+  "split": "validation",
+  "a": "B08HG9VJWD",
+  "b": "B07MC4L59R",
+  "main_photo_cosine": 0.9715,
+  "similarity_range": 2,
+  "pairs_in_range": 4767
+ },
+ {
+  "number": 187,
+  "split": "validation",
+  "a": "B06X9J596Z",
+  "b": "B078GMZMHG",
+  "main_photo_cosine": 0.8248,
+  "similarity_range": 0,
+  "pairs_in_range": 12384
+ },
+ {
+  "number": 188,
+  "split": "validation",
+  "a": "B075Z1MXDZ",
+  "b": "B07DWSD8HR",
+  "main_photo_cosine": 0.9261,
+  "similarity_range": 1,
+  "pairs_in_range": 12216
+ },
+ {
+  "number": 189,
+  "split": "validation",
+  "a": "B083798HTN",
+  "b": "B08CHYDYL5",
+  "main_photo_cosine": 0.9334,
+  "similarity_range": 1,
+  "pairs_in_range": 12216
+ },
+ {
+  "number": 190,
+  "split": "validation",
+  "a": "B074H6X451",
+  "b": "B07FX3JG7S",
+  "main_photo_cosine": 0.9057,
+  "similarity_range": 1,
+  "pairs_in_range": 12216
+ },
+ {
+  "number": 191,
+  "split": "validation",
+  "a": "B014VBHPMY",
+  "b": "B014VBHS6C",
+  "main_photo_cosine": 0.9897,
+  "similarity_range": 3,
+  "pairs_in_range": 643
+ },
+ {
+  "number": 192,
+  "split": "validation",
+  "a": "B087LV8VLQ",
+  "b": "B0849H91KJ",
+  "main_photo_cosine": 0.991,
+  "similarity_range": 3,
+  "pairs_in_range": 643
+ },
+ {
+  "number": 193,
+  "split": "validation",
+  "a": "B074H5ZHNP",
+  "b": "B074H5LY25",
+  "main_photo_cosine": 0.8546,
+  "similarity_range": 0,
+  "pairs_in_range": 12384
+ },
+ {
+  "number": 194,
+  "split": "validation",
+  "a": "B08BGK4K1Q",
+  "b": "B078J6GZ5S",
+  "main_photo_cosine": 0.955,
+  "similarity_range": 2,
+  "pairs_in_range": 4767
+ },
+ {
+  "number": 195,
+  "split": "validation",
+  "a": "B074H5TMWC",
+  "b": "B074H64QM2",
+  "main_photo_cosine": 0.9345,
+  "similarity_range": 1,
+  "pairs_in_range": 12216
+ },
+ {
+  "number": 196,
+  "split": "validation",
+  "a": "B089KB1PLL",
+  "b": "B087C3WYG7",
+  "main_photo_cosine": 0.9923,
+  "similarity_range": 3,
+  "pairs_in_range": 643
+ },
+ {
+  "number": 197,
+  "split": "validation",
+  "a": "B07QCMB481",
+  "b": "B083Z4WRXY",
+  "main_photo_cosine": 0.9999,
+  "similarity_range": 3,
+  "pairs_in_range": 643
+ },
+ {
+  "number": 198,
+  "split": "validation",
+  "a": "B01IAWSCS6",
+  "b": "B07SPFZ84S",
+  "main_photo_cosine": 0.9524,
+  "similarity_range": 2,
+  "pairs_in_range": 4767
+ },
+ {
+  "number": 199,
+  "split": "validation",
+  "a": "B087ZH18GL",
+  "b": "B000NJCQKU",
+  "main_photo_cosine": 0.9145,
+  "similarity_range": 1,
+  "pairs_in_range": 12216
+ }
+]

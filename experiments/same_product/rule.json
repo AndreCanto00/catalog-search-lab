@@ -1,0 +1,61 @@
+{
+ "limits": {
+  "photo": 0.95,
+  "title": 0.4
+ },
+ "train": {
+  "pairs": 100,
+  "one_item": 18,
+  "photo_limit_only": {
+   "found": 25,
+   "right": 12,
+   "precision": 0.48,
+   "recall": 0.6667,
+   "f1": 0.5581
+  },
+  "rule": {
+   "found": 25,
+   "right": 16,
+   "precision": 0.64,
+   "recall": 0.8889,
+   "f1": 0.7442
+  }
+ },
+ "validation": {
+  "pairs": 86,
+  "one_item": 16,
+  "photo_limit_only": {
+   "found": 20,
+   "right": 16,
+   "precision": 0.8,
+   "recall": 1.0,
+   "f1": 0.8889
+  },
+  "rule": {
+   "found": 27,
+   "right": 15,
+   "precision": 0.5556,
+   "recall": 0.9375,
+   "f1": 0.6977
+  },
+  "f1_change_interval": [
+   -0.36,
+   -0.0466
+  ],
+  "wrong": [
+   101,
+   104,
+   108,
+   140,
+   159,
+   164,
+   169,
+   173,
+   179,
+   180,
+   183,
+   186,
+   194
+  ]
+ }
+}

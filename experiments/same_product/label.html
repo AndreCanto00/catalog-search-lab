@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same product?</title>
+<style>
+  body { font: 16px/1.45 system-ui, sans-serif; margin: 0 auto; max-width: 1000px; padding: 16px; color: #1c1c1c; background: #fff; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .photo { height: 340px; display: flex; align-items: center; justify-content: center; border: 1px solid #ddd; }
+  .photo img { max-width: 100%; max-height: 100%; }
+  dl { display: grid; grid-template-columns: 7em 1fr; gap: 2px 8px; font-size: 14px; }
+  dt { color: #666; } dd { margin: 0; overflow-wrap: anywhere; }
+  dd.differs { background: #fff0c2; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+  button { font: inherit; padding: 10px 14px; border: 1px solid #888; border-radius: 6px; background: #f6f6f6; cursor: pointer; }
+  button.on { background: #1a56db; color: #fff; border-color: #1a56db; }
+  details { margin: 8px 0 16px; }
+</style>
+<h1>Same product?</h1>
+<p id="state" role="status"></p>
+<details open><summary>Definition</summary>
+<ul>
+<li><b>1 Exact</b>: the same version listed twice. New and renewed, two countries, two shoe or clothing sizes.</li>
+<li><b>2 Version</b>: the same item in another amount: size, length, volume, weight, capacity or number of pieces.</li>
+<li><b>3 Different</b>: another color, pattern, flavor, material, shape, frame or model. Also another amount that changes the design.</li>
+<li><b>4 Unclear</b>: photos and data do not allow a decision.</li>
+</ul>
+<p>If the data contradicts the photo, the data decides. Yellow marks data that differs.</p></details>
+<div class="bar" id="choices"></div>
+<div class="pair" id="pair"></div>
+<div class="bar"><button id="back">← Back</button><button id="next">Next →</button><button id="save">Download labels</button></div>
+<script>
+const pairs = /*PAIRS*/[];
+const names = ["exact", "version", "different", "unclear"], key = "same-product-labels";
+let labels = {}, at = 0;
+try { labels = JSON.parse(localStorage.getItem(key)) || {}; } catch {}
+const first = pairs.findIndex(p => !labels[p.number]);
+at = first < 0 ? 0 : first;
+const el = (tag, text, kind) => { const e = document.createElement(tag); if (text) e.textContent = text; if (kind) e.className = kind; return e; };
+const $ = id => document.getElementById(id);
+function show() {
+  const p = pairs[at], done = Object.keys(labels).length;
+  $("state").textContent = `Pair ${at + 1} of ${pairs.length}. ${done} labeled.` + (done === pairs.length ? " All done: download the labels." : "");
+  $("pair").replaceChildren(...p.sides.map((side, i) => {
+    const box = el("div"), frame = el("div", "", "photo"), img = el("img"), list = el("dl");
+    img.src = side.photo; img.alt = side.title; frame.append(img);
+    for (const [name, value] of Object.entries(side)) {
+      if (name === "photo") continue;
+      const other = p.sides[1 - i][name];
+      list.append(el("dt", name.replace("_", " ")), el("dd", value, name !== "title" && other && other !== value ? "differs" : ""));
+    }
+    box.append(frame, list); return box;
+  }));
+  $("choices").replaceChildren(...names.map((name, i) => {
+    const b = el("button", `${i + 1} ${name}`, labels[p.number] === name ? "on" : ""); b.onclick = () => choose(name); return b;
+  }));
+}
+function move(step) { at = Math.max(0, Math.min(pairs.length - 1, at + step)); show(); }
+function choose(name) { labels[pairs[at].number] = name; try { localStorage.setItem(key, JSON.stringify(labels)); } catch {} move(1); }
+$("back").onclick = () => move(-1); $("next").onclick = () => move(1);
+$("save").onclick = () => {
+  const a = el("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(labels, null, 1)], { type: "application/json" }));
+  a.download = "owner_labels.json"; a.click();
+};
+document.onkeydown = e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if ("1234".includes(e.key)) choose(names[e.key - 1]); else if (e.key === "ArrowLeft") move(-1); else if (e.key === "ArrowRight") move(1);
+};
+show();
+</script>
+</html>

@@ -1,0 +1,29 @@
+{
+ "pairs": 100,
+ "clear_for_both": 89,
+ "same_answer_item_or_not": 0.9663,
+ "kappa_item_or_not": [
+  0.8933,
+  0.7531,
+  1.0
+ ],
+ "usable_kappa_at_least_0.70": true,
+ "labels_claude_owner": {
+  "version / version": 5,
+  "different / different": 70,
+  "different / unclear": 7,
+  "different / version": 1,
+  "version / unclear": 3,
+  "exact / version": 1,
+  "exact / exact": 9,
+  "different / exact": 1,
+  "version / exact": 1,
+  "unclear / unclear": 1,
+  "version / different": 1
+ },
+ "disagreements": [
+  107,
+  124,
+  198
+ ]
+}
