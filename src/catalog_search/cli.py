@@ -36,6 +36,7 @@ def build(
     limit: int | None = None,
     adapter_folder: Path | None = None,
     exported_folder: Path | None = None,
+    reranker_file: Path | None = None,
 ) -> str:
     """Build an artifact from the benchmark manifest and the embeddings of one model."""
     products = load_manifest(benchmark)[:limit]
@@ -109,6 +110,7 @@ def build(
         evaluation,
         adapter,
         exported,
+        reranker_file.read_bytes() if reranker_file else None,
     )
 
 
@@ -152,6 +154,11 @@ def main() -> None:
     build_command.add_argument(
         "--exported", type=Path, help="folder with photo.onnx and title.onnx, made from the adapter"
     )
+    build_command.add_argument(
+        "--reranker",
+        type=Path,
+        help="reranker.safetensors, trained with the vectors of the adapter",
+    )
     build_command.add_argument("--limit", type=int, help="index only the first N products")
     commands.add_parser("migrate", help="create or update the database schema")
     commands.add_parser("promote", help="validate and activate").add_argument("version")
@@ -166,6 +173,8 @@ def main() -> None:
     if options.command == "build":
         if options.exported and not options.adapter:
             parser.error("--exported needs the --adapter that it was made from")
+        if options.reranker and not options.adapter:
+            parser.error("--reranker needs the --adapter that it was trained with")
         print(
             build(
                 settings,
@@ -174,6 +183,7 @@ def main() -> None:
                 options.limit,
                 options.adapter,
                 options.exported,
+                options.reranker,
             )
         )
         return

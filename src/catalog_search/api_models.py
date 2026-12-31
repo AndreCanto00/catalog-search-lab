@@ -46,11 +46,18 @@ class SearchRequest(BaseModel):
 class ScoreComponents(BaseModel):
     vector: float = Field(description="Cosine between the fused query and the product photo")
     lexical: float = Field(description="TF-IDF cosine between the text and the description")
+    rerank: float | None = Field(
+        description="Orders the first 10 results of a search with text and image, if the release "
+        "has a re-ranker. Null for other results. Not a probability"
+    )
 
 
 class Result(BaseModel):
     product_id: str
-    score: float = Field(description="Orders results of one request; not a probability")
+    score: float = Field(
+        description="Search score. Orders the results of one request that have no rerank value; "
+        "not a probability"
+    )
     components: ScoreComponents
     title: str | None = Field(description="Null when product metadata is unavailable")
     product_type: str | None

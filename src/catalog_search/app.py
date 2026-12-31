@@ -204,7 +204,11 @@ def create_app(settings: Settings, service: SearchService | None = None) -> Fast
                 return Result(
                     product_id=hit.product_id,
                     score=hit.score,
-                    components=ScoreComponents(vector=hit.vector_score, lexical=hit.lexical_score),
+                    components=ScoreComponents(
+                        vector=hit.vector_score,
+                        lexical=hit.lexical_score,
+                        rerank=hit.rerank_score,
+                    ),
                     title=row.get("title"),
                     product_type=row.get("product_type"),
                     image_path=row.get("image_path"),

@@ -7,10 +7,11 @@ Layout of artifacts/index-<version>/:
   probes.npz      query vectors with the product each must return, to find a damaged index
   evaluation.npz  labeled queries embedded with this model, to compare quality between releases
   adapter.safetensors  change to the base model; absent when the index uses the base model
+  reranker.safetensors  optional: networks that reorder the first products of a combined search
   photo.onnx, title.onnx  optional: the tuned model, complete, in 8 bits; the server then runs it
 
 The version is the SHA-256 prefix of metadata.json, so it covers the content of every file. It
-therefore names the model, the index and the fusion weights together.
+therefore names the model, the index, the fusion weights and the re-ranker together.
 """
 
 import hashlib
@@ -24,10 +25,11 @@ from typing import Any
 import faiss
 import numpy as np
 import numpy.typing as npt
-from pydantic import BaseModel, ConfigDict, ValidationError
+from pydantic import BaseModel, ConfigDict
 
 from catalog_search.model import DIMENSION, ExportedFiles, model_version
 from catalog_search.ranking import Weights
+from catalog_search.rerank import Reranker
 from catalog_search.vectors import (
     HNSW_EF_CONSTRUCTION,
     HNSW_EF_SEARCH,
@@ -38,7 +40,7 @@ from catalog_search.vectors import (
 SCHEMA_VERSION = 1
 FILES = {"index.faiss", "products.jsonl", "probes.npz"}
 EXPORTED = ("photo.onnx", "title.onnx")
-OPTIONAL_FILES = {"evaluation.npz", "adapter.safetensors", *EXPORTED}
+OPTIONAL_FILES = {"evaluation.npz", "adapter.safetensors", "reranker.safetensors", *EXPORTED}
 
 Vectors = npt.NDArray[np.float32]
 
@@ -94,6 +96,7 @@ class Artifact:
     evaluation: Evaluation | None = None
     adapter: bytes | None = None
     exported: ExportedFiles | None = None
+    reranker: Reranker | None = None
 
 
 def exported_digests(files: dict[str, str]) -> tuple[str, str] | None:
@@ -123,6 +126,7 @@ def build_artifact(
     evaluation: Evaluation | None = None,
     adapter: bytes | None = None,
     exported: ExportedFiles | None = None,
+    reranker: bytes | None = None,
 ) -> str:
     """Write a complete artifact, then publish it with one directory rename."""
     if len(items) != len(gallery) or not items:
@@ -141,6 +145,8 @@ def build_artifact(
             np.savez(staging / "evaluation.npz", **vars(evaluation))
         if adapter is not None:
             (staging / "adapter.safetensors").write_bytes(adapter)
+        if reranker is not None:
+            (staging / "reranker.safetensors").write_bytes(reranker)
         if exported is not None:
             for name, source in zip(EXPORTED, (exported.photo, exported.title), strict=True):
                 shutil.copyfile(source, staging / name)
@@ -195,6 +201,11 @@ def load_artifact(root: Path, version: str) -> Artifact:
         expected = model_version(adapter, digests)
         if metadata.model_version != expected or metadata.dimension != DIMENSION:
             raise InvalidArtifactError(f"Index was built for model {metadata.model_version}")
+        reranker = None
+        if "reranker.safetensors" in metadata.files:
+            reranker = Reranker((path / "reranker.safetensors").read_bytes())
+            if adapter is None:
+                raise InvalidArtifactError("A re-ranker needs the adapted model it learned from")
         evaluation = None
         if "evaluation.npz" in metadata.files:
             with np.load(path / "evaluation.npz", allow_pickle=False) as saved:
@@ -206,11 +217,22 @@ def load_artifact(root: Path, version: str) -> Artifact:
             items = [CatalogItem.model_validate_json(line) for line in lines]
         with np.load(path / "probes.npz", allow_pickle=False) as probes:
             probe_vectors, probe_ids = probes["vectors"], probes["ids"].tolist()
-    except (OSError, ValidationError, RuntimeError, TypeError) as error:
+    except InvalidArtifactError:
+        raise
+    except (OSError, ValueError, RuntimeError, TypeError) as error:
         raise InvalidArtifactError(f"Cannot read artifact {version}") from error
     if not index.ntotal == len(items) == metadata.records or index.d != metadata.dimension:
         raise InvalidArtifactError("Record counts or dimensions disagree")
     exported = ExportedFiles.inside(path) if digests else None
     return Artifact(
-        version, metadata, items, index, probe_vectors, probe_ids, evaluation, adapter, exported
+        version,
+        metadata,
+        items,
+        index,
+        probe_vectors,
+        probe_ids,
+        evaluation,
+        adapter,
+        exported,
+        reranker,
     )

@@ -5,7 +5,7 @@ often than the search does. Does that hold on products that no experiment has us
 
 **Answer. Yes to both.** On 5,000 products that no experiment had used, the right product comes first in 60.7% of the photo and title
 searches instead of 56.7%. Three small networks need 0.28 ms on one CPU thread. All three parts of the rule hold, so the network can go
-into the service. It is not there yet.
+into the service. [ADR 0006](../../docs/adr/0006-reranker-in-the-release.md) describes how it was added.
 
 ## Results on v4, opened once
 
@@ -53,6 +53,16 @@ were not used to choose anything.
 zero, and the wrong ones did not. It probably learned that a low word score is a good sign.
 
 On the second half `english` gains 0.035 [0.015, 0.055] and 0.051 [0.020, 0.081], so the gate was passed.
+
+## With the catalog of the service
+
+Measured after the test on v4. The service holds 10,000 products and can run the encoder in 8 bits. There the search makes fewer errors, so there is
+less to gain:
+
+| Searches | Search | Reordered | Change in recall@1 |
+| --- | --- | --- | --- |
+| 3,001 of validation, 8-bit encoder | 0.819 | 0.842 | +0.022 [0.009, 0.034] |
+| 5,000 products of v4, with 5,000 of the service | 0.714 | 0.739 | +0.024 [0.013, 0.035] |
 
 ## Limits
 
@@ -120,6 +130,9 @@ Needs the files of the [verifier](../verifier/README.md#reproduce).
 uv run python experiments/rerank/train.py      # 1 minute on an M4 Pro
 uv run python experiments/rerank/checks.py
 uv run python experiments/rerank/test.py --rehearse
+uv run python experiments/rerank/export.py           # the file for the release
+uv run python experiments/rerank/service_catalog.py  # 2 minutes
+uv run python experiments/rerank/release.py          # needs artifacts/exported-int8
 ```
 
 `test.py --open-v4` stops if a result exists.

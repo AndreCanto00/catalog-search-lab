@@ -1,0 +1,60 @@
+{
+ "plain": "f3ba169ffaa2b046",
+ "reranked": "d6b27ae5756fde1c",
+ "before": {
+  "recall_at_1": 0.825,
+  "rerank_step": {
+   "p50_ms": 0.0,
+   "p95_ms": 0.0
+  },
+  "request": {
+   "p50_ms": 52.539,
+   "p95_ms": 53.006
+  }
+ },
+ "gate": [
+  "photo: MRR 0.690 -> 0.690 (1000 queries)",
+  "title: MRR 0.742 -> 0.742 (1000 queries)",
+  "both: MRR 0.890 -> 0.893 (1000 queries)",
+  "other_language: MRR 0.470 -> 0.470 (465 queries)",
+  "active d6b27ae5756fde1c (known-query recall 100.0%)"
+ ],
+ "searches_during_switch": 105,
+ "failed_during_switch": 0,
+ "after": {
+  "recall_at_1": 0.8167,
+  "rerank_step": {
+   "p50_ms": 0.21,
+   "p95_ms": 0.23
+  },
+  "request": {
+   "p50_ms": 52.741,
+   "p95_ms": 53.096
+  }
+ },
+ "after_rollback": {
+  "recall_at_1": 0.825,
+  "rerank_step": {
+   "p50_ms": 0.0,
+   "p95_ms": 0.0
+  },
+  "request": {
+   "p50_ms": 52.511,
+   "p95_ms": 53.032
+  }
+ },
+ "added_bytes": 1590986,
+ "environment": {
+  "processor": "Apple M4 Pro",
+  "logical_cpus": 12,
+  "memory_gb": 24.0,
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "python": "3.12.12",
+  "packages": {
+   "numpy": "2.5.5",
+   "onnxruntime": "1.32.0"
+  },
+  "git_commit": "c8f8c52134c858d7ccff2fd9e438ac506b09e7ac",
+  "git_dirty": true
+ }
+}

@@ -1,4 +1,4 @@
-"""Two-stage search over one artifact: candidate retrieval, then exact hybrid scoring."""
+"""Search over one artifact: candidate retrieval, exact hybrid scoring, then optional reordering."""
 
 import time
 from collections.abc import Callable
@@ -10,6 +10,7 @@ import numpy.typing as npt
 from catalog_search.artifacts import Artifact, Evaluation, InvalidArtifactError
 from catalog_search.baselines import LexicalIndex
 from catalog_search.ranking import Weights, fuse
+from catalog_search.rerank import PLACES
 
 CANDIDATES = 100  # from each of the vector and lexical indexes
 PROBE_DEPTH = 10
@@ -25,6 +26,7 @@ class Hit:
     score: float
     vector_score: float
     lexical_score: float
+    rerank_score: float | None = None  # only for the products that were reordered
 
 
 class Engine:
@@ -37,6 +39,7 @@ class Engine:
         self.weights = Weights(**artifact.metadata.weights)
         self.index = artifact.index
         self.gallery: Vectors = artifact.index.reconstruct_n(0, artifact.index.ntotal)
+        self.reranker = artifact.reranker
         self.lexical = LexicalIndex([item.description for item in artifact.items])
         self.weak_below = self._weak_limits(artifact.evaluation)
 
@@ -83,16 +86,33 @@ class Engine:
         vector_scores = self.gallery[rows] @ query
         lexical_scores = lexical[rows] if lexical is not None else np.zeros(len(rows), np.float32)
         scores = vector_scores + self.weights.lexical * lexical_scores
-        order = np.argsort(-scores, kind="stable")[:depth]  # rows ascend, so ties go to lower ID
+        order = np.argsort(-scores, kind="stable")  # rows ascend, so ties go to lower ID
         record("rank", time.perf_counter() - start)
+
+        reranked: list[float] = []
+        if self.reranker and text and text_vector is not None and image_vector is not None:
+            start = time.perf_counter()
+            first = order[:PLACES]
+            values = self.reranker.scores(
+                image_vector,
+                text_vector,
+                self.gallery[rows[first]],
+                scores[first],
+                lexical_scores[first],
+            )
+            best_first = np.argsort(-values, kind="stable")
+            order[: len(first)] = first[best_first]
+            reranked = values[best_first].tolist()
+            record("rerank", time.perf_counter() - start)
         return [
             Hit(
                 self.ids[rows[i]],
                 float(scores[i]),
                 float(vector_scores[i]),
                 float(lexical_scores[i]),
+                reranked[place] if place < len(reranked) else None,
             )
-            for i in order
+            for place, i in enumerate(order[:depth])
         ]
 
 

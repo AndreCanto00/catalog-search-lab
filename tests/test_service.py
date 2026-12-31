@@ -5,7 +5,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 import pytest
-from conftest import make_artifact, png, unit
+from conftest import make_artifact, png, reversing_reranker, unit
 from fastapi.testclient import TestClient
 from opentelemetry.sdk.metrics import MeterProvider
 from opentelemetry.sdk.metrics.export import InMemoryMetricReader
@@ -16,7 +16,7 @@ from opentelemetry.sdk.trace.sampling import ALWAYS_ON
 
 from catalog_search import telemetry
 from catalog_search.app import create_app
-from catalog_search.artifacts import artifact_path, load_artifact
+from catalog_search.artifacts import InvalidArtifactError, artifact_path, load_artifact
 from catalog_search.cli import promote
 from catalog_search.config import Settings
 from catalog_search.encoder_process import EncoderBusyError, EncoderUnavailableError, Encoding
@@ -96,6 +96,33 @@ def wait_for(condition, seconds=5):
     while not condition():
         assert time.monotonic() < deadline, "condition not reached"
         time.sleep(0.01)
+
+
+def test_reranked_release_marks_the_results_it_ordered(stack):
+    root = stack.settings.artifact_dir
+    version = make_artifact(root, seed=1, adapter=ADAPTER, reranker=reversing_reranker())
+    stack.registry.register(load_artifact(root, version))  # it ranks badly, so skip the gate
+    stack.registry.activate(version)
+    stack.service.start()
+    body = {"text": "3 lamp", "image_base64": photo(), "top_k": 12}
+    response = stack.post("/v1/search", json=body)
+    results = response.json()["results"]
+    assert "rerank;dur=" in response.headers["Server-Timing"]
+    assert results[9]["product_id"] == "P0003"  # the best score, put last of the first ten
+    assert [r["components"]["rerank"] is None for r in results] == [False] * 10 + [True] * 2
+    response = stack.post("/v1/search", json={"text": "3 lamp"})
+    assert "rerank" not in response.headers["Server-Timing"]
+    assert response.json()["results"][0]["components"]["rerank"] is None
+
+
+def test_gate_refuses_a_reranker_that_ranks_worse(live):
+    root = live.settings.artifact_dir
+    good = make_artifact(root, seed=1, adapter=ADAPTER)
+    promote(live.settings, live.registry, good)
+    bad = make_artifact(root, seed=1, adapter=ADAPTER, reranker=reversing_reranker())
+    with pytest.raises(InvalidArtifactError, match="both"):
+        promote(live.settings, live.registry, bad)
+    assert live.registry.active_version() == good
 
 
 def test_search_returns_products_and_both_versions(live):

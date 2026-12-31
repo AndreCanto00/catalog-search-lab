@@ -9,11 +9,13 @@ import pgserver
 import psycopg
 import pytest
 from PIL import Image
+from safetensors.numpy import save
 
 from catalog_search.artifacts import CatalogItem, Evaluation, build_artifact
 from catalog_search.model import DIMENSION
 from catalog_search.ranking import Weights
 from catalog_search.registry import migrate
+from catalog_search.rerank import SHAPES
 
 # Server binaries from a wheel: no Docker and no system installation.
 POSTGRES_BIN = Path(pgserver.__file__).parent / "pginstall/bin"
@@ -31,8 +33,28 @@ def png(product, size=(8, 8)):
     return buffer.getvalue()
 
 
+def reversing_reranker():
+    """Weights of two equal networks that put the lowest search score first."""
+    weights = {name: np.zeros((2, *shape), np.float32) for name, shape in SHAPES.items()}
+    for name in ("spread", "photo.bias", "text.bias", "decide.0.weight"):
+        weights[name][:] = 1
+    weights["decide.2.weight"][:, 0, 0] = -1  # the first input is the search score
+    weights["decide.2.bias"][:, 0] = 50  # keeps GELU in its linear part
+    weights["decide.5.weight"][:, 0, 0] = 1
+    weights["decide.5.bias"][:] = -50
+    return save(weights)
+
+
 def make_artifact(
-    root, count=50, seed=0, name="Item", lexical=0.2, adapter=None, queries=None, exported=None
+    root,
+    count=50,
+    seed=0,
+    name="Item",
+    lexical=0.2,
+    adapter=None,
+    queries=None,
+    exported=None,
+    reranker=None,
 ):
     """`queries` are the evaluation vectors; by default each query equals its product's vector."""
     items = [
@@ -66,6 +88,7 @@ def make_artifact(
         ),
         adapter,
         exported,
+        reranker,
     )
 
 

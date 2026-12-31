@@ -92,7 +92,7 @@ def without(artifact: Artifact, removed: set[str], root: Path) -> Engine:
         artifact.adapter,
     )
     engine = Engine(load_artifact(root, version))
-    engine.weak_below = original.weak_below
+    engine.weak_below, engine.reranker = original.weak_below, original.reranker
     return engine
 
 

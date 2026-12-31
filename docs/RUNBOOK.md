@@ -22,13 +22,16 @@ catalog-search serve
 
 ## Release a new index or model
 
-To release the fine-tuned model, embed the catalog with it, then build with its adapter and weights:
+To release the fine-tuned model with its re-ranker, embed the catalog with it, then build with its adapter and weights:
 
 ```bash
 uv run python -m catalog_search.evaluation.embed --adapter models/random/epoch-3 \
   --output results/training/embedding.json
-catalog-search build --adapter models/random/epoch-3 --weights results/training/selection.json
+catalog-search build --adapter models/random/epoch-3 --weights results/training/selection.json \
+  --reranker models/reranker/reranker.safetensors
 ```
+
+Servers from before ADR 0006 refuse a release with a re-ranker and keep the current one. Update the image first.
 
 1. `build` writes an artifact next to the old ones. It cannot affect traffic.
 2. `promote` checks checksums, compatibility and 200 known queries. Then it prints the MRR of the active version and

@@ -82,6 +82,9 @@ flowchart LR
 - **Safe model changes.** Model, index and weights are one immutable release. The service switched to the fine-tuned
   model and back during 1,796 searches: none failed and none mixed two versions. A gate compares ranking
   with the active version and refuses a worse one. [ADR 0005](docs/adr/0005-model-and-index-release.md)
+- **A second look at the first results.** With photo and title, three small networks reorder the first 10 products in 0.2 ms. On
+  5,000 unused products, among 105,000, the right one comes first in 60.7% of searches instead of 56.7%. With the 10,000
+  products of the service the gain is about 2 points. [ADR 0006](docs/adr/0006-reranker-in-the-release.md)
 - **Monitoring without labels.** Each release sets its own limit for a weak result. Simulated changes of language,
   catalog and photo quality were detected from metrics that hold no query content.
   [Results and misses](docs/SYSTEM_DESIGN.md#monitoring-the-model)
@@ -148,7 +151,8 @@ Decisions [0001](docs/adr/0001-prototype-audit.md),
 [0002](docs/adr/0002-encoder-index-and-fusion.md),
 [0003](docs/adr/0003-quality-workflow.md),
 [0004](docs/adr/0004-fine-tuned-encoder.md),
-[0005](docs/adr/0005-model-and-index-release.md)
+[0005](docs/adr/0005-model-and-index-release.md),
+[0006](docs/adr/0006-reranker-in-the-release.md)
 
 Product data and photos: [Amazon Berkeley Objects](https://registry.opendata.aws/amazon-berkeley-objects/),
 credit Amazon.com, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Full credits are in

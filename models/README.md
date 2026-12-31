@@ -18,6 +18,10 @@ on photos taken by customers, and its effect on tasks other than this search was
 
 Training, results and limits: [docs/TRAINING.md](../docs/TRAINING.md).
 
+`reranker/reranker.safetensors` (1.6 MB) holds three small networks that reorder the first 10 products of a search with photo and title. They
+work only with the vectors of this adapter. They learned from 3,257 products of the same dataset. Results and limits:
+[experiments/rerank](../experiments/rerank/README.md).
+
 ```python
 from pathlib import Path
 from catalog_search.training.final import tuned_encoder

@@ -38,6 +38,7 @@ def main() -> None:
             Path("benchmark"),
             Path("results/training/selection.json"),
             adapter_folder=Path("models/random/epoch-3"),
+            reranker_file=Path("models/reranker/reranker.safetensors"),
         )
         if registry.active_version() != version:
             promote(settings, registry, version)

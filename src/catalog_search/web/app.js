@@ -19,6 +19,7 @@ const STEPS = {
   encoder_wait: "Wait for the model",
   vector_search: "Search similar products",
   rank: "Rank",
+  rerank: "Compare the first matches again",
   metadata: "Look up names",
 };
 
@@ -178,7 +179,7 @@ function show(data, words, file, elapsed, timing) {
 
 /** Draw every match at its similarity, with the compared one marked, and say the gap in words. */
 function drawScale(scores, rank) {
-  const [high, low] = [scores[0], scores.at(-1)];
+  const [high, low] = [Math.max(...scores), Math.min(...scores)];
   const place = (score) => `${high > low ? 2 + (96 * (score - low)) / (high - low) : 50}%`;
   const strokes = scores.map((score, index) => {
     const stroke = element("i", { className: index + 1 === rank ? "now" : "" });
@@ -190,13 +191,16 @@ function drawScale(scores, rank) {
   $("#rail .ticks").replaceChildren(...strokes, number);
   $("#rail .low").textContent = low.toFixed(2);
   $("#rail .high").textContent = high.toFixed(2);
-  const gap = (a, b) => {
-    const size = scores[a] - scores[b];
-    return size < 0.005 ? "less than 0.01" : size.toFixed(2);
-  };
+  // A photo and text search compares its first matches again, so a later one can be more similar.
+  const other = rank > 1 ? rank - 1 : 1;
+  const size = scores[0] - scores[other];
+  const amount = Math.abs(size).toFixed(2);
+  const [name, best] = rank > 1 ? [`Match ${rank}`, "the best match"] : ["The next match", "this one"];
   $("#gap").textContent =
-    rank > 1 ? `Match ${rank} is ${gap(0, rank - 1)} behind the best match.`
-    : scores.length > 1 ? `The best match is ${gap(0, 1)} ahead of the next one.` : "";
+    scores.length < 2 ? ""
+    : Math.abs(size) < 0.005 ? `${name} is about as similar as ${best}.`
+    : size > 0 ? `${name} is ${amount} less similar than ${best}.`
+    : `${name} is ${amount} more similar, but a second check prefers ${best}.`;
 }
 
 function frame(product, rank, scores, hasWords) {

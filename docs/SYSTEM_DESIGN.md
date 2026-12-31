@@ -9,7 +9,7 @@ flowchart LR
   subgraph Offline
     A[ABO metadata and photos<br/>pinned by hash] --> B[Manifest, splits, queries]
     B --> C[SigLIP 2 embeddings]
-    C --> D[Artifact<br/>HNSW, weights, LoRA adapter,<br/>labeled queries]
+    C --> D[Artifact<br/>HNSW, weights, LoRA adapter,<br/>re-ranker, labeled queries]
   end
   D --> G{Gate: integrity,<br/>ranking against<br/>the active version}
   G -->|one INSERT| R[(PostgreSQL<br/>activations, products)]
@@ -32,7 +32,9 @@ flowchart LR
 3. The encoder process selects the model that this engine names. It decodes the photo, checks its pixel count and embeds photo and text.
 4. The fused vector retrieves 100 candidates from HNSW. TF-IDF adds its own top 100.
 5. All candidates get an exact hybrid score. Ties go to the lower product ID.
-6. PostgreSQL supplies titles for the engine's version.
+6. With photo and text, three small networks reorder the first 10, if the release holds them
+   ([ADR 0006](adr/0006-reranker-in-the-release.md)).
+7. PostgreSQL supplies titles for the engine's version.
 
 ## Artifacts, activation and rollback
 
