@@ -1,0 +1,256 @@
+{
+ "sample": "40 photo-and-title searches with the right product hidden, 100,000 products, whose first product passes the score limit of 50% recall, seed 0",
+ "labeled_by": "one reader (Claude), from the photos and titles; not checked by a second person",
+ "labels": {
+  "same": "the same item, or the same item in another size, pack or condition",
+  "unclear": "possibly the same item",
+  "other": "another product"
+ },
+ "counts": {
+  "same": 9,
+  "unclear": 3,
+  "other": 28
+ },
+ "items": [
+  {
+   "number": 0,
+   "hidden": "B07ZP6SH73",
+   "accepted": "B07ZP84ND9",
+   "label": "other"
+  },
+  {
+   "number": 1,
+   "hidden": "B07DQYSM3P",
+   "accepted": "B07DQS8GFG",
+   "label": "other"
+  },
+  {
+   "number": 2,
+   "hidden": "B07284NRTH",
+   "accepted": "B076VYPJJT",
+   "label": "unclear"
+  },
+  {
+   "number": 3,
+   "hidden": "B07QCMB78S",
+   "accepted": "B07K29RL21",
+   "label": "other"
+  },
+  {
+   "number": 4,
+   "hidden": "B084PJHT22",
+   "accepted": "B07RFRV6D1",
+   "label": "other"
+  },
+  {
+   "number": 5,
+   "hidden": "B07PBWBDY5",
+   "accepted": "B07PBWF98T",
+   "label": "other"
+  },
+  {
+   "number": 6,
+   "hidden": "B071JLZNBQ",
+   "accepted": "B010RLC7P2",
+   "label": "same"
+  },
+  {
+   "number": 7,
+   "hidden": "B08D49WK1T",
+   "accepted": "B08D49CCFB",
+   "label": "other"
+  },
+  {
+   "number": 8,
+   "hidden": "B07MSYWV9N",
+   "accepted": "B07MFZ3334",
+   "label": "same"
+  },
+  {
+   "number": 9,
+   "hidden": "B073NZS57Q",
+   "accepted": "B073P1LP93",
+   "label": "same"
+  },
+  {
+   "number": 10,
+   "hidden": "B07P6XL1M3",
+   "accepted": "B07FFG653K",
+   "label": "other"
+  },
+  {
+   "number": 11,
+   "hidden": "B075M8YKPS",
+   "accepted": "B074Y5H29S",
+   "label": "same"
+  },
+  {
+   "number": 12,
+   "hidden": "B07RPPBPV4",
+   "accepted": "B07RRR3RS1",
+   "label": "other"
+  },
+  {
+   "number": 13,
+   "hidden": "B074J684K2",
+   "accepted": "B074H6F7F4",
+   "label": "other"
+  },
+  {
+   "number": 14,
+   "hidden": "B0899GGD98",
+   "accepted": "B07Q5Q59NJ",
+   "label": "same"
+  },
+  {
+   "number": 15,
+   "hidden": "B074H6ZXPC",
+   "accepted": "B074H5HFLZ",
+   "label": "other"
+  },
+  {
+   "number": 16,
+   "hidden": "B074H6X71T",
+   "accepted": "B074H73HR8",
+   "label": "other"
+  },
+  {
+   "number": 17,
+   "hidden": "B0883LX8FS",
+   "accepted": "B0883KVS47",
+   "label": "other"
+  },
+  {
+   "number": 18,
+   "hidden": "B07HKF4GLP",
+   "accepted": "B07Z45LRP2",
+   "label": "same"
+  },
+  {
+   "number": 19,
+   "hidden": "B081QKFTF4",
+   "accepted": "B07XVTTW77",
+   "label": "other"
+  },
+  {
+   "number": 20,
+   "hidden": "B07XFWWS4J",
+   "accepted": "B07Z42TZXV",
+   "label": "other"
+  },
+  {
+   "number": 21,
+   "hidden": "B0784LDYRP",
+   "accepted": "B077RSN8V4",
+   "label": "same"
+  },
+  {
+   "number": 22,
+   "hidden": "B07XPFYDST",
+   "accepted": "B07Y8R64CC",
+   "label": "other"
+  },
+  {
+   "number": 23,
+   "hidden": "B07HJFY5KD",
+   "accepted": "B07Z8TRG3Q",
+   "label": "other"
+  },
+  {
+   "number": 24,
+   "hidden": "B085D5HCP6",
+   "accepted": "B089MWC7NH",
+   "label": "other"
+  },
+  {
+   "number": 25,
+   "hidden": "B07GWVHX45",
+   "accepted": "B07GWVHX4G",
+   "label": "other"
+  },
+  {
+   "number": 26,
+   "hidden": "B08HG9VJWD",
+   "accepted": "B07PLCX1HS",
+   "label": "other"
+  },
+  {
+   "number": 27,
+   "hidden": "B07SQJYRG4",
+   "accepted": "B07BH1WTJR",
+   "label": "same"
+  },
+  {
+   "number": 28,
+   "hidden": "B07GJKFS6J",
+   "accepted": "B07GKHNMG2",
+   "label": "other"
+  },
+  {
+   "number": 29,
+   "hidden": "B07BH1WN4P",
+   "accepted": "B07BH1PSXL",
+   "label": "same"
+  },
+  {
+   "number": 30,
+   "hidden": "B08C3CVY1P",
+   "accepted": "B08C3BS9RW",
+   "label": "other"
+  },
+  {
+   "number": 31,
+   "hidden": "B074MJ2TH6",
+   "accepted": "B074MBPKVB",
+   "label": "other"
+  },
+  {
+   "number": 32,
+   "hidden": "B010E71F20",
+   "accepted": "B06XGG4P55",
+   "label": "other"
+  },
+  {
+   "number": 33,
+   "hidden": "B074H6PK3T",
+   "accepted": "B075MHZYLP",
+   "label": "other"
+  },
+  {
+   "number": 34,
+   "hidden": "B07XGTDSSC",
+   "accepted": "B07XCVXPVG",
+   "label": "other"
+  },
+  {
+   "number": 35,
+   "hidden": "B0845BQBR6",
+   "accepted": "B0845CBRHS",
+   "label": "other"
+  },
+  {
+   "number": 36,
+   "hidden": "B0758BNFG8",
+   "accepted": "B0758GWSWX",
+   "label": "other"
+  },
+  {
+   "number": 37,
+   "hidden": "B07JQX9FPJ",
+   "accepted": "B07JQZMSF1",
+   "label": "unclear"
+  },
+  {
+   "number": 38,
+   "hidden": "B07GLKHQ8M",
+   "accepted": "B074H6M2W4",
+   "label": "unclear"
+  },
+  {
+   "number": 39,
+   "hidden": "B075X4JB1L",
+   "accepted": "B082VLYP6B",
+   "label": "other"
+  }
+ ]
+}

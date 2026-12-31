@@ -1,0 +1,126 @@
+{
+ "10000": {
+  "image": {
+   "area_under_curve_score": 0.7499,
+   "median_score": {
+    "right_product_first": 0.9382,
+    "right_product_hidden": 0.8952
+   },
+   "at_recall_0.25": {
+    "precision": 0.6332,
+    "rejected": 0.8914
+   },
+   "at_recall_0.5": {
+    "precision": 0.4561,
+    "rejected": 0.5365
+   }
+  },
+  "text": {
+   "area_under_curve_score": 0.7771,
+   "median_score": {
+    "right_product_first": 0.1923,
+    "right_product_hidden": 0.172
+   },
+   "at_recall_0.25": {
+    "precision": 0.6243,
+    "rejected": 0.9
+   },
+   "at_recall_0.5": {
+    "precision": 0.4506,
+    "rejected": 0.5925
+   }
+  },
+  "text_multilingual": {
+   "area_under_curve_score": 0.6856,
+   "median_score": {
+    "right_product_first": 0.1692,
+    "right_product_hidden": 0.1576
+   },
+   "at_recall_0.25": {
+    "precision": 0.2096,
+    "rejected": 0.4566
+   },
+   "at_recall_0.5": {
+    "precision": 0.168,
+    "rejected": 0.0452
+   }
+  },
+  "fusion": {
+   "area_under_curve_score": 0.7582,
+   "median_score": {
+    "right_product_first": 0.6216,
+    "right_product_hidden": 0.5912
+   },
+   "at_recall_0.25": {
+    "precision": 0.7025,
+    "rejected": 0.9254
+   },
+   "at_recall_0.5": {
+    "precision": 0.6174,
+    "rejected": 0.7617
+   }
+  }
+ },
+ "100000": {
+  "image": {
+   "area_under_curve_score": 0.728,
+   "median_score": {
+    "right_product_first": 0.9451,
+    "right_product_hidden": 0.91
+   },
+   "at_recall_0.25": {
+    "precision": 0.4836,
+    "rejected": 0.8077
+   },
+   "at_recall_0.5": {
+    "precision": 0.2691,
+    "rejected": 0.0826
+   }
+  },
+  "text": {
+   "area_under_curve_score": 0.7165,
+   "median_score": {
+    "right_product_first": 0.1948,
+    "right_product_hidden": 0.1795
+   },
+   "at_recall_0.25": {
+    "precision": 0.4402,
+    "rejected": 0.7964
+   },
+   "at_recall_0.5": {
+    "precision": 0.266,
+    "rejected": 0.0926
+   }
+  },
+  "text_multilingual": {
+   "area_under_curve_score": 0.6892,
+   "median_score": {
+    "right_product_first": 0.1738,
+    "right_product_hidden": 0.1623
+   },
+   "at_recall_0.25": {
+    "precision": 0.1058,
+    "rejected": 0.0134
+   },
+   "at_recall_0.5": {
+    "precision": 0.1058,
+    "rejected": 0.0134
+   }
+  },
+  "fusion": {
+   "area_under_curve_score": 0.6987,
+   "median_score": {
+    "right_product_first": 0.6237,
+    "right_product_hidden": 0.6025
+   },
+   "at_recall_0.25": {
+    "precision": 0.5555,
+    "rejected": 0.8607
+   },
+   "at_recall_0.5": {
+    "precision": 0.4695,
+    "rejected": 0.5831
+   }
+  }
+ }
+}

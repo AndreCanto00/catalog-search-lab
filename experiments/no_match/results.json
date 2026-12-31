@@ -1,0 +1,903 @@
+{
+ "model": "google/siglip2-base-patch16-224@75de2d55ec2d+lora.30a4058907ce",
+ "split": "validation, chosen on one half and measured on the other",
+ "precision_target": 0.95,
+ "results": {
+  "10000": {
+   "image": {
+    "right_first_without_a_limit": 0.6256,
+    "score": {
+     "limit": null,
+     "precision": [
+      null,
+      null,
+      null
+     ],
+     "precision_if_10_percent_missing": [
+      null,
+      null,
+      null
+     ],
+     "recall": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rejected": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "gap": {
+     "limit": 0.1392,
+     "precision": [
+      0.5714,
+      0.1667,
+      1.0
+     ],
+     "precision_if_10_percent_missing": [
+      0.9231,
+      0.6429,
+      1.0
+     ],
+     "recall": [
+      0.0027,
+      0.0007,
+      0.006
+     ],
+     "rejected": [
+      0.998,
+      0.9953,
+      1.0
+     ]
+    },
+    "both": {
+     "limit": 4.3103,
+     "precision": [
+      0.85,
+      0.6667,
+      1.0
+     ],
+     "precision_if_10_percent_missing": [
+      0.9808,
+      0.9474,
+      1.0
+     ],
+     "recall": [
+      0.0113,
+      0.006,
+      0.0173
+     ],
+     "rejected": [
+      0.998,
+      0.9953,
+      1.0
+     ]
+    },
+    "recall_of_both_minus_score": [
+     0.0113,
+     0.006,
+     0.0173
+    ]
+   },
+   "text": {
+    "right_first_without_a_limit": 0.6149,
+    "score": {
+     "limit": 0.2352,
+     "precision": [
+      0.8667,
+      0.625,
+      1.0
+     ],
+     "precision_if_10_percent_missing": [
+      0.9213,
+      0.75,
+      1.0
+     ],
+     "recall": [
+      0.0087,
+      0.0047,
+      0.014
+     ],
+     "rejected": [
+      0.9993,
+      0.998,
+      1.0
+     ]
+    },
+    "gap": {
+     "limit": 0.0895,
+     "precision": [
+      0.7143,
+      0.4545,
+      0.9375
+     ],
+     "precision_if_10_percent_missing": [
+      0.9574,
+      0.8824,
+      0.9926
+     ],
+     "recall": [
+      0.0067,
+      0.0027,
+      0.0113
+     ],
+     "rejected": [
+      0.9973,
+      0.9947,
+      0.9993
+     ]
+    },
+    "both": {
+     "limit": 3.2185,
+     "precision": [
+      0.8333,
+      0.6818,
+      0.963
+     ],
+     "precision_if_10_percent_missing": [
+      0.9783,
+      0.9507,
+      0.9957
+     ],
+     "recall": [
+      0.0167,
+      0.01,
+      0.024
+     ],
+     "rejected": [
+      0.9967,
+      0.9933,
+      0.9993
+     ]
+    },
+    "recall_of_both_minus_score": [
+     0.008,
+     0.0007,
+     0.0153
+    ]
+   },
+   "text_multilingual": {
+    "right_first_without_a_limit": 0.3018,
+    "score": {
+     "limit": 0.2146,
+     "precision": [
+      0.7143,
+      0.3333,
+      1.0
+     ],
+     "precision_if_10_percent_missing": [
+      0.8182,
+      0.4737,
+      1.0
+     ],
+     "recall": [
+      0.0071,
+      0.0014,
+      0.0141
+     ],
+     "rejected": [
+      0.9986,
+      0.9958,
+      1.0
+     ]
+    },
+    "gap": {
+     "limit": 0.1206,
+     "precision": [
+      null,
+      null,
+      null
+     ],
+     "precision_if_10_percent_missing": [
+      null,
+      null,
+      null
+     ],
+     "recall": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rejected": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "both": {
+     "limit": 6.567,
+     "precision": [
+      null,
+      null,
+      null
+     ],
+     "precision_if_10_percent_missing": [
+      null,
+      null,
+      null
+     ],
+     "recall": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rejected": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "recall_of_both_minus_score": [
+     -0.0071,
+     -0.0141,
+     -0.0014
+    ]
+   },
+   "fusion": {
+    "right_first_without_a_limit": 0.8188,
+    "score": {
+     "limit": 0.6734,
+     "precision": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "precision_if_10_percent_missing": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "recall": [
+      0.01,
+      0.0053,
+      0.0153
+     ],
+     "rejected": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "gap": {
+     "limit": 0.125,
+     "precision": [
+      0.7647,
+      0.5455,
+      0.9445
+     ],
+     "precision_if_10_percent_missing": [
+      0.9669,
+      0.9153,
+      0.9935
+     ],
+     "recall": [
+      0.0087,
+      0.004,
+      0.014
+     ],
+     "rejected": [
+      0.9973,
+      0.9947,
+      0.9993
+     ]
+    },
+    "both": {
+     "limit": 4.5616,
+     "precision": [
+      0.8333,
+      0.6362,
+      1.0
+     ],
+     "precision_if_10_percent_missing": [
+      0.9783,
+      0.9403,
+      1.0
+     ],
+     "recall": [
+      0.01,
+      0.0053,
+      0.0153
+     ],
+     "rejected": [
+      0.998,
+      0.9953,
+      1.0
+     ]
+    },
+    "recall_of_both_minus_score": [
+     0.0,
+     -0.006,
+     0.0067
+    ]
+   }
+  },
+  "100000": {
+   "image": {
+    "right_first_without_a_limit": 0.5157,
+    "score": {
+     "limit": null,
+     "precision": [
+      null,
+      null,
+      null
+     ],
+     "precision_if_10_percent_missing": [
+      null,
+      null,
+      null
+     ],
+     "recall": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rejected": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "with_the_limit_of_10000": {
+      "precision": [
+       null,
+       null,
+       null
+      ],
+      "precision_if_10_percent_missing": [
+       null,
+       null,
+       null
+      ],
+      "recall": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "rejected": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "gap": {
+     "limit": 0.1673,
+     "precision": [
+      null,
+      null,
+      null
+     ],
+     "precision_if_10_percent_missing": [
+      null,
+      null,
+      null
+     ],
+     "recall": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rejected": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "with_the_limit_of_10000": {
+      "precision": [
+       null,
+       null,
+       null
+      ],
+      "precision_if_10_percent_missing": [
+       null,
+       null,
+       null
+      ],
+      "recall": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "rejected": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "both": {
+     "limit": 4.3348,
+     "precision": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "precision_if_10_percent_missing": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "recall": [
+      0.0013,
+      0.0,
+      0.0033
+     ],
+     "rejected": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "with_the_limit_of_10000": {
+      "precision": [
+       0.6667,
+       0.25,
+       1.0
+      ],
+      "precision_if_10_percent_missing": [
+       0.9474,
+       0.75,
+       1.0
+      ],
+      "recall": [
+       0.0027,
+       0.0007,
+       0.006
+      ],
+      "rejected": [
+       0.9987,
+       0.9967,
+       1.0
+      ]
+     }
+    },
+    "recall_of_both_minus_score": [
+     0.0013,
+     0.0,
+     0.0033
+    ]
+   },
+   "text": {
+    "right_first_without_a_limit": 0.5023,
+    "score": {
+     "limit": 0.241,
+     "precision": [
+      0.7143,
+      0.3333,
+      1.0
+     ],
+     "precision_if_10_percent_missing": [
+      0.8182,
+      0.4737,
+      1.0
+     ],
+     "recall": [
+      0.0033,
+      0.0007,
+      0.0067
+     ],
+     "rejected": [
+      0.9993,
+      0.998,
+      1.0
+     ],
+     "with_the_limit_of_10000": {
+      "precision": [
+       0.8667,
+       0.625,
+       1.0
+      ],
+      "precision_if_10_percent_missing": [
+       0.9213,
+       0.75,
+       1.0
+      ],
+      "recall": [
+       0.0087,
+       0.004,
+       0.014
+      ],
+      "rejected": [
+       0.9993,
+       0.998,
+       1.0
+      ]
+     }
+    },
+    "gap": {
+     "limit": 0.0867,
+     "precision": [
+      0.5,
+      0.0,
+      1.0
+     ],
+     "precision_if_10_percent_missing": [
+      0.9,
+      0.0,
+      1.0
+     ],
+     "recall": [
+      0.002,
+      0.0,
+      0.0047
+     ],
+     "rejected": [
+      0.998,
+      0.9953,
+      1.0
+     ],
+     "with_the_limit_of_10000": {
+      "precision": [
+       0.6,
+       0.0,
+       1.0
+      ],
+      "precision_if_10_percent_missing": [
+       0.931,
+       0.0,
+       1.0
+      ],
+      "recall": [
+       0.002,
+       0.0,
+       0.0047
+      ],
+      "rejected": [
+       0.9987,
+       0.9967,
+       1.0
+      ]
+     }
+    },
+    "both": {
+     "limit": 4.1557,
+     "precision": [
+      0.5,
+      0.0,
+      1.0
+     ],
+     "precision_if_10_percent_missing": [
+      0.9,
+      0.0,
+      1.0
+     ],
+     "recall": [
+      0.0013,
+      0.0,
+      0.0033
+     ],
+     "rejected": [
+      0.9987,
+      0.9967,
+      1.0
+     ],
+     "with_the_limit_of_10000": {
+      "precision": [
+       0.6667,
+       0.3525,
+       0.9167
+      ],
+      "precision_if_10_percent_missing": [
+       0.9474,
+       0.8305,
+       0.99
+      ],
+      "recall": [
+       0.0053,
+       0.002,
+       0.0093
+      ],
+      "rejected": [
+       0.9973,
+       0.9947,
+       0.9993
+      ]
+     }
+    },
+    "recall_of_both_minus_score": [
+     -0.002,
+     -0.0053,
+     0.0007
+    ]
+   },
+   "text_multilingual": {
+    "right_first_without_a_limit": 0.189,
+    "score": {
+     "limit": 0.2146,
+     "precision": [
+      0.5,
+      0.0,
+      1.0
+     ],
+     "precision_if_10_percent_missing": [
+      0.7105,
+      0.0,
+      1.0
+     ],
+     "recall": [
+      0.0042,
+      0.0,
+      0.0085
+     ],
+     "rejected": [
+      0.9972,
+      0.9929,
+      1.0
+     ],
+     "with_the_limit_of_10000": {
+      "precision": [
+       0.5,
+       0.0,
+       1.0
+      ],
+      "precision_if_10_percent_missing": [
+       0.7105,
+       0.0,
+       1.0
+      ],
+      "recall": [
+       0.0042,
+       0.0,
+       0.0085
+      ],
+      "rejected": [
+       0.9972,
+       0.9929,
+       1.0
+      ]
+     }
+    },
+    "gap": {
+     "limit": 0.1114,
+     "precision": [
+      null,
+      null,
+      null
+     ],
+     "precision_if_10_percent_missing": [
+      null,
+      null,
+      null
+     ],
+     "recall": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rejected": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "with_the_limit_of_10000": {
+      "precision": [
+       null,
+       null,
+       null
+      ],
+      "precision_if_10_percent_missing": [
+       null,
+       null,
+       null
+      ],
+      "recall": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "rejected": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "both": {
+     "limit": 8.402,
+     "precision": [
+      null,
+      null,
+      null
+     ],
+     "precision_if_10_percent_missing": [
+      null,
+      null,
+      null
+     ],
+     "recall": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rejected": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "with_the_limit_of_10000": {
+      "precision": [
+       null,
+       null,
+       null
+      ],
+      "precision_if_10_percent_missing": [
+       null,
+       null,
+       null
+      ],
+      "recall": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "rejected": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "recall_of_both_minus_score": [
+     -0.0042,
+     -0.0085,
+     0.0
+    ]
+   },
+   "fusion": {
+    "right_first_without_a_limit": 0.7049,
+    "score": {
+     "limit": 0.6749,
+     "precision": [
+      0.9231,
+      0.7778,
+      1.0
+     ],
+     "precision_if_10_percent_missing": [
+      0.9908,
+      0.9692,
+      1.0
+     ],
+     "recall": [
+      0.008,
+      0.004,
+      0.0127
+     ],
+     "rejected": [
+      0.9993,
+      0.998,
+      1.0
+     ],
+     "with_the_limit_of_10000": {
+      "precision": [
+       0.8235,
+       0.6,
+       1.0
+      ],
+      "precision_if_10_percent_missing": [
+       0.9197,
+       0.75,
+       1.0
+      ],
+      "recall": [
+       0.0093,
+       0.0047,
+       0.0147
+      ],
+      "rejected": [
+       0.9987,
+       0.9967,
+       1.0
+      ]
+     }
+    },
+    "gap": {
+     "limit": 0.0954,
+     "precision": [
+      0.6842,
+      0.4737,
+      0.8889
+     ],
+     "precision_if_10_percent_missing": [
+      0.9512,
+      0.8901,
+      0.9863
+     ],
+     "recall": [
+      0.0087,
+      0.0047,
+      0.014
+     ],
+     "rejected": [
+      0.996,
+      0.9927,
+      0.9987
+     ],
+     "with_the_limit_of_10000": {
+      "precision": [
+       0.6,
+       0.0,
+       1.0
+      ],
+      "precision_if_10_percent_missing": [
+       0.931,
+       0.0,
+       1.0
+      ],
+      "recall": [
+       0.002,
+       0.0,
+       0.0047
+      ],
+      "rejected": [
+       0.9987,
+       0.9967,
+       1.0
+      ]
+     }
+    },
+    "both": {
+     "limit": 4.256,
+     "precision": [
+      0.5556,
+      0.2222,
+      0.8889
+     ],
+     "precision_if_10_percent_missing": [
+      0.9184,
+      0.72,
+      0.9863
+     ],
+     "recall": [
+      0.0033,
+      0.0007,
+      0.0067
+     ],
+     "rejected": [
+      0.9973,
+      0.9947,
+      0.9993
+     ],
+     "with_the_limit_of_10000": {
+      "precision": [
+       0.4286,
+       0.0,
+       0.8333
+      ],
+      "precision_if_10_percent_missing": [
+       0.871,
+       0.0,
+       0.9783
+      ],
+      "recall": [
+       0.002,
+       0.0,
+       0.0047
+      ],
+      "rejected": [
+       0.9973,
+       0.9947,
+       0.9993
+      ]
+     }
+    },
+    "recall_of_both_minus_score": [
+     -0.0047,
+     -0.0093,
+     0.0
+    ]
+   }
+  }
+ },
+ "environment": {
+  "processor": "Apple M4 Pro",
+  "logical_cpus": 12,
+  "memory_gb": 24.0,
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "python": "3.12.12",
+  "packages": {
+   "numpy": "2.5.5"
+  },
+  "git_commit": "081042b5a03a221ffc0ce0fa560305ba406a01c2",
+  "git_dirty": false
+ }
+}

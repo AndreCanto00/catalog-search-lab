@@ -24,6 +24,7 @@ MRR is the mean of 1 divided by the rank of the right product; higher is better.
 | 17 | Do batches in the encoder help? | Yes in three of four settings: 8 clients on the laptop GPU, 50 to 71 combined searches per second. Unclear for PyTorch on Cloud Run | Batches of up to 8 by default | [Batching](../experiments/batching/README.md) |
 | 18 | Can training stop the model from matching the kind of shot? | Partly. With all catalog photos, photo MRR rises from 0.705 to 0.739, but photo and title falls from 0.955 to 0.936 | Not released: the rule allows a loss of 0.005 | [Shot shortcut](../experiments/shot_shortcut/README.md) |
 | 19 | What happens with 100,000 products? | Search stays fast: 1.24 ms at p95 for the whole ranking step. Ranking gets worse: recall@1 for photo and title falls from 0.820 to 0.712, partly because of repeated listings | Keep HNSW | [Catalog scale](../experiments/catalog_scale/README.md) |
+| 20 | Can the scores tell that a product is not in the catalog? | **No.** With 100,000 products, a limit that keeps 95% of accepted products right finds only 0.8% of the right products | Not added. Scores are not confidence | [No match](../experiments/no_match/README.md) |
 
 ## Rules used
 
